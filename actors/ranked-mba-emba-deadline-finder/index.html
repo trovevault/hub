@@ -50,11 +50,50 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~ranked-mba-emba-deadline-finder/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~ranked-mba-emba-deadline-finder/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;regions&quot;: [
+    &quot;Europe&quot;
+  ],
+  &quot;programTypes&quot;: [
+    &quot;MBA&quot;,
+    &quot;EMBA&quot;
+  ]
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>regions</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>Regions to search for MBA and Executive MBA deadlines. Choose the geography you care about; the actor decides which ranked and accredited business schools to check inside that region.</td>
+      </tr>
+<tr>
+        <td><code>programTypes</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>Program types to include. Use MBA for full-time MBA programs, EMBA for Executive MBA programs, or both when building a regional admissions calendar.</td>
+      </tr>
+<tr>
+        <td><code>countries</code></td>
+        <td>array</td>
+        <td>Optional country filter using country names such as Portugal, Czech Republic, France, Spain, United Kingdom, or United States. Leave empty to search every supported country in the selected regions.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to append results to in addition to the default run dataset. Use this for scheduled monitoring pipelines that combine several runs.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional workflow identifier copied into each output row so downstream tools can connect deadline rows to a client, campaign, or monitoring batch.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

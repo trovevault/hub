@@ -50,11 +50,77 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~influencer-pricing-calculator/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~influencer-pricing-calculator/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;platforms&quot;: [
+    &quot;instagram&quot;,
+    &quot;youtube&quot;,
+    &quot;tiktok&quot;,
+    &quot;twitter&quot;,
+    &quot;linkedin&quot;,
+    &quot;facebook&quot;,
+    &quot;pinterest&quot;,
+    &quot;twitch&quot;
+  ],
+  &quot;followers&quot;: 100000,
+  &quot;engagementRate&quot;: 3,
+  &quot;niche&quot;: &quot;lifestyle&quot;,
+  &quot;currency&quot;: &quot;USD&quot;
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>platforms</code></td>
+        <td>array</td>
+        <td>Select which platforms to include. One result row is returned per platform. Defaults to all 8 platforms.</td>
+      </tr>
+<tr>
+        <td><code>followers</code></td>
+        <td>integer</td>
+        <td>Total followers or subscribers on the creator&#39;s profile. Applied to all selected platforms. Used to determine the tier (Nano / Micro / Mid-tier / Macro / Mega) and base rate.</td>
+      </tr>
+<tr>
+        <td><code>engagementRate</code></td>
+        <td>number</td>
+        <td>Average engagement rate as a percentage (likes + comments + shares ÷ followers × 100). Enter 3.5 for 3.5%. Pricing uses a smooth capped engagement premium and adds an alert when engagement is unusually high for the follower tier.</td>
+      </tr>
+<tr>
+        <td><code>niche</code></td>
+        <td>string</td>
+        <td>The creator&#39;s primary content niche. Affects rate multiplier: Finance pays premium (2.0×), Entertainment pays below average (0.9×).</td>
+      </tr>
+<tr>
+        <td><code>country</code></td>
+        <td>string</td>
+        <td>Country where the influencer is based. Rates vary significantly by market — US creators command the highest rates (2.0×), emerging markets lower (0.5×). Leave empty for global average baseline.</td>
+      </tr>
+<tr>
+        <td><code>averageViews</code></td>
+        <td>integer</td>
+        <td>For YouTube only: average views per video. Used for CPM-based calculation. Leave empty to auto-estimate as 10% of subscribers.</td>
+      </tr>
+<tr>
+        <td><code>currency</code></td>
+        <td>string</td>
+        <td>Currency for all rate estimates. Calculations are in USD first, then converted (EUR: 0.92, GBP: 0.79).</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to push results into in addition to the default dataset. Useful for combining results from multiple runs or integrating with downstream actors.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>ID of a previous actor run to associate this run with. Used for chaining actors in multi-step pipelines.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

@@ -50,11 +50,51 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~rightmove-property-discovery-scraper/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~rightmove-property-discovery-scraper/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;location&quot;: &quot;London&quot;,
+  &quot;operation&quot;: &quot;sale&quot;,
+  &quot;propertyType&quot;: &quot;apartment&quot;
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>location</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>Major UK city to search. Examples: London, Manchester, Birmingham, Leeds, Liverpool, Bristol, Edinburgh, Glasgow. Default: London. City-level searches are more stable than broad regions.</td>
+      </tr>
+<tr>
+        <td><code>operation</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>Choose the listing operation to discover. Use sale for properties offered for purchase or rent for rental listings. Default: sale.</td>
+      </tr>
+<tr>
+        <td><code>propertyType</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>Choose the property category to discover. Options: any, apartment, house, land, commercial. Default: apartment. Use any for the broadest listing set supported by Rightmove.</td>
+      </tr>
+<tr>
+        <td><code>maxItems</code></td>
+        <td>integer</td>
+        <td>Maximum number of property listings to save, from 1 to 1000. Default: 3. Use small values for quick checks and higher values for broader city-level market discovery.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Optional existing Apify dataset ID to append each saved listing to, in addition to this run&#39;s default dataset. Leave empty to write only to the default dataset. Use this when chaining multiple discovery actors into one shared dataset.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional external or Apify run ID copied into each output row and RUN_SUMMARY. Leave empty to omit run tracing. Use this to connect listings back to a parent workflow run.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

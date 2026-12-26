@@ -50,11 +50,36 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~portugal-emergency-wait-times-tracker/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~portugal-emergency-wait-times-tracker/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;districts&quot;: [
+    &quot;Lisboa&quot;
+  ]
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>districts</code></td>
+        <td>array</td>
+        <td>Portuguese districts or autonomous regions to monitor. Select `ALL` for a national SNS snapshot, or select one or more districts such as `Lisboa`, `Porto`, `Faro`, or `Coimbra` for regional monitoring.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to append results to, in addition to the default run dataset. Use this for recurring SNS emergency access dashboards that combine scheduled snapshots into one dataset. Leave blank to write only to the default run dataset.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify actor run to associate results with. The actor copies this value into each dataset item so external workflows can connect SNS emergency wait rows to an upstream schedule, alert, or reporting job. Leave blank for standalone runs.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

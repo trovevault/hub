@@ -50,11 +50,34 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~jd-bias-compliance-risk-auditor/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~jd-bias-compliance-risk-auditor/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;jobDescription&quot;: &quot;Senior Growth Rockstar\n\nWe are looking for a young and energetic digital native to join our fast-paced team in London. The ideal candidate is a native English speaker who can work long hours under pressure, travel at short notice, and thrive in a work-hard-play-hard culture. Must have 10+ years of SaaS experience and be able to lift office equipment when needed. Competitive salary. Remote friendly.&quot;
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>jobDescription</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>Paste the full public or draft job description, including title, location, compensation, requirements, responsibilities, and benefits when available. The actor returns findings, evidence, and rewrite suggestions for this JD.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to append audit results to, in addition to the default run dataset. Use this for recurring recruiting, job-board, or HR review pipelines. Leave blank to write only to the default run dataset.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>ID of an upstream audit, client job, or scheduled workflow to associate with results. The actor copies this value into output rows so external systems can connect findings to their own pipeline. Leave blank for standalone runs.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

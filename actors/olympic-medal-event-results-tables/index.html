@@ -50,11 +50,70 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~olympic-medal-event-results-tables/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~olympic-medal-event-results-tables/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;games&quot;: &quot;Paris 2024&quot;,
+  &quot;sport&quot;: &quot;&quot;
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>games</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>Choose one Olympic Games edition to collect. Examples: Paris 2024, Tokyo 2020, Beijing 2022, and London 2012. Default: Paris 2024.</td>
+      </tr>
+<tr>
+        <td><code>country</code></td>
+        <td>string</td>
+        <td>Optional country filter as a country name or NOC code. Examples: USA, Portugal, Brazil, France, and Japan. Leave empty to include all countries.</td>
+      </tr>
+<tr>
+        <td><code>sport</code></td>
+        <td>string</td>
+        <td>Choose a sport or discipline from the selected Games. Examples: Athletics, Swimming, Judo, and Cycling Track. Leave empty to include all sports.</td>
+      </tr>
+<tr>
+        <td><code>medals</code></td>
+        <td>array</td>
+        <td>Choose which podium medal types to return. Allowed values: gold, silver, and bronze. Default: all three medal types.</td>
+      </tr>
+<tr>
+        <td><code>maxEvents</code></td>
+        <td>integer</td>
+        <td>Set the maximum number of matching medal events to process after country, sport, and medal filters. Range: 1 to 500 events. Default: 400.</td>
+      </tr>
+<tr>
+        <td><code>includeTeamMembers</code></td>
+        <td>boolean</td>
+        <td>Set to true to open event detail pages and extract athlete rows for medal-winning team events. Default: false, which keeps the run focused on medal tables and event podium rows.</td>
+      </tr>
+<tr>
+        <td><code>includeFullEventStandings</code></td>
+        <td>boolean</td>
+        <td>Set to true to open event detail pages and return full event standings, not only medal rows. Default: false. Use with a sport or country filter for faster, smaller runs.</td>
+      </tr>
+<tr>
+        <td><code>maxEventDetails</code></td>
+        <td>integer</td>
+        <td>Limit how many event detail pages are opened when team members or full standings are enabled. Range: 1 to 100 pages. Default: 25.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Optional existing Apify dataset ID where default event-medal rows are also appended with an entityType field. Leave empty to write only to the Actor&#39;s normal datasets.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional workflow identifier copied into output rows for joins, audits, and parent runs. Examples: weekly-olympic-report or portugal-olympic-medals-2024. If omitted, the Apify run ID is used.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

@@ -50,11 +50,70 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~ryanair-fare-finder/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~ryanair-fare-finder/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;originCity&quot;: &quot;Lisbon, Portugal&quot;,
+  &quot;destinationCity&quot;: &quot;London, United Kingdom&quot;
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>originCity</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>Ryanair city to depart from. The dropdown is generated from currently active Ryanair airport cities (212 cities).</td>
+      </tr>
+<tr>
+        <td><code>destinationCity</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>Ryanair destination city. The dropdown is generated from currently active Ryanair airport cities (212 cities). The actor checks whether a direct Ryanair route exists from the selected origin.</td>
+      </tr>
+<tr>
+        <td><code>departureDate</code></td>
+        <td>string</td>
+        <td>Preferred outbound date in YYYY-MM-DD format. Leave blank to automatically search 90 days ahead.</td>
+      </tr>
+<tr>
+        <td><code>returnDate</code></td>
+        <td>string</td>
+        <td>Optional return date in YYYY-MM-DD format. Leave blank for one-way fare results.</td>
+      </tr>
+<tr>
+        <td><code>passengers</code></td>
+        <td>integer</td>
+        <td>Number of adult passengers used to calculate total fare from the per-passenger Ryanair fare shown in the calendar.</td>
+      </tr>
+<tr>
+        <td><code>dateFlexibilityDays</code></td>
+        <td>integer</td>
+        <td>Number of days before and after the selected dates to compare. Larger windows can reveal cheaper nearby dates but produce more combinations.</td>
+      </tr>
+<tr>
+        <td><code>currency</code></td>
+        <td>string</td>
+        <td>Currency code for returned Ryanair fares.</td>
+      </tr>
+<tr>
+        <td><code>maxResults</code></td>
+        <td>integer</td>
+        <td>Maximum fare options to return after sorting by total price and date proximity.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Optional Apify dataset ID to append the same results to, in addition to the default dataset.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional workflow identifier copied into output rows when provided.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

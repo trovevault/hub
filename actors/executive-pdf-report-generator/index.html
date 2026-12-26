@@ -50,11 +50,86 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~executive-pdf-report-generator/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~executive-pdf-report-generator/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;template&quot;: &quot;executive_report&quot;,
+  &quot;title&quot;: &quot;Q4 E-Commerce Margin &amp; Performance Summary&quot;,
+  &quot;subtitle&quot;: &quot;Executive Briefing&quot;,
+  &quot;companyName&quot;: &quot;Trove Vault&quot;,
+  &quot;primaryColor&quot;: &quot;#0f172a&quot;,
+  &quot;accentColor&quot;: &quot;#09b1ba&quot;,
+  &quot;markdownBody&quot;: &quot;## Executive Summary\nCross-border landed cost optimization improved net margin by +2.1% across EU and UK channels.&quot;,
+  &quot;pageSize&quot;: &quot;A4&quot;
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>template</code></td>
+        <td>string</td>
+        <td>Built-in print-ready HTML/CSS template to use when generating a quick single report.</td>
+      </tr>
+<tr>
+        <td><code>title</code></td>
+        <td>string</td>
+        <td>Main document title displayed in the report header.</td>
+      </tr>
+<tr>
+        <td><code>subtitle</code></td>
+        <td>string</td>
+        <td>Optional subtitle displayed under the main report title.</td>
+      </tr>
+<tr>
+        <td><code>companyName</code></td>
+        <td>string</td>
+        <td>Organization or brand name displayed in the report header and footer.</td>
+      </tr>
+<tr>
+        <td><code>primaryColor</code></td>
+        <td>string</td>
+        <td>Primary brand hex color for headers and typography (e.g. #0f172a).</td>
+      </tr>
+<tr>
+        <td><code>accentColor</code></td>
+        <td>string</td>
+        <td>Accent brand hex color for highlights, badges, and chart bars (e.g. #09b1ba).</td>
+      </tr>
+<tr>
+        <td><code>markdownBody</code></td>
+        <td>string</td>
+        <td>Report body written in Markdown (headings, bold, italic, and bullet lists). Rendered inside an Overview section.</td>
+      </tr>
+<tr>
+        <td><code>pageSize</code></td>
+        <td>string</td>
+        <td>PDF page dimensions for rendering.</td>
+      </tr>
+<tr>
+        <td><code>items</code></td>
+        <td>array</td>
+        <td>Optional array of rich report definitions for multi-report batches, KPI grids, inline SVG charts (bar, horizontal_bar, donut), tables, audit scorecards, sales proposals, or invoices. When non-empty, this overrides the Quick Single Report fields above.</td>
+      </tr>
+<tr>
+        <td><code>includeMetadata</code></td>
+        <td>boolean</td>
+        <td>When enabled, includes generatedAt ISO timestamp in dataset output records.</td>
+      </tr>
+<tr>
+        <td><code>maxItems</code></td>
+        <td>integer</td>
+        <td>Safety cap on the number of PDFs generated in a single batch run (1 to 1000).</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Optional Apify Dataset ID to also push generated report records to (in addition to the default dataset).</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

@@ -50,11 +50,66 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~us-ca-salary-calculator/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~us-ca-salary-calculator/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;country&quot;: &quot;US&quot;,
+  &quot;grossIncome&quot;: 70000,
+  &quot;state&quot;: &quot;TX&quot;
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>country</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>United States (USD) or Canada (CAD).</td>
+      </tr>
+<tr>
+        <td><code>grossIncome</code> <span class="badge">required</span></td>
+        <td>integer</td>
+        <td>Annual gross salary in USD (US) or CAD (Canada).</td>
+      </tr>
+<tr>
+        <td><code>state</code></td>
+        <td>string</td>
+        <td>Two-letter US state code (US only). Examples: CA, NY, TX, FL, WA.</td>
+      </tr>
+<tr>
+        <td><code>province</code></td>
+        <td>string</td>
+        <td>Two-letter Canadian province code (Canada only). Examples: ON, BC, AB, QC.</td>
+      </tr>
+<tr>
+        <td><code>filingStatus</code></td>
+        <td>string</td>
+        <td>Tax filing status. Affects US federal brackets and standard deduction.</td>
+      </tr>
+<tr>
+        <td><code>employmentType</code></td>
+        <td>string</td>
+        <td>Employed (W-2/T4) or self-employed. Self-employed pay both sides of payroll tax.</td>
+      </tr>
+<tr>
+        <td><code>compareAll</code></td>
+        <td>boolean</td>
+        <td>If true, calculate for all 50 US states (or all Canadian provinces) and return a sorted comparison. Ignores the state/province field.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to push results into in addition to the default dataset. Useful for combining results from multiple runs or integrating with downstream actors.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>ID of a previous actor run to associate this run with. Used for chaining actors in multi-step pipelines.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

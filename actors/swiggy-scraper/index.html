@@ -50,11 +50,67 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~swiggy-scraper/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~swiggy-scraper/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;searchTerms&quot;: [
+    &quot;biryani&quot;
+  ],
+  &quot;maxResultsPerSearch&quot;: 20
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>searchTerms</code></td>
+        <td>array</td>
+        <td>Keywords to search on Swiggy (for example dish, cuisine, or restaurant name). Leave empty to collect top restaurants in the selected city. Format: one keyword or phrase per line. Examples: biryani, pizza, dosa, burgers. Default: empty when searchUrls is provided, or all city restaurants when both are empty.</td>
+      </tr>
+<tr>
+        <td><code>searchUrls</code></td>
+        <td>array</td>
+        <td>Direct Swiggy city or restaurant URLs to scrape alongside or instead of keyword searches. Format: full https:// URLs on swiggy.com. Examples: https://www.swiggy.com/city/bangalore or https://www.swiggy.com/city/bangalore/andhra-gunpowder-pulikeshi-nagar-frazer-town-rest382471. Default: empty.</td>
+      </tr>
+<tr>
+        <td><code>city</code></td>
+        <td>string</td>
+        <td>Indian city to search for Swiggy restaurants. What it does: targets restaurant availability, delivery times, and pricing for the selected city. Default: bangalore.</td>
+      </tr>
+<tr>
+        <td><code>minRating</code></td>
+        <td>number</td>
+        <td>Minimum average star rating (0 to 5). What it does: excludes restaurants rated below this threshold. Format: decimal or integer between 0 and 5. Examples: 3.5, 4.0, 4.5, or leave empty for no minimum. Default: unset.</td>
+      </tr>
+<tr>
+        <td><code>sortBy</code></td>
+        <td>string</td>
+        <td>Sort order applied to collected Swiggy restaurants. What it does: controls how returned restaurants are ordered. Format: enum value. Examples: relevance, rating_high_to_low, delivery_time, cost_low_to_high, or cost_high_to_low. Default: relevance.</td>
+      </tr>
+<tr>
+        <td><code>maxResultsPerSearch</code></td>
+        <td>integer</td>
+        <td>Maximum number of unique restaurants to collect per search term or direct URL. What it does: caps collection to control runtime and cost. Format: positive integer between 1 and 500. Examples: 20, 60, 100. Default: 60.</td>
+      </tr>
+<tr>
+        <td><code>proxyConfiguration</code></td>
+        <td>object</td>
+        <td>Optional Apify Proxy settings used as an automatic fallback when direct requests receive HTTP 403 or 429. Format: standard Apify proxyConfiguration JSON object. Default: {&quot;useApifyProxy&quot;: false}.</td>
+      </tr>
+<tr>
+        <td><code>maxConcurrency</code></td>
+        <td>integer</td>
+        <td>Maximum number of concurrent search or listing requests. What it does: controls parallel throughput while avoiding rate limits. Format: integer between 1 and 20. Default: 5.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional parent run identifier to load upstream search URLs or terms from its default dataset. Format: 17-character Apify run ID or leave blank to skip. Default: empty.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

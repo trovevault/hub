@@ -50,11 +50,42 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~ufc-mma-fight-history/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~ufc-mma-fight-history/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;fighters&quot;: [
+    &quot;Jon Jones&quot;
+  ],
+  &quot;maxItems&quot;: 10
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>fighters</code></td>
+        <td>array</td>
+        <td>UFC or MMA fighters by name, ESPN fighter URL or ESPN id. Format: one name per line. Examples: Jon Jones, Islam Makhachev, Alex Pereira, Valentina Shevchenko.</td>
+      </tr>
+<tr>
+        <td><code>maxItems</code></td>
+        <td>integer</td>
+        <td>How many of the most recent fights to return for each name, newest first. Example: 10 for recent form, 82 for a full NBA regular season. Each fight is one dataset row.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Existing Apify dataset to append the same rows to, in addition to this run&#39;s default dataset. Useful when several runs feed one dataset.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Your own workflow identifier, copied into every output row as runId. Example: weekly-report-2026-10-12.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

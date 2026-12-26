@@ -50,11 +50,59 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~uk-salary-calculator/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~uk-salary-calculator/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;grossIncome&quot;: 45000
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>grossIncome</code> <span class="badge">required</span></td>
+        <td>integer</td>
+        <td>Annual gross salary in GBP.</td>
+      </tr>
+<tr>
+        <td><code>region</code></td>
+        <td>string</td>
+        <td>Scotland has different income tax bands set by the Scottish Parliament. England, Wales, and Northern Ireland use the same bands.</td>
+      </tr>
+<tr>
+        <td><code>studentLoanPlan</code></td>
+        <td>string</td>
+        <td>Student loan repayment plan. Select &#39;none&#39; if you have no student loan.</td>
+      </tr>
+<tr>
+        <td><code>pensionContribution</code></td>
+        <td>number</td>
+        <td>Employee pension contribution as % of gross salary (reduces taxable income for income tax purposes, but not NI). Common: 5% auto-enrolment.</td>
+      </tr>
+<tr>
+        <td><code>marriageAllowance</code></td>
+        <td>boolean</td>
+        <td>Transfer £1,260 of Personal Allowance to spouse/partner. Saves up to £252/year. Eligible if your income is below £12,570 and your partner is a basic rate taxpayer.</td>
+      </tr>
+<tr>
+        <td><code>isMarriageAllowanceReceiver</code></td>
+        <td>boolean</td>
+        <td>Your Personal Allowance is increased by £1,260 because your partner transferred theirs to you.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to push results into in addition to the default dataset. Useful for combining results from multiple runs or integrating with downstream actors.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>ID of a previous actor run to associate this run with. Used for chaining actors in multi-step pipelines.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

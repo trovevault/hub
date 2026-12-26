@@ -50,11 +50,58 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~google-ads-transparency-scraper/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~google-ads-transparency-scraper/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;targets&quot;: [
+    &quot;Nike&quot;
+  ],
+  &quot;country&quot;: &quot;US&quot;,
+  &quot;maxAds&quot;: 5
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>targets</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>Advertiser names, website domains, or Google advertiser IDs to resolve in the selected country. Examples: Nike, nike.com, AR16735076323512287233. Use a direct advertiser ID for the most stable scheduled runs.</td>
+      </tr>
+<tr>
+        <td><code>country</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>Country whose public Ads Transparency Center results should be checked. Supported values include US, GB, DE, FR, PT, and more. Default: US.</td>
+      </tr>
+<tr>
+        <td><code>maxAds</code></td>
+        <td>integer</td>
+        <td>Maximum number of ad creatives to return per target. Use 5-50 for quick checks and higher values for deeper monitoring. Default: 40; maximum: 1000.</td>
+      </tr>
+<tr>
+        <td><code>shownSince</code></td>
+        <td>string</td>
+        <td>Only keep ads last shown on or after this date. Use YYYY-MM-DD, for example 2026-07-01. Leave empty to keep all returned last-shown dates.</td>
+      </tr>
+<tr>
+        <td><code>firstShownAfter</code></td>
+        <td>string</td>
+        <td>Only keep ads first shown on or after this date. Use YYYY-MM-DD, for example 2026-01-01. Leave empty to keep all returned first-shown dates.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Optional existing Apify dataset ID for pipeline runs. When provided, rows are appended there in addition to the default run dataset. Leave empty for normal one-off runs.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional external run or workflow ID to include in output rows and RUN_SUMMARY. Use it to join scheduled runs with your own monitoring jobs; leave empty when not needed.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

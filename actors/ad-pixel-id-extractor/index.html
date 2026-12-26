@@ -50,11 +50,41 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~ad-pixel-id-extractor/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~ad-pixel-id-extractor/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;urls&quot;: [
+    &quot;https://www.allbirds.com&quot;
+  ]
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>urls</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>List of website URLs to scan for advertising pixel IDs. Enter full URLs (https://example.com) or bare domains (example.com) — https:// is added automatically. The actor scans the page HTML and GTM container files for pixel IDs. Sites behind Cloudflare bot protection may return fewer results.</td>
+      </tr>
+<tr>
+        <td><code>maxConcurrency</code></td>
+        <td>integer</td>
+        <td>Number of URLs to process in parallel. Default: 5. Increase for faster runs on large batches (max 20).</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to push results into in addition to the default dataset. Useful for combining results from multiple runs or integrating with downstream actors.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>ID of a previous actor run to associate this run with. Used for chaining actors in multi-step pipelines.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

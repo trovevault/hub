@@ -50,11 +50,54 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~startup-funding-rounds-tracker/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~startup-funding-rounds-tracker/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;dateRange&quot;: &quot;last_7_days&quot;,
+  &quot;stages&quot;: [
+    &quot;Seed&quot;,
+    &quot;Series A&quot;,
+    &quot;Series B&quot;
+  ]
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>dateRange</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>Controls how far back the actor keeps funding announcements by publication date. Use today for daily lead checks, last_7_days for weekly prospecting, last_90_days for quarterly research, or last_365_days for annual market scans. Default: last_7_days.</td>
+      </tr>
+<tr>
+        <td><code>stages</code></td>
+        <td>array</td>
+        <td>Optional funding stages to keep. Select one or more stages such as Seed, Series A, Growth, Debt, or Undisclosed. If omitted, the actor returns all detected stages, including rows where the announcement does not name a formal stage.</td>
+      </tr>
+<tr>
+        <td><code>minFundingAmount</code></td>
+        <td>integer</td>
+        <td>Optional minimum funding amount in USD. Examples: 1000000, 10000000, 50000000. Rows with a lower parsed USD amount are removed; non-USD or undisclosed amounts are kept only when this field is empty.</td>
+      </tr>
+<tr>
+        <td><code>maxResults</code></td>
+        <td>integer</td>
+        <td>Optional cap on returned rows after filters and deduplication. Use a smaller value for fast lead samples or scheduled smoke tests. Default: 50.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Optional existing Apify dataset ID. When provided, funding rows are appended there in addition to the default run dataset.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional external run or workflow ID to include in RUN_SUMMARY for pipeline tracking. It is not added to public dataset rows.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

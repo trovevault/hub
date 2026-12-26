@@ -50,11 +50,58 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~portugal-supermarket-prices/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~portugal-supermarket-prices/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;supermarkets&quot;: [
+    &quot;continente&quot;
+  ],
+  &quot;keyword&quot;: &quot;leite&quot;,
+  &quot;maxProductsPerSupermarket&quot;: 20
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>supermarkets</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>Choose one or more Portuguese supermarket catalogs to scrape in the same run. Options: Continente, Auchan, and Pingo Doce. Default: all three; the Console prefill uses Continente for a faster first test.</td>
+      </tr>
+<tr>
+        <td><code>keyword</code></td>
+        <td>string</td>
+        <td>Search product names and catalog text. Examples: leite, café, arroz, and detergente. If omitted, Brand can still filter results; if both fields are empty, the Actor scrapes the complete selected catalogs.</td>
+      </tr>
+<tr>
+        <td><code>brand</code></td>
+        <td>string</td>
+        <td>Filter the displayed brand using case- and accent-insensitive free text. Examples: Mimosa, Delta, Compal, and Fairy. If omitted, products from every brand matching Keyword are returned.</td>
+      </tr>
+<tr>
+        <td><code>maxProductsPerSupermarket</code></td>
+        <td>integer</td>
+        <td>Maximum products returned from each selected supermarket. The small default keeps tests fast; raise it up to 20000 for deeper catalog runs.</td>
+      </tr>
+<tr>
+        <td><code>proxyConfiguration</code></td>
+        <td>object</td>
+        <td>Configure Apify Proxy only when a retailer repeatedly blocks direct cloud requests. If omitted, the Actor connects directly, which is the recommended and lowest-cost default.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Enter an existing Apify dataset ID, not a dataset URL, to append a second copy of every product row. If omitted, results are written only to the run&#39;s default dataset.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Add a non-secret workflow, snapshot, campaign, or external job identifier to every output row. Example: weekly-milk-prices. If omitted, runId is not added to product rows.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

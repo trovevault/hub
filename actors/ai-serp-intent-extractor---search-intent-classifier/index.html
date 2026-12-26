@@ -50,11 +50,49 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~ai-serp-intent-extractor---search-intent-classifier/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~ai-serp-intent-extractor---search-intent-classifier/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;keywords&quot;: [
+    &quot;best robot vacuum cleaner&quot;,
+    &quot;how to clean carpet&quot;,
+    &quot;buy dyson v15&quot;,
+    &quot;coffee shops near me&quot;
+  ]
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>keywords</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>List of search keywords to analyze. Each keyword will be searched on Google and classified by search intent. You can add one or multiple keywords — no API key required.</td>
+      </tr>
+<tr>
+        <td><code>language</code></td>
+        <td>string</td>
+        <td>Language code for Google search results (hl parameter). Affects the language of SERP results returned.</td>
+      </tr>
+<tr>
+        <td><code>countryCode</code></td>
+        <td>string</td>
+        <td>Google country code (gl parameter) to localize SERP results. Use this to analyze search intent for a specific market.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to push results into in addition to the default dataset. Useful for combining results from multiple runs or integrating with downstream actors.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>ID of a previous actor run to associate this run with. Used for chaining actors in multi-step pipelines.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

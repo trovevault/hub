@@ -50,11 +50,87 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~vinted-scraper-monitor/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~vinted-scraper-monitor/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;mode&quot;: &quot;scrape_current&quot;,
+  &quot;searchTerms&quot;: [
+    &quot;barbour jacket&quot;
+  ],
+  &quot;countries&quot;: [
+    &quot;fr&quot;
+  ],
+  &quot;maxResultsPerSearch&quot;: 20,
+  &quot;firstRunMode&quot;: &quot;return_current&quot;
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>mode</code></td>
+        <td>string</td>
+        <td>Scrape current listings on every run, or keep a private baseline and return only newly discovered listings on later runs.</td>
+      </tr>
+<tr>
+        <td><code>searchTerms</code></td>
+        <td>array</td>
+        <td>Keywords to scrape or monitor, such as a brand, model, or product description. Every term is checked in every selected country.</td>
+      </tr>
+<tr>
+        <td><code>countries</code></td>
+        <td>array</td>
+        <td>Vinted markets in which every search term should run. Select several countries to search across markets.</td>
+      </tr>
+<tr>
+        <td><code>searchUrls</code></td>
+        <td>array</td>
+        <td>Complete Vinted catalog URLs to scrape or monitor when you need filters such as brand, category, size, color, or condition. Create the search in Vinted, copy its URL, and paste it here.</td>
+      </tr>
+<tr>
+        <td><code>minPrice</code></td>
+        <td>number</td>
+        <td>Exclude listings below this price for keyword-based searches. Currency follows the selected country.</td>
+      </tr>
+<tr>
+        <td><code>maxPrice</code></td>
+        <td>number</td>
+        <td>Exclude listings above this price for keyword-based searches. Currency follows the selected country.</td>
+      </tr>
+<tr>
+        <td><code>sortBy</code></td>
+        <td>string</td>
+        <td>Sort order for scrape_current runs. Monitor mode always uses newest_first to keep new-listing detection accurate.</td>
+      </tr>
+<tr>
+        <td><code>conditions</code></td>
+        <td>array</td>
+        <td>Filter keyword-based searches by Vinted item condition.</td>
+      </tr>
+<tr>
+        <td><code>excludeKeywords</code></td>
+        <td>array</td>
+        <td>Case-insensitive keywords to exclude from output when found in the listing title or brand (for example: replica, broken, box only).</td>
+      </tr>
+<tr>
+        <td><code>brandFilter</code></td>
+        <td>array</td>
+        <td>Only keep listings whose displayed brand matches any of these values (case-insensitive substring match).</td>
+      </tr>
+<tr>
+        <td><code>sizeFilter</code></td>
+        <td>array</td>
+        <td>Only keep listings whose displayed size matches any of these values (case-insensitive exact match, for example: M, L, EU 42).</td>
+      </tr>
+<tr>
+        <td><code>maxResultsPerSearch</code></td>
+        <td>integer</td>
+        <td>Maximum number of the newest listings returned or checked for each term-country or pasted URL. Higher values increase coverage, requests, and cost.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

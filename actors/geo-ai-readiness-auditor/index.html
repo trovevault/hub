@@ -50,11 +50,57 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~geo-ai-readiness-auditor/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~geo-ai-readiness-auditor/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;domains&quot;: [
+    &quot;apify.com&quot;,
+    &quot;stripe.com&quot;
+  ]
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>domains</code></td>
+        <td>array</td>
+        <td>List of domain names or full URLs to audit (for example: apify.com, https://stripe.com).</td>
+      </tr>
+<tr>
+        <td><code>items</code></td>
+        <td>array</td>
+        <td>Optional structured JSON array of items (strings or objects with id, domain, or url). When non-empty, this overrides the Domains list above.</td>
+      </tr>
+<tr>
+        <td><code>includeMetadata</code></td>
+        <td>boolean</td>
+        <td>When enabled, includes an ISO 8601 auditedAt timestamp on every result.</td>
+      </tr>
+<tr>
+        <td><code>maxItems</code></td>
+        <td>integer</td>
+        <td>Safety cap on how many domains to audit in a single batch run (1 to 10000).</td>
+      </tr>
+<tr>
+        <td><code>timeoutMs</code></td>
+        <td>integer</td>
+        <td>Per-resource HTTP fetch timeout in milliseconds (3000 to 30000).</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Optional Apify dataset ID to receive a copy of all output records for downstream pipeline integration.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional pipeline run identifier attached as runId on every output record.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

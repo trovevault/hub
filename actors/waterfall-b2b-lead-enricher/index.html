@@ -50,11 +50,57 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~waterfall-b2b-lead-enricher/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~waterfall-b2b-lead-enricher/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;domains&quot;: [
+    &quot;stripe.com&quot;,
+    &quot;apify.com&quot;
+  ]
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>domains</code></td>
+        <td>array</td>
+        <td>List of company domains to enrich (e.g. stripe.com, apify.com). Ignored if the advanced Leads / Accounts JSON array is non-empty.</td>
+      </tr>
+<tr>
+        <td><code>emails</code></td>
+        <td>array</td>
+        <td>Optional list of work email addresses (e.g. alice@stripe.com). Corporate domains are extracted automatically; free email providers are flagged.</td>
+      </tr>
+<tr>
+        <td><code>items</code></td>
+        <td>array</td>
+        <td>Optional array of lead or account objects. Each item requires at least one of domain, companyName, or email. When non-empty, this overrides the Company domains and Work email addresses lists.</td>
+      </tr>
+<tr>
+        <td><code>includeMetadata</code></td>
+        <td>boolean</td>
+        <td>When enabled, includes fieldConfidence, sourcesUsed, and processedAt timestamp on every output item.</td>
+      </tr>
+<tr>
+        <td><code>maxItems</code></td>
+        <td>integer</td>
+        <td>Optional safety cap on how many items to process in a single batch run (1 to 10000).</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Optional Apify dataset ID to receive a copy of all output records for downstream pipeline integration.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional pipeline run identifier attached as runId on every output record.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

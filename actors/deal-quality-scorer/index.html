@@ -50,11 +50,86 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~deal-quality-scorer/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~deal-quality-scorer/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;productUrls&quot;: [
+    {
+      &quot;url&quot;: &quot;https://www.brooklinen.com/products/pride-stripe-beach-towel-last-call&quot;
+    },
+    {
+      &quot;url&quot;: &quot;https://www.allbirds.com/products/mens-tree-runners&quot;
+    }
+  ]
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>productUrls</code></td>
+        <td>array</td>
+        <td>One or more product page URLs to score. Use real product-detail-page URLs, not category or search pages. The actor supports major marketplaces, common storefront platforms, and generic product pages through structured data, platform-specific extractors, visible prices, and optional CSS selectors.</td>
+      </tr>
+<tr>
+        <td><code>historyDatasetName</code></td>
+        <td>string</td>
+        <td>Name of the shared dataset that stores price observations across runs. Keep the same value over time to turn one-off checks into a reusable price-history product.</td>
+      </tr>
+<tr>
+        <td><code>historyDatasetId</code></td>
+        <td>string</td>
+        <td>Existing dataset ID to use instead of the named history dataset. Best when another workflow already owns the history dataset for a client, category, or long-running monitor.</td>
+      </tr>
+<tr>
+        <td><code>historyLookbackDays</code></td>
+        <td>integer</td>
+        <td>Number of days of stored observations to use when scoring each deal. Use 90 for campaign monitoring or 365 for stronger fake-markup detection.</td>
+      </tr>
+<tr>
+        <td><code>minimumHistoryPoints</code></td>
+        <td>integer</td>
+        <td>Minimum number of prior observations before the actor treats a score as mature instead of provisional. Lower values make the actor faster to trust, but less conservative.</td>
+      </tr>
+<tr>
+        <td><code>dedupeWindowHours</code></td>
+        <td>integer</td>
+        <td>If the latest saved observation for a product has the same current price and claimed reference price within this many hours, the actor skips writing a duplicate history row. This keeps the history dataset clean and cheap.</td>
+      </tr>
+<tr>
+        <td><code>persistObservation</code></td>
+        <td>boolean</td>
+        <td>When enabled, each successful extraction is appended to the history dataset so future runs become smarter. Leave this on unless you only want a one-off QA run.</td>
+      </tr>
+<tr>
+        <td><code>includeHistorySnapshot</code></td>
+        <td>boolean</td>
+        <td>Include a compact array of recent observations in each output row. Useful for QA, dashboards, audit trails, and downstream interfaces.</td>
+      </tr>
+<tr>
+        <td><code>maxHistoryEntriesInOutput</code></td>
+        <td>integer</td>
+        <td>Maximum number of recent observations to include in the historySnapshot array when snapshots are enabled. Lower values keep outputs lighter.</td>
+      </tr>
+<tr>
+        <td><code>platformHint</code></td>
+        <td>string</td>
+        <td>Force a platform if you already know the storefront type. Leave this on auto for mixed or unknown URLs so the actor can choose the cheapest working path.</td>
+      </tr>
+<tr>
+        <td><code>enableHtmlFallback</code></td>
+        <td>boolean</td>
+        <td>If enabled, the actor falls back to HTML extraction using JSON-LD, meta tags, common price selectors, and optional custom selectors when platform-specific endpoints are unavailable.</td>
+      </tr>
+<tr>
+        <td><code>titleSelector</code></td>
+        <td>string</td>
+        <td>Optional CSS selector for product title extraction on generic or custom storefronts. You can provide multiple selectors separated by commas or new lines.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

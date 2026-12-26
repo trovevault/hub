@@ -50,11 +50,49 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~e-commerce-tech-stack-detector/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~e-commerce-tech-stack-detector/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;startUrls&quot;: [
+    {
+      &quot;url&quot;: &quot;https://www.allbirds.com&quot;
+    },
+    {
+      &quot;url&quot;: &quot;https://www.brooklinen.com&quot;
+    },
+    {
+      &quot;url&quot;: &quot;https://www.kyliecosmetics.com&quot;
+    }
+  ]
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>startUrls</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>Homepage URLs of e-commerce stores to analyse. Use the store homepage, not a product, category, or checkout page. The detector scans homepage HTML and scripts to fingerprint the platform (Shopify, WooCommerce, Magento, etc.) and installed apps (Klaviyo, Gorgias, Klarna, etc.). Add up to 1,000 stores per run; duplicate URLs are skipped automatically.</td>
+      </tr>
+<tr>
+        <td><code>proxyConfiguration</code></td>
+        <td>object</td>
+        <td>Optional proxy settings. Use Apify Residential proxies if stores block datacenter IPs.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to push results into in addition to the default dataset. Useful for combining results from multiple runs or integrating with downstream actors.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>ID of a previous actor run to associate this run with. Used for chaining actors in multi-step pipelines.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

@@ -50,11 +50,52 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~f1-race-history/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~f1-race-history/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;drivers&quot;: [
+    &quot;Max Verstappen&quot;
+  ],
+  &quot;maxItems&quot;: 10
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>drivers</code></td>
+        <td>array</td>
+        <td>Formula 1 drivers by full name, surname or three-letter code. Format: one name per line. Examples: Max Verstappen, Lando Norris, Charles Leclerc, HAM.</td>
+      </tr>
+<tr>
+        <td><code>teams</code></td>
+        <td>array</td>
+        <td>Formula 1 teams (constructors) by name. Each race returns one row per team driver. Format: one team per line. Examples: Red Bull, Ferrari, McLaren, Mercedes.</td>
+      </tr>
+<tr>
+        <td><code>maxItems</code></td>
+        <td>integer</td>
+        <td>How many of the most recent race results to return for each name, newest first. Example: 10 for recent form, 24 for a full season. Each result is one dataset row; team requests return one row per driver.</td>
+      </tr>
+<tr>
+        <td><code>season</code></td>
+        <td>string</td>
+        <td>Season to read, as its year. Example: 2025. Leave empty to get the most recent races across seasons.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Existing Apify dataset to append the same rows to, in addition to this run&#39;s default dataset. Useful when several runs feed one dataset.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Your own workflow identifier, copied into every output row as runId. Example: weekly-report-2026-10-12.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

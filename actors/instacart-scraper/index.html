@@ -50,11 +50,62 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~instacart-scraper/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~instacart-scraper/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;searchTerms&quot;: [
+    &quot;milk&quot;
+  ],
+  &quot;maxResultsPerSearch&quot;: 20
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>searchTerms</code></td>
+        <td>array</td>
+        <td>Keywords or product names to search on Instacart. What it does: runs a cross-retailer keyword search on instacart.com in USD. Format: one keyword or phrase per line. Examples: milk, organic eggs, avocados, olive oil. Default: empty.</td>
+      </tr>
+<tr>
+        <td><code>searchUrls</code></td>
+        <td>array</td>
+        <td>Direct Instacart search, store, or product detail URLs to scrape alongside or instead of keyword searches. What it does: extracts products directly from the provided Instacart URLs. Format: full https:// URLs on www.instacart.com. Examples: https://www.instacart.com/store/s?k=coffee, https://www.instacart.com/store/safeway/storefront, or https://www.instacart.com/products/7079-lucerne-dairy-farms-milk-128-oz. Default: empty.</td>
+      </tr>
+<tr>
+        <td><code>minPrice</code></td>
+        <td>number</td>
+        <td>Lower bound for product price in USD. What it does: excludes products priced below this threshold. Format: non-negative number. Examples: 2, 5.5, or leave empty for no minimum. Default: unset.</td>
+      </tr>
+<tr>
+        <td><code>maxPrice</code></td>
+        <td>number</td>
+        <td>Upper bound for product price in USD. What it does: excludes products priced above this threshold. Format: positive number greater than or equal to minPrice. Examples: 15, 50, or leave empty for no maximum. Default: unset.</td>
+      </tr>
+<tr>
+        <td><code>maxResultsPerSearch</code></td>
+        <td>integer</td>
+        <td>Maximum number of unique products to collect per search term or direct Instacart URL. What it does: caps product expansion to control runtime and cost. Format: positive integer between 1 and 2000. Examples: 20, 60, 100, or 500. Default: 60.</td>
+      </tr>
+<tr>
+        <td><code>proxyConfiguration</code></td>
+        <td>object</td>
+        <td>Optional Apify Proxy settings for routing requests. What it does: routes requests through Apify Proxy when enabled. Format: standard Apify proxyConfiguration JSON object. Default: {&quot;useApifyProxy&quot;: false}.</td>
+      </tr>
+<tr>
+        <td><code>maxConcurrency</code></td>
+        <td>integer</td>
+        <td>Maximum number of parallel HTTP requests processed by the scraper. What it does: limits concurrent connections to avoid rate limiting. Format: positive integer between 1 and 20. Default: 5.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional parent run or workflow identifier copied into every output row as runId. What it does: links output records back to an upstream pipeline. Format: alphanumeric string or 17-character Apify run ID. Examples: aBcD1234efGh5678i, daily-us-01, or leave blank to skip. Default: empty.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

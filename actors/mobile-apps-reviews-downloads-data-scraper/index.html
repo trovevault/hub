@@ -50,11 +50,81 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~mobile-apps-reviews-downloads-data-scraper/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~mobile-apps-reviews-downloads-data-scraper/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;apps&quot;: [
+    &quot;https://play.google.com/store/apps/details?id=com.duolingo&quot;,
+    &quot;https://apps.apple.com/us/app/duolingo-language-lessons/id570060128&quot;
+  ],
+  &quot;countries&quot;: [
+    &quot;us&quot;
+  ],
+  &quot;maxReviewsPerApp&quot;: 5
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>apps</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>One or more mobile apps to analyze. The actor detects the store from each value and accepts Google Play URLs such as `https://play.google.com/store/apps/details?id=com.duolingo`, App Store URLs such as `https://apps.apple.com/us/app/duolingo-language-lessons/id570060128`, Google Play package IDs such as `com.duolingo`, or Apple numeric app IDs such as `570060128`. Use exact app URLs when possible because they remove ambiguity and keep large runs more reliable. For 500 apps, keep `maxReviewsPerApp` modest unless you need deep review sampling.</td>
+      </tr>
+<tr>
+        <td><code>countries</code></td>
+        <td>array</td>
+        <td>Country codes to query for store-specific ratings, rankings, metadata, and reviews. The actor uses ISO 3166-1 alpha-2 codes such as `us`, `gb`, `de`, or `br` and creates app-country rows so you can compare market differences. Start with one country for smoke tests, then add priority markets for competitor analysis. More countries multiply the number of requests and increase runtime.</td>
+      </tr>
+<tr>
+        <td><code>maxReviewsPerApp</code></td>
+        <td>integer</td>
+        <td>Maximum number of public review rows to collect for each app and country. The actor uses this cap separately for each detected store-country pair and also uses the sampled reviews for sentiment, complaint themes, and opportunity signals. Use 5 to 20 for fast monitoring, 50 to 200 for practical competitor research, and higher values only when you need broader review evidence. Higher values improve theme coverage but take longer and make 500-app runs more expensive.</td>
+      </tr>
+<tr>
+        <td><code>includeReviews</code></td>
+        <td>boolean</td>
+        <td>When enabled, the actor collects public written reviews for each app and country. Reviews are useful for sentiment, theme clustering, complaint monitoring, and support triage. Disable this when you only need app metadata, ratings, and install ranges for a very large app list.</td>
+      </tr>
+<tr>
+        <td><code>includeAppMetadata</code></td>
+        <td>boolean</td>
+        <td>When enabled, the actor emits one app-level row per app and country with rating, rating count, approximate Play Store installs, category, developer, price, version, and update metadata. Keep this enabled for competitor benchmarking and scheduled monitoring. Disable it only when you want review rows without app-level summaries.</td>
+      </tr>
+<tr>
+        <td><code>analysisMode</code></td>
+        <td>string</td>
+        <td>Controls how much interpretation is added to the raw store data. `basic` returns store fields and simple review sentiment. `sentiment` adds app-level rating health and review sentiment summaries. `themes` adds lightweight complaint and praise themes from review text. Use `themes` for product research and `basic` for the cheapest large runs.</td>
+      </tr>
+<tr>
+        <td><code>maxConcurrency</code></td>
+        <td>integer</td>
+        <td>Maximum number of app-country jobs processed in parallel. The actor uses this to keep 500-app runs fast without opening browsers. Use 3 to 8 for stable public scraping and lower it if stores throttle requests. Higher values can finish faster but may increase rate-limit errors.</td>
+      </tr>
+<tr>
+        <td><code>requestDelayMillis</code></td>
+        <td>integer</td>
+        <td>Small delay before each app-country job starts. The actor uses this to reduce request bursts against public store endpoints. Use `0` for small tests, 100 to 500 for larger competitor lists, and higher values if you see temporary throttling. Larger delays improve politeness but increase total runtime.</td>
+      </tr>
+<tr>
+        <td><code>proxyConfiguration</code></td>
+        <td>object</td>
+        <td>Proxy settings for public store requests. The actor passes this setting to supported HTTP clients when available and still soft-fails individual blocked app-country jobs. Enable Apify Proxy only if Google Play or App Store requests return HTTP 403, 429, CAPTCHA, or region-specific blocks. Leave it disabled for normal runs to keep costs lower.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to append results to, in addition to the default run dataset. Use this for scheduled mobile app monitoring pipelines that combine several runs into one long-term dataset. Leave blank to write only to the default run dataset.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify actor run to associate results with. The actor copies this value into each dataset row so external workflows can connect app intelligence to an upstream job, client account, or monitoring batch. Leave blank for standalone runs.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

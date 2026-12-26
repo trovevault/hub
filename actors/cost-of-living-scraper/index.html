@@ -50,11 +50,61 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~cost-of-living-scraper/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~cost-of-living-scraper/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;cities&quot;: [
+    &quot;New York&quot;,
+    &quot;London&quot;,
+    &quot;Lisbon&quot;,
+    &quot;Berlin&quot;,
+    &quot;Bangkok&quot;,
+    &quot;Buenos Aires&quot;,
+    &quot;Medellin&quot;,
+    &quot;Tallinn&quot;,
+    &quot;Tbilisi&quot;,
+    &quot;Bali&quot;
+  ],
+  &quot;referenceSalary&quot;: 80000
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>cities</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>List of city names to scrape cost of living data for. Use common English names — e.g. &#39;Lisbon&#39;, &#39;Buenos Aires&#39;, &#39;New York&#39;, &#39;Bali&#39;. Each city returns 20+ fields: monthly budget, rent, groceries, utilities, internet, transport, remote work score, purchasing power, and salary stretch factor.</td>
+      </tr>
+<tr>
+        <td><code>referenceSalary</code></td>
+        <td>integer</td>
+        <td>Your annual salary in USD, used to compute how far it would stretch in each city. Example: 80000 means $80,000/year. The actor returns equivalentSalary (what $80k buys in each city) and salaryStretchFactor (e.g. 2.3x means your salary goes 2.3x further than in New York).</td>
+      </tr>
+<tr>
+        <td><code>referenceCurrency</code></td>
+        <td>string</td>
+        <td>Currency of your reference salary. Used for labelling only — all cost data is normalised to USD for cross-city comparison.</td>
+      </tr>
+<tr>
+        <td><code>maxConcurrency</code></td>
+        <td>integer</td>
+        <td>Maximum number of concurrent HTTP requests. Keep between 1 and 5 to avoid rate limiting from the data source.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to push results into in addition to the default dataset. Useful for combining results from multiple runs or integrating with downstream actors.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>ID of a previous actor run to associate this run with. Used for chaining actors in multi-step pipelines.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

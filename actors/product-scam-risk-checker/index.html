@@ -50,11 +50,43 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~product-scam-risk-checker/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~product-scam-risk-checker/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;urls&quot;: [
+    {
+      &quot;url&quot;: &quot;https://webscraper.io/test-sites/e-commerce/static&quot;,
+      &quot;label&quot;: &quot;demo store homepage&quot;
+    },
+    {
+      &quot;url&quot;: &quot;https://webscraper.io/test-sites/e-commerce/static/product/31&quot;,
+      &quot;label&quot;: &quot;demo product page&quot;
+    }
+  ]
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>urls</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>Shopping, store, product, landing, or deal URLs to check for visible scam-risk and seller-trust signals. Each URL produces one output row.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Optional existing Apify dataset ID. When provided, results are appended there in addition to the default run dataset.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional external run or workflow ID to include in the run summary for pipeline tracking.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

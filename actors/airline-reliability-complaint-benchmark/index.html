@@ -50,11 +50,48 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~airline-reliability-complaint-benchmark/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~airline-reliability-complaint-benchmark/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;market&quot;: &quot;united_states&quot;,
+  &quot;airlines&quot;: [
+    &quot;delta&quot;,
+    &quot;united&quot;
+  ]
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>market</code></td>
+        <td>string</td>
+        <td>Choose All markets for international comparison, or one market for a country-specific benchmark. International scores normalize each airline&#39;s position within its local peer cohort.</td>
+      </tr>
+<tr>
+        <td><code>airlines</code></td>
+        <td>array</td>
+        <td>Select airlines from one or several countries. Labels include the market code. Leave empty to return every comparable airline in the chosen scope.</td>
+      </tr>
+<tr>
+        <td><code>reportUrl</code></td>
+        <td>string</td>
+        <td>Optional official report URL for a historical backfill when one specific market is selected. It cannot be combined with All markets.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Optional Apify dataset ID. The Actor appends the same normalized benchmark rows for dashboards or data pipelines.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional ID copied into every row so this run can be joined with your workflow metadata.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

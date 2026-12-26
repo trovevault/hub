@@ -50,11 +50,62 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~zomato-scraper/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~zomato-scraper/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;searchTerms&quot;: [
+    &quot;pizza&quot;
+  ],
+  &quot;maxResultsPerSearch&quot;: 20
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>searchTerms</code></td>
+        <td>array</td>
+        <td>Optional keywords or cuisine names to search on Zomato. What it does: searches matching cuisine or restaurant listings in the selected city, or leaves empty to browse top restaurants in that city. Format: one keyword or phrase per line. Examples: pizza, biryani, north indian, or cafe.</td>
+      </tr>
+<tr>
+        <td><code>searchUrls</code></td>
+        <td>array</td>
+        <td>Direct Zomato city, cuisine, delivery, or restaurant URLs to scrape alongside or instead of keyword searches. What it does: extracts restaurant listings directly from pasted Zomato URLs. Format: full https:// URLs on zomato.com. Examples: https://www.zomato.com/mumbai/restaurants or https://www.zomato.com/bangalore/restaurants/pizza. Default: empty.</td>
+      </tr>
+<tr>
+        <td><code>city</code></td>
+        <td>string</td>
+        <td>Indian city to search when using search terms or browsing top restaurants. What it does: targets Zomato listings for the chosen metropolitan area. Format: full city name. Default: Mumbai.</td>
+      </tr>
+<tr>
+        <td><code>minRating</code></td>
+        <td>number</td>
+        <td>Lower bound for restaurant rating between 0 and 5. What it does: excludes restaurants rated below this threshold. Format: decimal or integer between 0 and 5. Examples: 3.5, 4.0, or 4.5. Default: unset.</td>
+      </tr>
+<tr>
+        <td><code>maxResultsPerSearch</code></td>
+        <td>integer</td>
+        <td>Maximum number of unique restaurants to collect per keyword or per direct Zomato URL. What it does: caps pagination to control runtime and cost. Format: positive integer between 1 and 2000. Examples: 20, 60, 100, or 500. Default: 60.</td>
+      </tr>
+<tr>
+        <td><code>proxyConfiguration</code></td>
+        <td>object</td>
+        <td>Apify Proxy settings for Zomato requests. Residential proxies are enabled by default for reliable Cloud extraction. Format: standard Apify proxyConfiguration JSON object.</td>
+      </tr>
+<tr>
+        <td><code>maxConcurrency</code></td>
+        <td>integer</td>
+        <td>Maximum number of concurrent search tasks to process in parallel. Format: integer between 1 and 20. Default: 5.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional parent run or workflow identifier copied into every output row as runId. What it does: links output records back to an upstream pipeline. Format: alphanumeric string or 17-character Apify run ID. Default: empty.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

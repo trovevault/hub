@@ -50,11 +50,90 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~freelancer-rate-calculator/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~freelancer-rate-calculator/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;desiredAnnualIncome&quot;: 60000,
+  &quot;countries&quot;: [
+    &quot;United States&quot;
+  ],
+  &quot;billingModels&quot;: [
+    &quot;Hourly&quot;,
+    &quot;Daily (8h)&quot;,
+    &quot;Weekly&quot;,
+    &quot;Monthly Retainer&quot;,
+    &quot;Project Minimum (5 days)&quot;
+  ],
+  &quot;currency&quot;: &quot;USD&quot;,
+  &quot;weeklyWorkingHours&quot;: 40,
+  &quot;billableTimePercent&quot;: 65,
+  &quot;annualVacationDays&quot;: 20,
+  &quot;annualOverheadCosts&quot;: 5000,
+  &quot;desiredProfitMargin&quot;: 15
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>desiredAnnualIncome</code> <span class="badge">required</span></td>
+        <td>integer</td>
+        <td>Target net income per year in your local currency — what you want to actually take home after taxes and expenses.</td>
+      </tr>
+<tr>
+        <td><code>countries</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>One or more countries to calculate rates for. Each country uses its own estimated self-employed tax rate. You&#39;ll get one set of results per country.</td>
+      </tr>
+<tr>
+        <td><code>billingModels</code></td>
+        <td>array</td>
+        <td>Select which billing models to include in the output. All five are selected by default — deselect any you don&#39;t need.</td>
+      </tr>
+<tr>
+        <td><code>currency</code></td>
+        <td>string</td>
+        <td>Currency symbol to display in results. All input values should be in this currency.</td>
+      </tr>
+<tr>
+        <td><code>weeklyWorkingHours</code></td>
+        <td>integer</td>
+        <td>Total hours you work per week — including admin, sales, and learning, not just billable client work.</td>
+      </tr>
+<tr>
+        <td><code>billableTimePercent</code></td>
+        <td>integer</td>
+        <td>Percentage of your working hours that are billable to clients. Most freelancers bill 60–70%. The rest goes to admin, sales, and learning.</td>
+      </tr>
+<tr>
+        <td><code>annualVacationDays</code></td>
+        <td>integer</td>
+        <td>Total days off per year (paid and unpaid). Used to calculate your actual working weeks per year.</td>
+      </tr>
+<tr>
+        <td><code>annualOverheadCosts</code></td>
+        <td>integer</td>
+        <td>Yearly business expenses — software subscriptions, equipment, accountant fees, health insurance, marketing. Enter 0 if unsure.</td>
+      </tr>
+<tr>
+        <td><code>desiredProfitMargin</code></td>
+        <td>integer</td>
+        <td>Extra margin on top of all costs to reinvest in your business or build a buffer. 10–20% is typical for freelancers.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to push results into in addition to the default dataset. Useful for combining results from multiple runs or integrating with downstream actors.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>ID of a previous actor run to associate this run with. Used for chaining actors in multi-step pipelines.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

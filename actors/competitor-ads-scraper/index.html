@@ -50,11 +50,69 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~competitor-ads-scraper/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~competitor-ads-scraper/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;targets&quot;: [
+    &quot;Nike&quot;
+  ],
+  &quot;country&quot;: &quot;FR&quot;,
+  &quot;platforms&quot;: [
+    &quot;google&quot;,
+    &quot;meta&quot;,
+    &quot;tiktok&quot;,
+    &quot;linkedin&quot;,
+    &quot;bing&quot;
+  ]
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>targets</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>Brand names, company names, domains, or ad keywords to search. Examples: Nike, Shopify, nike.com, running shoes. Use specific brand names for cleaner competitor monitoring.</td>
+      </tr>
+<tr>
+        <td><code>country</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>Market to search using ISO 3166-1 alpha-2 country codes. Use an EU/EEA country such as FR, DE, PT, or ES for the broadest five-platform coverage. US returns platforms that support US public ad library results.</td>
+      </tr>
+<tr>
+        <td><code>maxAdsPerPlatform</code></td>
+        <td>integer</td>
+        <td>Maximum ad records to request from each selected platform per target. Use 5-25 for quick competitor checks and higher values for deeper monitoring. Higher values increase runtime and compute cost.</td>
+      </tr>
+<tr>
+        <td><code>platforms</code></td>
+        <td>array</td>
+        <td>Ad library platforms to include. Default: all five. Some platforms only support specific countries; unsupported platform-country combinations are skipped and reported in RUN_SUMMARY.</td>
+      </tr>
+<tr>
+        <td><code>shownSince</code></td>
+        <td>string</td>
+        <td>Only keep ads shown on or after this date when the platform exposes compatible dates. Use YYYY-MM-DD, for example 2026-07-01. Leave empty to keep the platform default range.</td>
+      </tr>
+<tr>
+        <td><code>firstShownAfter</code></td>
+        <td>string</td>
+        <td>Only keep ads first shown on or after this date when the platform exposes compatible first-shown dates. Use YYYY-MM-DD, for example 2026-01-01. Leave empty to keep all returned dates.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Optional existing Apify dataset ID for pipeline runs. Rows are appended there in addition to the default run dataset. Leave empty for normal one-off runs.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional external run or workflow ID to include in output rows and RUN_SUMMARY. Use it to join scheduled runs with your own monitoring jobs; leave empty when not needed.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

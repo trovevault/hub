@@ -50,11 +50,44 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~quarterly-earnings-monitor/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~quarterly-earnings-monitor/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;tickers&quot;: [
+    &quot;AAPL&quot;,
+    &quot;MSFT&quot;,
+    &quot;NVDA&quot;
+  ],
+  &quot;period&quot;: &quot;last_4_quarters&quot;
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>tickers</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>Public company ticker symbols to monitor. Use common US exchange tickers such as AAPL, MSFT, NVDA, AMZN, or TSLA.</td>
+      </tr>
+<tr>
+        <td><code>period</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>How many recent fiscal quarters to return for each ticker. Longer ranges are useful for trend analysis but produce more rows.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Optional Apify dataset ID. When supplied, the actor appends the same rows to that dataset for pipeline workflows.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional ID copied into output rows so you can join this run with your own workflow metadata.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

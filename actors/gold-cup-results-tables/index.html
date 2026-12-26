@@ -50,11 +50,69 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~gold-cup-results-tables/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~gold-cup-results-tables/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;season&quot;: &quot;2013&quot;
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>season</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>Supported Gold Cup season or edition. New seasons work after the public dataset adds the matching source file and the actor is updated to expose it.</td>
+      </tr>
+<tr>
+        <td><code>stage</code></td>
+        <td>string</td>
+        <td>Tournament stage to return. League phase is used by UEFA club competitions with a single table.</td>
+      </tr>
+<tr>
+        <td><code>group</code></td>
+        <td>string</td>
+        <td>Optional exact group filter such as Group A. Leave blank or all to include every group or league-phase table.</td>
+      </tr>
+<tr>
+        <td><code>team</code></td>
+        <td>string</td>
+        <td>Optional team or club name filter. Match rows include games where either team contains this text.</td>
+      </tr>
+<tr>
+        <td><code>includeMatches</code></td>
+        <td>boolean</td>
+        <td>Whether to return match rows with dates, teams, scores, stage, round, status, and winner.</td>
+      </tr>
+<tr>
+        <td><code>includeStandings</code></td>
+        <td>boolean</td>
+        <td>Whether to calculate standings from completed group-stage or league-phase matches.</td>
+      </tr>
+<tr>
+        <td><code>completedOnly</code></td>
+        <td>boolean</td>
+        <td>When enabled, match rows include only games that already have a full-time score. Standings are always calculated from completed matches.</td>
+      </tr>
+<tr>
+        <td><code>maxMatches</code></td>
+        <td>integer</td>
+        <td>Maximum match rows to return after filters. Use a small value for test runs and a larger value for full exports.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to append Gold Cup matches and standings to in addition to this run&#39;s default datasets.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional workflow identifier copied into output rows when provided.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

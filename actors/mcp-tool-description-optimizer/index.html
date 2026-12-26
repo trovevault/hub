@@ -50,11 +50,45 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~mcp-tool-description-optimizer/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~mcp-tool-description-optimizer/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;toolsJson&quot;: &quot;{\n  \&quot;tools\&quot;: [\n    {\n      \&quot;name\&quot;: \&quot;search_documents\&quot;,\n      \&quot;description\&quot;: \&quot;Search docs\&quot;,\n      \&quot;inputSchema\&quot;: {\n        \&quot;type\&quot;: \&quot;object\&quot;,\n        \&quot;properties\&quot;: {\n          \&quot;query\&quot;: { \&quot;type\&quot;: \&quot;string\&quot;, \&quot;description\&quot;: \&quot;query\&quot; },\n          \&quot;limit\&quot;: { \&quot;type\&quot;: \&quot;integer\&quot; }\n        },\n        \&quot;required\&quot;: [\&quot;query\&quot;]\n      }\n    },\n    {\n      \&quot;name\&quot;: \&quot;find_document\&quot;,\n      \&quot;description\&quot;: \&quot;Find a document\&quot;,\n      \&quot;inputSchema\&quot;: {\n        \&quot;type\&quot;: \&quot;object\&quot;,\n        \&quot;properties\&quot;: {\n          \&quot;query\&quot;: { \&quot;type\&quot;: \&quot;string\&quot; },\n          \&quot;limit\&quot;: { \&quot;type\&quot;: \&quot;integer\&quot; }\n        },\n        \&quot;required\&quot;: [\&quot;query\&quot;]\n      }\n    },\n    {\n      \&quot;name\&quot;: \&quot;delete_document\&quot;,\n      \&quot;description\&quot;: \&quot;Delete a document by id\&quot;,\n      \&quot;inputSchema\&quot;: {\n        \&quot;type\&quot;: \&quot;object\&quot;,\n        \&quot;properties\&quot;: {\n          \&quot;documentId\&quot;: { \&quot;type\&quot;: \&quot;string\&quot; },\n          \&quot;confirm\&quot;: { \&quot;type\&quot;: \&quot;boolean\&quot;, \&quot;description\&quot;: \&quot;confirm deletion\&quot; }\n        },\n        \&quot;required\&quot;: [\&quot;documentId\&quot;, \&quot;confirm\&quot;]\n      }\n    }\n  ]\n}&quot;,
+  &quot;agentContext&quot;: &quot;Knowledge-base agent with document search, retrieval, update, and deletion tools.&quot;
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>toolsJson</code></td>
+        <td>string</td>
+        <td>Paste MCP tool definitions as JSON. Accepted formats: a single {&quot;name&quot;:&quot;...&quot;} tool, an array like [{&quot;name&quot;:&quot;search_documents&quot;}], or a tools/list response such as {&quot;tools&quot;:[...]}. Leave blank only when runId points to a previous run dataset containing tool rows.</td>
+      </tr>
+<tr>
+        <td><code>agentContext</code></td>
+        <td>string</td>
+        <td>Describe the agent workflow, tool catalog, or repeated wrong-tool-call pattern. Examples: &quot;support agent with search and ticket update tools&quot; or &quot;knowledge-base agent with search and delete tools&quot;. Leave blank for generic MCP routing guidance.</td>
+      </tr>
+<tr>
+        <td><code>optimizationGoal</code></td>
+        <td>string</td>
+        <td>Choose the main optimization target. tool_selection_accuracy gives the broadest rewrite, reduce_wrong_tool_calls emphasizes use/avoid boundaries, schema_clarity focuses on argument metadata, and compact_descriptions keeps output shorter. Default: tool_selection_accuracy.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Optional Apify dataset ID that receives a copy of every output row in addition to the default run dataset. Use an existing dataset ID such as &quot;abc123&quot; for shared review pipelines. Leave blank to write only to the default dataset.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional upstream Apify run ID used for pipeline joins and dataset reuse. If toolsJson is blank, the actor reads MCP tool rows from that run&#39;s default dataset; otherwise it copies this ID into each output row. Leave blank for standalone runs.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

@@ -50,11 +50,85 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~conference-events-scout/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~conference-events-scout/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;categories&quot;: [
+    &quot;AI &amp; Machine Learning&quot;
+  ],
+  &quot;region&quot;: &quot;Worldwide&quot;,
+  &quot;maxResults&quot;: 5,
+  &quot;companyDescription&quot;: &quot;A B2B SaaS company selling web data, scraping automation, and AI data workflows to developers, agencies, and e-commerce teams.&quot;,
+  &quot;aiProvider&quot;: &quot;none&quot;
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>categories</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>One or more conference markets to search. The actor uses maintained public directories for each category, deduplicates events, then ranks them against your company description. Choose focused categories for cleaner recommendations, or several categories when building a broader event pipeline.</td>
+      </tr>
+<tr>
+        <td><code>region</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>Geographic region to keep in the final results. The actor filters by detected country, city, and directory region text. Use Worldwide for discovery, or choose Europe, North America, Asia Pacific, Middle East &amp; Africa, or Latin America when your team can only act in specific markets.</td>
+      </tr>
+<tr>
+        <td><code>dateFrom</code></td>
+        <td>string</td>
+        <td>Start of the event date range in YYYY-MM-DD format. Leave blank to use today&#39;s date. The actor keeps conferences that start on or after this date.</td>
+      </tr>
+<tr>
+        <td><code>dateTo</code></td>
+        <td>string</td>
+        <td>End of the event date range in YYYY-MM-DD format. Leave blank to use one year from today. A 6 to 12 month window usually gives enough lead time for speaking submissions, sponsorship planning, and travel decisions.</td>
+      </tr>
+<tr>
+        <td><code>maxResults</code></td>
+        <td>integer</td>
+        <td>Maximum number of ranked conference opportunities to save. Lower values keep runs cheaper and focus on the strongest matches. Use 5 to 20 for review runs, or 50 to 100 when building a larger event database.</td>
+      </tr>
+<tr>
+        <td><code>companyDescription</code></td>
+        <td>string</td>
+        <td>Short description of the company, product, audience, and commercial goal used for AI scoring. Example: A B2B SaaS company selling web data and automation workflows to developers, agencies, and e-commerce teams. Better context produces more useful ICP match scores, engagement recommendations, and talk ideas.</td>
+      </tr>
+<tr>
+        <td><code>aiProvider</code></td>
+        <td>string</td>
+        <td>AI service used for opportunity scoring. The default uses Apify&#39;s OpenRouter integration and does not require your own LLM token on Apify Cloud. Choose another provider only when you want the actor to use your own API key instead.</td>
+      </tr>
+<tr>
+        <td><code>aiApiKey</code></td>
+        <td>string</td>
+        <td>API key for your selected AI provider. Leave blank when using OpenRouter via Apify or No AI scoring. The key is used only for the scoring request, is stored encrypted by Apify, and is never written to the dataset or logs.</td>
+      </tr>
+<tr>
+        <td><code>aiModel</code></td>
+        <td>string</td>
+        <td>Optional model name for AI scoring. Leave blank to use the actor default for the selected provider. Examples: openai/gpt-4o-mini for OpenRouter, gpt-4o-mini for OpenAI, claude-3-5-haiku-latest for Anthropic, or gemini-1.5-flash for Google.</td>
+      </tr>
+<tr>
+        <td><code>aiBaseUrl</code></td>
+        <td>string</td>
+        <td>Base URL for an OpenAI-compatible provider, such as https://api.your-provider.com/v1. Use this only when AI Provider is OpenAI-compatible endpoint. Leave blank for OpenRouter, OpenAI, Anthropic, Google, or No AI scoring.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to append the same conference opportunity rows to, in addition to the default run dataset. Use this for pipeline chaining or shared dashboards. Leave blank to use only the default run dataset.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional run identifier copied to output rows for downstream tracing. Use this when another actor, scheduler, or workflow needs to link these opportunities back to a larger campaign run. Leave blank for standalone runs.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

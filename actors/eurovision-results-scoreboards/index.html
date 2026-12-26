@@ -50,11 +50,53 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~eurovision-results-scoreboards/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~eurovision-results-scoreboards/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;startYear&quot;: 2025,
+  &quot;endYear&quot;: 2025,
+  &quot;stages&quot;: [
+    &quot;final&quot;
+  ]
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>startYear</code> <span class="badge">required</span></td>
+        <td>integer</td>
+        <td>Set the first Eurovision Song Contest year to retrieve. Range: 1956 to 2030. Examples: 2025 for a compact current-year run or 1956 for a full historical export. Default: 2025.</td>
+      </tr>
+<tr>
+        <td><code>endYear</code> <span class="badge">required</span></td>
+        <td>integer</td>
+        <td>Set the last Eurovision Song Contest year to retrieve. Range: 1956 to 2030. Use the same value as Start Year for one contest; wider ranges return more rows. Default: 2025.</td>
+      </tr>
+<tr>
+        <td><code>stages</code></td>
+        <td>array</td>
+        <td>Choose which contest stages to include in result rows. Use final-only for the cleanest one-row-per-finalist export, or all stages for semi-final plus final analysis. Default: final.</td>
+      </tr>
+<tr>
+        <td><code>includeVoteDetails</code></td>
+        <td>boolean</td>
+        <td>Set to true to write individual country-by-country scoreboard rows for score types such as total, public, and jury. Default: false, which keeps only compact result rows in the main dataset.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Optional existing Apify dataset ID where default result rows are also appended. Leave empty to write only to the Actor&#39;s default dataset and optional Vote Details dataset.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional workflow identifier copied into output rows for joins, audits, and parent runs. Examples: eurovision-2025-final or weekly-song-contest-report. Leave empty for null.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

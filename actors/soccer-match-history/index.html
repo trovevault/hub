@@ -50,11 +50,52 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~soccer-match-history/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~soccer-match-history/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;players&quot;: [
+    &quot;Bukayo Saka&quot;
+  ],
+  &quot;maxItems&quot;: 10
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>players</code></td>
+        <td>array</td>
+        <td>Football (soccer) players by name, ESPN player URL or ESPN id. Format: one name per line. Examples: Bukayo Saka, Erling Haaland, Kylian Mbappe, Lamine Yamal.</td>
+      </tr>
+<tr>
+        <td><code>teams</code></td>
+        <td>array</td>
+        <td>Clubs by name, ESPN club URL or ESPN id. Covers the club&#39;s domestic league plus Champions League, Europa League and Conference League. Format: one club per line. Examples: Arsenal, Real Madrid, Benfica, Bayern Munich.</td>
+      </tr>
+<tr>
+        <td><code>maxItems</code></td>
+        <td>integer</td>
+        <td>How many of the most recent matches to return for each name, newest first. Example: 10 for recent form, 82 for a full NBA regular season. Each matche is one dataset row.</td>
+      </tr>
+<tr>
+        <td><code>season</code></td>
+        <td>string</td>
+        <td>Season to read, as the year it starts. Example: 2025 for 2025-26. Leave empty to get the most recent matches, going back across seasons until maxItems is reached.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Existing Apify dataset to append the same rows to, in addition to this run&#39;s default dataset. Useful when several runs feed one dataset.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Your own workflow identifier, copied into every output row as runId. Example: weekly-report-2026-10-12.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

@@ -50,11 +50,53 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~ai-commerce-agent-readiness-auditor/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~ai-commerce-agent-readiness-auditor/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;startUrls&quot;: [
+    {
+      &quot;url&quot;: &quot;https://demo.saleor.io/&quot;,
+      &quot;label&quot;: &quot;Saleor demo storefront&quot;
+    }
+  ],
+  &quot;shoppingTasks&quot;: [
+    &quot;Find a product suitable as a gift&quot;,
+    &quot;Find shipping or delivery information&quot;
+  ]
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>startUrls</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>One or more public e-commerce site URLs to audit. Use homepages or storefront entry points for the clearest signal. The actor runs browser-based checks and returns a readiness score with evidence and recommended fixes.</td>
+      </tr>
+<tr>
+        <td><code>shoppingTasks</code></td>
+        <td>array</td>
+        <td>Natural-language shopping jobs to test. Use tasks that match how a shopper or AI agent would ask for products, policies, or purchase help. Keep the list short for routine monitoring.</td>
+      </tr>
+<tr>
+        <td><code>proxyConfiguration</code></td>
+        <td>object</td>
+        <td>Proxy settings for browser visits. Leave disabled for open stores. Enable Apify Proxy when a store blocks datacenter traffic, returns 403 or 429, or shows regional shopping flows only from specific locations.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to append audit rows to, in addition to the default run dataset. Use this for scheduled monitoring across multiple runs.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>ID of an upstream client job, audit, or scheduled workflow. The actor copies this value into output rows so external systems can join results later.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

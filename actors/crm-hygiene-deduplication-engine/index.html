@@ -50,11 +50,92 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~crm-hygiene-deduplication-engine/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~crm-hygiene-deduplication-engine/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;records&quot;: [
+    {
+      &quot;id&quot;: &quot;crm-101&quot;,
+      &quot;firstName&quot;: &quot;Sarah&quot;,
+      &quot;lastName&quot;: &quot;Jenkins&quot;,
+      &quot;email&quot;: &quot;SARAH.JENKINS@ACME.COM&quot;,
+      &quot;phone&quot;: &quot;(415) 555-0192&quot;,
+      &quot;company&quot;: &quot;Acme Corp., Inc.&quot;,
+      &quot;website&quot;: &quot;https://www.acme.com/about&quot;,
+      &quot;title&quot;: &quot;VP of Revenue Operations&quot;
+    },
+    {
+      &quot;id&quot;: &quot;crm-102&quot;,
+      &quot;fullName&quot;: &quot;Sarah Jenkins&quot;,
+      &quot;email&quot;: &quot;sarah.jenkins@acme.com&quot;,
+      &quot;phone&quot;: &quot;+1 415 555 0192&quot;,
+      &quot;company&quot;: &quot;Acme&quot;,
+      &quot;title&quot;: &quot;Vice President, RevOps&quot;
+    },
+    {
+      &quot;id&quot;: &quot;crm-103&quot;,
+      &quot;fullName&quot;: &quot;Sara Jenkins&quot;,
+      &quot;phone&quot;: &quot;(415) 555-0192 ext 42&quot;,
+      &quot;company&quot;: &quot;Acme Inc.&quot;,
+      &quot;website&quot;: &quot;acme.com&quot;
+    },
+    {
+      &quot;id&quot;: &quot;crm-104&quot;,
+      &quot;firstName&quot;: &quot;Marcus&quot;,
+      &quot;lastName&quot;: &quot;Vance&quot;,
+      &quot;email&quot;: &quot;sales@globex.io&quot;,
+      &quot;phone&quot;: &quot;(212) 555-0144&quot;,
+      &quot;company&quot;: &quot;Globex GmbH&quot;,
+      &quot;title&quot;: &quot;Director of Engineering&quot;
+    }
+  ],
+  &quot;defaultCountryCode&quot;: &quot;US&quot;,
+  &quot;fuzzyThreshold&quot;: 0.85,
+  &quot;maxRecords&quot;: 1000
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>csvUrl</code></td>
+        <td>string</td>
+        <td>Optional public HTTP(S) URL to an RFC-4180 CSV file containing CRM contact records.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Optional Apify Dataset ID to read raw CRM records from instead of passing records inline.</td>
+      </tr>
+<tr>
+        <td><code>records</code></td>
+        <td>array</td>
+        <td>Array of raw CRM contact objects to clean and deduplicate.</td>
+      </tr>
+<tr>
+        <td><code>defaultCountryCode</code></td>
+        <td>string</td>
+        <td>Default ISO 3166-1 alpha-2 country code used when formatting local phone numbers to E.164.</td>
+      </tr>
+<tr>
+        <td><code>fuzzyThreshold</code></td>
+        <td>number</td>
+        <td>Minimum Dice bigram similarity (0.0 to 1.0) required to merge contacts sharing the same canonical domain.</td>
+      </tr>
+<tr>
+        <td><code>maxRecords</code></td>
+        <td>integer</td>
+        <td>Safety cap on the number of input records processed in a single batch run (1 to 100000).</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional pipeline correlation or Apify run ID attached to every output Golden Record.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

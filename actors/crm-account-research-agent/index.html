@@ -50,11 +50,49 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~crm-account-research-agent/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~crm-account-research-agent/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;accountList&quot;: &quot;Apify | apify.com | Developer platform account. Interested in web data, automation, and AI agent workflows.\nOpenAI | openai.com | AI platform account for developer and enterprise workflows.&quot;
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>accountList</code></td>
+        <td>string</td>
+        <td>Paste one account per line. Use `Company | domain | notes`, for example `Apify | apify.com | Developer platform account`. The domain and notes are optional, but adding a domain improves research quality.</td>
+      </tr>
+<tr>
+        <td><code>researchGoal</code></td>
+        <td>string</td>
+        <td>Business goal for the account brief. This changes the recommended angle, hooks, and next actions.</td>
+      </tr>
+<tr>
+        <td><code>marketContext</code></td>
+        <td>string</td>
+        <td>Optional ICP, product, geography, campaign, or market context. Add this when the brief should evaluate fit against a specific offer or segment.</td>
+      </tr>
+<tr>
+        <td><code>maxAccounts</code></td>
+        <td>integer</td>
+        <td>Maximum number of account records to research in this run. Lower values keep test runs fast and cheap.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to append account briefs to, in addition to the default run dataset. Leave blank to use only the default run dataset.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Pipeline run ID to copy into output rows for downstream traceability. Leave blank for standalone runs.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

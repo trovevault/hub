@@ -50,11 +50,56 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~sustainable-travel-certification-tracker/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~sustainable-travel-certification-tracker/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;locations&quot;: [
+    &quot;Portugal&quot;
+  ],
+  &quot;certifications&quot;: [
+    &quot;green_key&quot;,
+    &quot;travelife&quot;
+  ],
+  &quot;maxResults&quot;: 5
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>locations</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>Countries or destinations to search for certified sustainable travel businesses. The actor matches these values against official certification directories and returns certified properties in matching places. Use country names such as `Portugal`, `Spain`, or `Costa Rica` for the most reliable results. Add multiple locations to compare certified supply across markets. More locations create more directory requests and may take longer.</td>
+      </tr>
+<tr>
+        <td><code>certifications</code></td>
+        <td>array</td>
+        <td>Sustainability certification programs to include. The actor searches official or program-owned directories for selected certifications and normalizes matching listings into one dataset. Use `Green Key` for broad tourism establishments and `Travelife` for certified accommodation providers. `EarthCheck` is accepted for compatibility, but public directory access may require a downloadable gated list, so it can be reported as unavailable in the run summary.</td>
+      </tr>
+<tr>
+        <td><code>maxResults</code></td>
+        <td>integer</td>
+        <td>Maximum number of certified business rows to return across all selected locations and certifications. The actor stops adding rows once this limit is reached, while still writing a run summary with source diagnostics. Use 5 to 20 for quick tests, 50 to 200 for market research, and higher values for larger destination inventories. Higher values give broader coverage but take longer.</td>
+      </tr>
+<tr>
+        <td><code>proxyConfiguration</code></td>
+        <td>object</td>
+        <td>Proxy settings for public certification directory requests. The actor uses normal HTTP requests first and soft-fails blocked sources into the run summary. Enable Apify Proxy only if a certification directory returns HTTP 403, 429, CAPTCHA, or regional blocking. Leave it disabled for normal runs to keep costs lower.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to append results to, in addition to the default run dataset. Use this for scheduled sustainable travel certification monitoring pipelines that combine multiple runs into one long-term dataset. Leave blank to write only to the default run dataset.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify actor run to associate results with. The actor copies this value into each dataset row so external workflows can connect certified travel inventory to an upstream job, client account, or monitoring batch. Leave blank for standalone runs.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

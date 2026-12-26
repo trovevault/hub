@@ -50,11 +50,47 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~competitor-intelligence-scraper---funnel-pricing-conversion/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~competitor-intelligence-scraper---funnel-pricing-conversion/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;competitorUrls&quot;: [
+    &quot;https://notion.so&quot;,
+    &quot;https://airtable.com&quot;
+  ]
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>competitorUrls</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>List of competitor website URLs to analyse. The actor will crawl each site and reconstruct its sales funnel — including lead magnets, CTAs, pricing model, upsells, and conversion tactics. Add one or more competitors to compare side by side.</td>
+      </tr>
+<tr>
+        <td><code>maxPagesPerSite</code></td>
+        <td>integer</td>
+        <td>Maximum number of pages to crawl per competitor website. Higher values give a more complete funnel picture but take longer. Recommended: 15–30 for most SaaS sites.</td>
+      </tr>
+<tr>
+        <td><code>language</code></td>
+        <td>string</td>
+        <td>Language header sent with requests. Affects the language of content returned by the competitor&#39;s server if they serve localised versions.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to push results into in addition to the default dataset. Useful for combining results from multiple runs or integrating with downstream actors.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>ID of a previous actor run to associate this run with. Used for chaining actors in multi-step pipelines.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

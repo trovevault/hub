@@ -50,11 +50,57 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~job-posting-age-anomaly-detector/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~job-posting-age-anomaly-detector/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;city&quot;: &quot;Munich&quot;,
+  &quot;functionArea&quot;: &quot;Software Engineering&quot;,
+  &quot;ageThresholdDays&quot;: 60,
+  &quot;maxResults&quot;: 5
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>city</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>City to scan for job postings. The actor returns postings that match this local market. Example: Munich, Berlin, London, Lisbon. Use the city name a job seeker would type into a job board.</td>
+      </tr>
+<tr>
+        <td><code>functionArea</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>Job family to scan. The actor expands this into practical search terms and labels every output row with the selected area. Example: Customer Success, Software Engineering, Sales, Marketing. Pick the closest business function.</td>
+      </tr>
+<tr>
+        <td><code>keywords</code></td>
+        <td>array</td>
+        <td>Optional job titles, skills, or phrases to make the scan more precise. Keywords are matched against job titles and descriptions, then combined with the selected function area. Example: backend engineer, client success, growth manager. Leave empty for a broader function-area scan.</td>
+      </tr>
+<tr>
+        <td><code>ageThresholdDays</code></td>
+        <td>integer</td>
+        <td>Number of days after which a job posting is flagged as unusually old. Example: 60 means postings open for 60 days or more are marked as age anomalies. Lower values catch more roles but add noise.</td>
+      </tr>
+<tr>
+        <td><code>maxResults</code></td>
+        <td>integer</td>
+        <td>Maximum rows to return after filtering and deduplication. Example: 50 for a quick scan, 200 for a broader market check. Higher values take longer.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to append results to, in addition to the default run dataset. Leave blank to use only the default run dataset.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify actor run to associate results with. Used for pipeline chaining and multi-step workflows. Leave blank for standalone runs.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

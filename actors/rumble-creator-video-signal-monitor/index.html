@@ -50,11 +50,58 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~rumble-creator-video-signal-monitor/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~rumble-creator-video-signal-monitor/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;queries&quot;: [
+    &quot;technology news&quot;
+  ],
+  &quot;lookbackDays&quot;: 14,
+  &quot;maxResults&quot;: 1
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>channelUrls</code></td>
+        <td>array</td>
+        <td>Rumble channel URLs to inspect. Use this when you already know the creators or publishers you want to monitor. Some channel pages may require stronger proxy settings than search pages.</td>
+      </tr>
+<tr>
+        <td><code>queries</code></td>
+        <td>array</td>
+        <td>Keywords, creator names, brand terms, or topics to search on Rumble. Use this for influencer discovery, brand monitoring, or emerging-topic tracking.</td>
+      </tr>
+<tr>
+        <td><code>lookbackDays</code></td>
+        <td>integer</td>
+        <td>Number of recent days to treat as current activity when scoring video momentum. Older public videos may still be returned, but they receive lower recency scores.</td>
+      </tr>
+<tr>
+        <td><code>maxResults</code></td>
+        <td>integer</td>
+        <td>Maximum enriched video or search-result rows to return per channel or query. The actor may inspect extra candidates and suppress blocked detail pages so the final dataset stays clean.</td>
+      </tr>
+<tr>
+        <td><code>proxyConfiguration</code></td>
+        <td>object</td>
+        <td>Proxy settings for Rumble page requests. Residential Apify Proxy is recommended for cloud runs because Rumble may return HTTP 403 to datacenter traffic.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to append results to, in addition to the default run dataset. Use this for long-lived creator monitoring tables.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>External run, campaign, or workflow ID to copy into each dataset row for downstream pipeline matching.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

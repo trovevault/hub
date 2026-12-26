@@ -50,11 +50,47 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~motogp-race-history/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~motogp-race-history/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;riders&quot;: [
+    &quot;Marc Marquez&quot;
+  ],
+  &quot;maxItems&quot;: 10
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>riders</code></td>
+        <td>array</td>
+        <td>Current MotoGP, Moto2 or Moto3 riders by full name, surname or race number. Format: one name per line. Examples: Marc Marquez, Francesco Bagnaia, Pedro Acosta, 93.</td>
+      </tr>
+<tr>
+        <td><code>maxItems</code></td>
+        <td>integer</td>
+        <td>How many of the most recent races and sprints to return for each rider, newest first. Example: 10 for recent form, 44 for a full season of races and sprints. Each session is one dataset row.</td>
+      </tr>
+<tr>
+        <td><code>season</code></td>
+        <td>string</td>
+        <td>Season to read, as its year. Example: 2025. Leave empty to get the most recent races, going back up to four seasons.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Existing Apify dataset to append the same rows to, in addition to this run&#39;s default dataset. Useful when several runs feed one dataset.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Your own workflow identifier, copied into every output row as runId. Example: weekly-report-2026-10-12.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

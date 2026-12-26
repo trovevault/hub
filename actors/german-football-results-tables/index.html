@@ -50,11 +50,61 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~german-football-results-tables/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~german-football-results-tables/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;leagues&quot;: [
+    &quot;bundesliga&quot;
+  ]
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>leagues</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>German football competitions to retrieve. The actor fetches fixtures, scores, and standings for each selected competition, then returns a normalized dataset across men&#39;s and women&#39;s football. Select one league for a compact run or several competitions to compare Bundesliga, 2. Bundesliga, 3. Liga, DFB-Pokal, Frauen-Bundesliga, and 2. Frauen-Bundesliga in one dataset. Standings apply to league competitions only; DFB-Pokal returns match rows.</td>
+      </tr>
+<tr>
+        <td><code>season</code></td>
+        <td>integer</td>
+        <td>Season start year to retrieve. German football seasons use the first year of the season, so 2025 means the 2025/2026 season for most competitions. Use a recent year such as 2024 or 2025 for the most complete data. Older seasons may be less complete depending on community-maintained records.</td>
+      </tr>
+<tr>
+        <td><code>round</code></td>
+        <td>integer</td>
+        <td>Optional round or matchday number to retrieve for match rows. When filled, the actor returns only that matchday or cup round, for example 1 for opening matchday or an early DFB-Pokal round. Leave blank to retrieve all matches in the selected season. Standings are season tables and are not filtered to a historical round.</td>
+      </tr>
+<tr>
+        <td><code>includeMatches</code></td>
+        <td>boolean</td>
+        <td>Whether to return match rows with teams, dates, scores, status, winner, and round. Disable this only when you need league tables without fixtures. Recommended: keep enabled for most workflows because match rows are the primary result feed.</td>
+      </tr>
+<tr>
+        <td><code>includeStandings</code></td>
+        <td>boolean</td>
+        <td>Whether to return current season standings rows for league competitions. The actor ignores standings for DFB-Pokal because cup competitions do not have a league table, and the Round input does not rewind tables to a historical matchday. Disable this to reduce output size when you only need fixtures and results.</td>
+      </tr>
+<tr>
+        <td><code>maxMatches</code></td>
+        <td>integer</td>
+        <td>Maximum match rows to return for each selected competition after round filtering. Higher values give a fuller season dataset but produce more rows and take longer. Use 10 to 20 for testing or matchday updates, and 500 for full league seasons and cup runs.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to append results to, in addition to the default run dataset. Leave blank to use only the default run dataset. Use this when chaining scheduled football updates into a long-lived database or dashboard dataset.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify actor run or workflow step to associate with output rows. The actor copies this value into each row when provided, which helps connect German football results to pipeline runs. Leave blank for standalone runs.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

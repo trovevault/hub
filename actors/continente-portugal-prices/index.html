@@ -50,11 +50,50 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~continente-portugal-prices/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~continente-portugal-prices/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;keyword&quot;: &quot;leite&quot;,
+  &quot;maxProductsPerSupermarket&quot;: 20
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>keyword</code></td>
+        <td>string</td>
+        <td>Search Continente product names and catalog text. Examples: leite, café, arroz, and detergente. If omitted, Brand can still filter results; if both fields are empty, the Actor scrapes the complete catalog.</td>
+      </tr>
+<tr>
+        <td><code>brand</code></td>
+        <td>string</td>
+        <td>Filter the displayed brand using case- and accent-insensitive free text. Examples: Continente, Mimosa, Delta, and Compal. If omitted, products from every brand matching Keyword are returned.</td>
+      </tr>
+<tr>
+        <td><code>maxProductsPerSupermarket</code></td>
+        <td>integer</td>
+        <td>Maximum products returned from Continente. The small default keeps tests fast; raise it up to 20000 for deeper catalog runs.</td>
+      </tr>
+<tr>
+        <td><code>proxyConfiguration</code></td>
+        <td>object</td>
+        <td>Uses Apify residential proxy in Portugal by default because Continente rejects direct cloud requests and residential IPs from other countries. If you pick Apify Proxy without a country, Portugal is used. Change it only when testing another access route.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Enter an existing Apify dataset ID, not a dataset URL, to append a second copy of every product row. If omitted, results are written only to the run&#39;s default dataset.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Add a non-secret workflow, snapshot, campaign, or external job identifier to every output row. Example: weekly-milk-prices. If omitted, runId is not added to product rows.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

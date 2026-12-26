@@ -50,11 +50,77 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~olx-marketplace-listings-scraper/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~olx-marketplace-listings-scraper/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;query&quot;: &quot;iPhone 15&quot;,
+  &quot;countries&quot;: [
+    &quot;pt&quot;
+  ]
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>query</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>Keyword or phrase to search for in listing titles and descriptions, for example iPhone 15, mountain bike, or apartment Lisbon.</td>
+      </tr>
+<tr>
+        <td><code>countries</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>OLX country marketplaces to search with the same keyword. Results from every selected country are normalized into one dataset.</td>
+      </tr>
+<tr>
+        <td><code>category</code></td>
+        <td>string</td>
+        <td>Optional normalized category filter. The Actor maps this selection to the closest category available in every chosen OLX marketplace.</td>
+      </tr>
+<tr>
+        <td><code>location</code></td>
+        <td>string</td>
+        <td>Optional city, region, state, or district name. Listings are filtered when the marketplace exposes a matching public location.</td>
+      </tr>
+<tr>
+        <td><code>minPrice</code></td>
+        <td>number</td>
+        <td>Optional minimum listing price, applied independently in each marketplace&#39;s local currency.</td>
+      </tr>
+<tr>
+        <td><code>maxPrice</code></td>
+        <td>number</td>
+        <td>Optional maximum listing price, applied independently in each marketplace&#39;s local currency.</td>
+      </tr>
+<tr>
+        <td><code>sort</code></td>
+        <td>string</td>
+        <td>Choose the preferred result order. Availability depends on the selected marketplace; the Actor preserves marketplace order when a native sort is unavailable.</td>
+      </tr>
+<tr>
+        <td><code>maxResults</code></td>
+        <td>integer</td>
+        <td>Maximum number of listings to save from each selected country. The total can reach this value multiplied by the number of countries, so higher values take longer and cost more.</td>
+      </tr>
+<tr>
+        <td><code>proxyConfiguration</code></td>
+        <td>object</td>
+        <td>Proxy settings used for Brazil, India, and Pakistan. The default residential proxy improves access but adds proxy usage charges; it is ignored for other marketplaces.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Optional existing Apify dataset ID. Each result is appended to that dataset as well as this run&#39;s default dataset.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional parent workflow identifier copied into every output row and the run summary.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

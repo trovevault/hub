@@ -50,11 +50,54 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~ecommerce-migration-risk-auditor/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~ecommerce-migration-risk-auditor/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;storeUrls&quot;: [
+    {
+      &quot;url&quot;: &quot;https://webscraper.io/test-sites/e-commerce/static&quot;,
+      &quot;label&quot;: &quot;demo e-commerce storefront&quot;
+    }
+  ]
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>storeUrls</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>Public e-commerce store URLs to audit for migration complexity and readiness signals.</td>
+      </tr>
+<tr>
+        <td><code>targetPlatform</code></td>
+        <td>string</td>
+        <td>Platform the store is being assessed against. Choose the likely target of the migration plan.</td>
+      </tr>
+<tr>
+        <td><code>knownSourcePlatform</code></td>
+        <td>string</td>
+        <td>Optional. Use this only when you already know the current platform. Otherwise the Actor infers it from public signals.</td>
+      </tr>
+<tr>
+        <td><code>proxyConfiguration</code></td>
+        <td>object</td>
+        <td>Optional Apify Proxy configuration for stores that block automated datacenter requests.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Optional existing Apify dataset ID. When provided, results are appended there in addition to the default run dataset.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional external workflow or client ID copied into output rows for downstream joins.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

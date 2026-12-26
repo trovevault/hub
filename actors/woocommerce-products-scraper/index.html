@@ -50,11 +50,77 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~woocommerce-products-scraper/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~woocommerce-products-scraper/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;domains&quot;: [
+    &quot;porterandyork.com&quot;
+  ],
+  &quot;maxProducts&quot;: 25
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>domains</code></td>
+        <td>array</td>
+        <td>One or more WooCommerce store domains (porterandyork.com), category URLs (https://store.com/product-category/coffee), or product URLs (https://store.com/product/dark-roast). Accepts with or without https:// or www.</td>
+      </tr>
+<tr>
+        <td><code>storeKeywords</code></td>
+        <td>array</td>
+        <td>Optional keywords to filter products by name, category, tags, SKU, or description. Leave empty to scrape all products.</td>
+      </tr>
+<tr>
+        <td><code>maxProducts</code></td>
+        <td>integer</td>
+        <td>Maximum number of matching products to scrape per target. Set to 0 (default) for the full catalogue, or 25/100 for a quick sample.</td>
+      </tr>
+<tr>
+        <td><code>outputMode</code></td>
+        <td>string</td>
+        <td>Choose one row per product (default) or one flat row per variation ID (useful for Excel and SKU tables).</td>
+      </tr>
+<tr>
+        <td><code>onSaleOnly</code></td>
+        <td>boolean</td>
+        <td>When enabled, returns only products currently on sale.</td>
+      </tr>
+<tr>
+        <td><code>inStockOnly</code></td>
+        <td>boolean</td>
+        <td>When enabled, excludes out-of-stock products.</td>
+      </tr>
+<tr>
+        <td><code>minPrice</code></td>
+        <td>number</td>
+        <td>Exclude products priced below this amount in the store currency.</td>
+      </tr>
+<tr>
+        <td><code>maxPrice</code></td>
+        <td>number</td>
+        <td>Exclude products priced above this amount in the store currency.</td>
+      </tr>
+<tr>
+        <td><code>proxyConfiguration</code></td>
+        <td>object</td>
+        <td>Proxy settings. Enable Apify Proxy (Residential) if a store blocks datacenter IPs.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Optional existing Apify dataset ID to also push results into.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional parent run ID copied into every output row as runId.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

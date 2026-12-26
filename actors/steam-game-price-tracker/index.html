@@ -50,11 +50,43 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~steam-game-price-tracker/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~steam-game-price-tracker/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;games&quot;: [
+    &quot;Cyberpunk 2077&quot;,
+    &quot;730&quot;,
+    &quot;Elden Ring&quot;
+  ]
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>games</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>List of game titles or numeric Steam App IDs to look up. You can mix titles and IDs in the same list. To find a game&#39;s App ID, open its Steam store page — the number in the URL is the ID (e.g. store.steampowered.com/app/730/ → ID is 730). Using the App ID is more reliable than the title for exact matches.</td>
+      </tr>
+<tr>
+        <td><code>country</code></td>
+        <td>string</td>
+        <td>Two-letter ISO 3166-1 country code for regional pricing and currency. Examples: us (USD), gb (GBP), de (EUR), fr (EUR), au (AUD), br (BRL), jp (JPY). Default: us</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to push results into in addition to the default dataset. Useful for combining results from multiple runs or integrating with downstream actors.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>ID of a previous actor run to associate this run with. Used for chaining actors in multi-step pipelines.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

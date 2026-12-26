@@ -50,11 +50,68 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~professional-cycling-results-classifications/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~professional-cycling-results-classifications/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;raceName&quot;: &quot;Tour de France&quot;,
+  &quot;year&quot;: 2024,
+  &quot;resultScope&quot;: &quot;winners_only&quot;,
+  &quot;maxRankPerClassification&quot;: 1,
+  &quot;includeStagePositions&quot;: false
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>raceName</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>The race to return. Only the three Grand Tours are available: Tour de France (113 editions, 1903 to 2026), Giro d&#39;Italia (109 editions, 1909 to 2026), and La Vuelta Ciclista a Espana (80 editions, 1935 to 2025). All other entries are kept so that saved inputs stay valid. They return no rows and a message that the race is not available.</td>
+      </tr>
+<tr>
+        <td><code>customRaceName</code></td>
+        <td>string</td>
+        <td>Used only when Race is set to Other race. Only the three Grand Tours are available, so any other name returns no rows and a message that the race is not available. Kept so that saved inputs stay valid.</td>
+      </tr>
+<tr>
+        <td><code>year</code> <span class="badge">required</span></td>
+        <td>integer</td>
+        <td>Race edition to return. The archives cover the Tour de France 1903 to 2026, the Giro d&#39;Italia 1909 to 2026, and the Vuelta a Espana 1935 to 2025, except years in which the race was not held. Any other year returns no rows and a message with the available years. Recent editions have the most complete tables.</td>
+      </tr>
+<tr>
+        <td><code>resultScope</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>Controls how much race information is returned. Winners Only returns classification winners and stage winners; Classifications returns the final GC, points, mountains, youth, and team rankings where the archive has them; Stage Results returns stage rankings; Full Race combines classifications and stages. Recommended: Winners Only for fast lookups, Full Race for analytics datasets.</td>
+      </tr>
+<tr>
+        <td><code>maxRankPerClassification</code></td>
+        <td>integer</td>
+        <td>Maximum ranking position to return for each classification or stage. The actor keeps rows from rank 1 up to this value, so 1 returns winners and 10 returns top tens. Higher values produce larger datasets and longer runs. Recommended: 1 for dashboards, 10 to 25 for analysis.</td>
+      </tr>
+<tr>
+        <td><code>includeStagePositions</code></td>
+        <td>boolean</td>
+        <td>When enabled, stage scopes return rider positions for each stage up to Max Rank Per Classification. When disabled, stage scopes return only stage winners. This is useful when you want a compact winners dataset but still need all classification winners.</td>
+      </tr>
+<tr>
+        <td><code>proxyConfiguration</code></td>
+        <td>object</td>
+        <td>Not used. The Actor reads archived data and makes no requests to other websites. The field is kept so that saved inputs keep working.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to append results to in addition to the default run dataset. The actor writes every public result row to both datasets when this is provided. Leave blank for normal standalone runs.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional pipeline or workflow identifier copied into each output row. Use it to join this dataset with another system, for example fantasy-import-2024-07 or newsroom-tour-preview. Leave blank when you do not need external run tracking.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

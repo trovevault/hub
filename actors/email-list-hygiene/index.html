@@ -50,11 +50,54 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~email-list-hygiene/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~email-list-hygiene/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;emails&quot;: [
+    &quot;valid@gmail.com&quot;,
+    &quot;admin@example.com&quot;,
+    &quot;user@mailinator.com&quot;,
+    &quot;test@nonexistentdomain12345.com&quot;
+  ]
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>emails</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>List of email addresses to validate. One per line. Example: john@example.com</td>
+      </tr>
+<tr>
+        <td><code>outputFilter</code></td>
+        <td>string</td>
+        <td>Which results to include in the output dataset. Use &#39;risky_and_invalid&#39; to export only emails that need action.</td>
+      </tr>
+<tr>
+        <td><code>checkDomainBlacklist</code></td>
+        <td>boolean</td>
+        <td>Check each domain against the Spamhaus Domain Block List via DNS. Adds latency (~200ms per unique domain). Enable for higher-confidence results.</td>
+      </tr>
+<tr>
+        <td><code>concurrency</code></td>
+        <td>integer</td>
+        <td>Number of emails to validate in parallel. Higher values are faster but increase DNS load. Recommended: 10–50.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to push results into in addition to the default dataset. Useful for combining results from multiple runs or integrating with downstream actors.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>ID of a previous actor run to associate this run with. Used for chaining actors in multi-step pipelines.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

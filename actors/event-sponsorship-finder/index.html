@@ -50,11 +50,68 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~event-sponsorship-finder/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~event-sponsorship-finder/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;cities&quot;: [
+    &quot;Lisbon&quot;
+  ],
+  &quot;sponsorProfile&quot;: &quot;A B2B developer-tools company seeking AI founders, technical leaders, and senior engineers for product demos and partnerships.&quot;,
+  &quot;themes&quot;: [
+    &quot;AI&quot;,
+    &quot;startup founders&quot;,
+    &quot;developer tools&quot;
+  ],
+  &quot;maxResults&quot;: 5
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>cities</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>Cities to search for local events. Use common English city names such as Lisbon, Berlin, London, New York, or San Francisco. One to three cities keeps runs focused and economical.</td>
+      </tr>
+<tr>
+        <td><code>dateFrom</code></td>
+        <td>string</td>
+        <td>Earliest event date to include. Leave blank to start today. Use a future date when planning a specific trip or campaign.</td>
+      </tr>
+<tr>
+        <td><code>dateTo</code></td>
+        <td>string</td>
+        <td>Latest event date to include. Leave blank for a 60-day window. Two to eight weeks usually provides enough time for sponsorship outreach.</td>
+      </tr>
+<tr>
+        <td><code>sponsorProfile</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>Describe your company, offer, ideal audience, and sponsorship goal. This context determines audience-fit scoring. Example: A B2B developer-tools company seeking founders and senior engineers for product demos and partnerships.</td>
+      </tr>
+<tr>
+        <td><code>themes</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>Topics that should be present in the event or its expected audience. These themes sharpen discovery and fit scoring. Examples: AI agents, developer tools, startup founders, B2B SaaS.</td>
+      </tr>
+<tr>
+        <td><code>maxResults</code></td>
+        <td>integer</td>
+        <td>Maximum number of ranked opportunities to save. Use 5 to 20 for a weekly review, or a larger value when creating a broader event pipeline.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Optional existing Apify dataset ID. When supplied, the Actor writes each opportunity to both the default dataset and this destination dataset.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional identifier from your workflow. It is copied to every result so downstream systems can group rows from the same search.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

@@ -50,11 +50,76 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~apify-store-readme-optimizer/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~apify-store-readme-optimizer/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;actorIds&quot;: [
+    &quot;trovevault/shopify-products-scraper&quot;
+  ]
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>actorIds</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>One or more public Apify Actor identifiers. Accepted formats: username/actor-name, username~actor-name, https://apify.com/username/actor-name, or a public Actor ID. The actor fetches the public Store Markdown and optimizes it for review.</td>
+      </tr>
+<tr>
+        <td><code>maxCharacters</code></td>
+        <td>integer</td>
+        <td>Maximum character budget for each optimized README. Use 9900 for Trove Vault launch-ready drafts, or a lower value when you want shorter Store copy.</td>
+      </tr>
+<tr>
+        <td><code>llmProvider</code></td>
+        <td>string</td>
+        <td>Optional second-pass LLM rewrite provider. Choose None to use the deterministic optimizer only. When a provider is selected, the actor sends the source README and deterministic draft to that provider using your API key.</td>
+      </tr>
+<tr>
+        <td><code>llmApiKey</code></td>
+        <td>string</td>
+        <td>API key for the selected LLM provider. Leave blank when LLM Provider is None. The key is used only for the provider request and is never saved to the dataset or key-value store.</td>
+      </tr>
+<tr>
+        <td><code>llmModel</code></td>
+        <td>string</td>
+        <td>Model name for the selected provider. Defaults are used when left blank: gpt-4o-mini for OpenAI, claude-3-5-haiku-latest for Anthropic, and openai/gpt-4o-mini for OpenRouter.</td>
+      </tr>
+<tr>
+        <td><code>llmTemperature</code></td>
+        <td>number</td>
+        <td>Creativity level for the optional LLM rewrite. Lower values keep the output closer to the source README.</td>
+      </tr>
+<tr>
+        <td><code>llmInstructions</code></td>
+        <td>string</td>
+        <td>Optional extra style or business instructions for the LLM rewrite. Example: Keep the tone direct, avoid hype, preserve all public output fields, and target e-commerce operators.</td>
+      </tr>
+<tr>
+        <td><code>includeOriginalReadme</code></td>
+        <td>boolean</td>
+        <td>When enabled, the original README body is included in the dataset item. It is always saved to the key-value store for review.</td>
+      </tr>
+<tr>
+        <td><code>saveMarkdownFiles</code></td>
+        <td>boolean</td>
+        <td>Save original and optimized Markdown files to the default key-value store. Recommended for review workflows.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Optional existing Apify dataset ID. When provided, README draft rows are appended there in addition to the default run dataset.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional external run or workflow ID copied to dataset rows and OUTPUT for pipeline tracking.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

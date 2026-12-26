@@ -50,11 +50,67 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~bigcommerce-products-scraper/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~bigcommerce-products-scraper/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;storeUrls&quot;: [
+    &quot;https://apacdemostore.mybigcommerce.com/&quot;
+  ],
+  &quot;maxProducts&quot;: 3
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>storeUrls</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>One or more BigCommerce storefront domains or root URLs to scrape. The actor uses each value as the store entry point, discovers product pages through public storefront discovery paths, and extracts URLs, titles, prices, stock signals, SKUs, images, and categories. Accepts bare hostnames like `apacdemostore.mybigcommerce.com` or full URLs like `https://apacdemostore.mybigcommerce.com/`. Add multiple stores to compare assortments side by side in one run. Use storefront roots instead of product page URLs for the best coverage.</td>
+      </tr>
+<tr>
+        <td><code>maxProducts</code></td>
+        <td>integer</td>
+        <td>Maximum number of products to extract per store. The actor stops after this many product detail pages return usable product data. Use small values like 3 to 5 for quick smoke tests and daily checks, and larger values like 25 to 200 for fuller catalog snapshots. Higher values return more products but take longer and increase the chance of hitting weaker storefront pages.</td>
+      </tr>
+<tr>
+        <td><code>discoveryMode</code></td>
+        <td>string</td>
+        <td>Controls how product page URLs are discovered. `AUTO` uses the strongest public path first for BigCommerce, then falls back to other public sources until it reaches the requested cap. `SITEMAP_ONLY` is best when the storefront publishes clean product sitemaps. `HTML_ONLY` is useful for debugging pages when sitemap coverage is weak. Recommended: `AUTO` for most runs.</td>
+      </tr>
+<tr>
+        <td><code>storefrontToken</code></td>
+        <td>string</td>
+        <td>Optional BigCommerce Storefront GraphQL token. The actor uses it to request product paths directly from the storefront GraphQL endpoint and then extracts titles, prices, stock, SKUs, and images from product pages. Enter the raw token value, not the `Bearer` prefix. Leave blank if you want the actor to rely on public sitemap and HTML discovery only.</td>
+      </tr>
+<tr>
+        <td><code>requestTimeoutSecs</code></td>
+        <td>integer</td>
+        <td>HTTP timeout used for storefront requests. The actor applies this limit to sitemap downloads, HTML pages, and API discovery calls. Use 20 to 30 seconds for most stores and increase it when the storefront is slow or far from your region. Higher values reduce false timeouts but make failed requests take longer to finish.</td>
+      </tr>
+<tr>
+        <td><code>includeRawJsonLd</code></td>
+        <td>boolean</td>
+        <td>When enabled, the actor includes the parsed Product JSON-LD object in each successful dataset item when the storefront exposes it. This is useful for QA, debugging, and schema comparison across stores. Leave it disabled for smaller datasets unless you need the raw source object.</td>
+      </tr>
+<tr>
+        <td><code>proxyConfiguration</code></td>
+        <td>object</td>
+        <td>Proxy settings for storefront requests. The actor applies this configuration to discovery requests, sitemap downloads, product pages, and supported API calls. Enable Apify Proxy, ideally residential groups, when the target store returns HTTP 403, 429, 526, Cloudflare blocks, or country-specific bot defenses. Leave it disabled for open storefronts to keep runs simpler and lower cost.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to append results to, in addition to the default run dataset. Leave blank to use only the default run dataset.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify actor run to associate results with. Used for pipeline chaining and multi-step workflows. Leave blank for standalone runs.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

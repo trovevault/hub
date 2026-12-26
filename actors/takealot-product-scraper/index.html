@@ -50,11 +50,67 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~takealot-product-scraper/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~takealot-product-scraper/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;searchTerms&quot;: [
+    &quot;wireless headphones&quot;
+  ],
+  &quot;maxResultsPerSearch&quot;: 20
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>searchTerms</code></td>
+        <td>array</td>
+        <td>Keywords to search on Takealot.com. What it does: runs a keyword search for each term in South Africa (ZAR). Format: one keyword or phrase per line. Examples: wireless headphones, air fryer, espresso machine, or gaming monitor. Default: [&quot;wireless headphones&quot;] when both searchTerms and searchUrls are empty.</td>
+      </tr>
+<tr>
+        <td><code>searchUrls</code></td>
+        <td>array</td>
+        <td>Direct Takealot search, category, or product detail URLs to scrape alongside or instead of keyword searches. Format: full https:// URLs on takealot.com. Examples: https://www.takealot.com/all?qsearch=headphones, https://www.takealot.com/computers/laptops, or https://www.takealot.com/volkano-bluetooth-wireless-headphones-phonic-series-rose/PLID100196108. Default: empty.</td>
+      </tr>
+<tr>
+        <td><code>minPrice</code></td>
+        <td>integer</td>
+        <td>Lower bound for product price in South African Rand (ZAR). What it does: excludes products priced below this threshold. Format: non-negative integer. Examples: 100, 500, 1500, or leave empty for no minimum. Default: unset.</td>
+      </tr>
+<tr>
+        <td><code>maxPrice</code></td>
+        <td>integer</td>
+        <td>Upper bound for product price in South African Rand (ZAR). What it does: excludes products priced above this threshold. Format: positive integer greater than or equal to minPrice. Examples: 500, 2000, 10000, or leave empty for no maximum. Default: unset.</td>
+      </tr>
+<tr>
+        <td><code>sortBy</code></td>
+        <td>string</td>
+        <td>Sort order applied to Takealot search results. What it does: controls how Takealot ranks returned products. Format: enum value. Examples: relevance, price_low_to_high, price_high_to_low, or top_rated. Default: relevance.</td>
+      </tr>
+<tr>
+        <td><code>maxResultsPerSearch</code></td>
+        <td>integer</td>
+        <td>Maximum number of unique products to collect per search term or direct search URL. What it does: caps pagination to control runtime and cost. Format: positive integer between 1 and 2000. Examples: 20, 60, 120, or 500. Default: 60.</td>
+      </tr>
+<tr>
+        <td><code>proxyConfiguration</code></td>
+        <td>object</td>
+        <td>Optional Apify Proxy settings used as an automatic fallback when direct requests receive HTTP 403 or 429. Format: standard Apify proxyConfiguration JSON object. Default: {&quot;useApifyProxy&quot;: false}.</td>
+      </tr>
+<tr>
+        <td><code>maxConcurrency</code></td>
+        <td>integer</td>
+        <td>Maximum number of concurrent search or product requests. What it does: controls parallel throughput while avoiding rate limits. Format: integer between 1 and 20. Default: 5.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional parent run identifier to load upstream search URLs or terms from its default dataset. Format: 17-character Apify run ID or leave blank to skip. Default: empty.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

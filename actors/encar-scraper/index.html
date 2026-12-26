@@ -50,11 +50,67 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~encar-scraper/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~encar-scraper/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;searchTerms&quot;: [
+    &quot;현대&quot;
+  ],
+  &quot;maxResultsPerSearch&quot;: 20
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>searchTerms</code></td>
+        <td>array</td>
+        <td>Keywords to search on Encar.com, one per line. What it does: matches manufacturer, model, badge, or fuel type using Korean or common English names. Format: plain Korean or English vehicle keywords. Examples: 현대, 제네시스 G70, 기아 카니발, BMW, or 아반떼. Default: [&quot;현대&quot;] when both searchTerms and searchUrls are empty.</td>
+      </tr>
+<tr>
+        <td><code>searchUrls</code></td>
+        <td>array</td>
+        <td>Direct Encar.com search list URLs or individual car detail URLs to scrape alongside or instead of keyword searches. What it does: extracts listings from pasted Encar search URLs or individual car detail pages. Format: full https://www.encar.com/... URLs. Examples: https://www.encar.com/dc/dc_carsearchlist.do?carType=kor or https://www.encar.com/dc/dc_cardetailview.do?carid=42657212. Default: empty.</td>
+      </tr>
+<tr>
+        <td><code>minPrice</code></td>
+        <td>number</td>
+        <td>Lower bound for vehicle price in KRW (South Korean Won). What it does: excludes listings priced below this amount on searches. Format: non-negative number in KRW. Examples: 5000000, 15000000, 30000000, or leave empty for no minimum. Default: unset.</td>
+      </tr>
+<tr>
+        <td><code>maxPrice</code></td>
+        <td>number</td>
+        <td>Upper bound for vehicle price in KRW (South Korean Won). What it does: excludes listings priced above this amount on searches. Format: non-negative number in KRW greater than or equal to minPrice. Examples: 20000000, 50000000, 80000000, or leave empty for no maximum. Default: unset.</td>
+      </tr>
+<tr>
+        <td><code>sortBy</code></td>
+        <td>string</td>
+        <td>Sort order applied to Encar.com search results. What it does: controls how Encar ranks returned vehicle listings. Format: enum value. Examples: ModifiedDate, PriceAsc, PriceDesc, MileageAsc, or YearDesc. Default: ModifiedDate.</td>
+      </tr>
+<tr>
+        <td><code>maxResultsPerSearch</code></td>
+        <td>integer</td>
+        <td>Maximum number of unique listings to collect per keyword or per direct search URL. What it does: caps pagination to control runtime and cost. Format: positive integer between 1 and 2000. Examples: 20, 60, 150, or 500. Default: 60.</td>
+      </tr>
+<tr>
+        <td><code>proxyConfiguration</code></td>
+        <td>object</td>
+        <td>Apify Proxy settings for Encar requests. Residential proxies are enabled by default for reliable Cloud extraction. Format: standard Apify proxyConfiguration JSON object.</td>
+      </tr>
+<tr>
+        <td><code>maxConcurrency</code></td>
+        <td>integer</td>
+        <td>Maximum number of concurrent HTTP requests. What it does: controls parallel request throughput against Encar.com. Format: positive integer between 1 and 20. Examples: 3, 5, or 10. Default: 5.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional parent run or workflow identifier copied into every output row as runId. What it does: links output records back to an upstream pipeline. Format: alphanumeric string or 17-character Apify run ID. Examples: aBcD1234efGh5678i, daily-kr-01, or leave blank to skip. Default: empty.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

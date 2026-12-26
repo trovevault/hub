@@ -50,11 +50,78 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~subito-product-scraper/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~subito-product-scraper/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;searchTerms&quot;: [
+    &quot;iphone 15&quot;
+  ],
+  &quot;region&quot;: &quot;italia&quot;,
+  &quot;maxResultsPerSearch&quot;: 30
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>searchTerms</code></td>
+        <td>array</td>
+        <td>Keywords to search on Subito.it, one per line. What it does: runs a separate search for each keyword using the selected region, price range, and sort order. Format: plain Italian or international product keywords. Examples: iphone 15 pro, bicicletta corsa, vespa 50, or playstation 5. Default: [&quot;iphone 15&quot;] when both searchTerms and searchUrls are empty.</td>
+      </tr>
+<tr>
+        <td><code>searchUrls</code></td>
+        <td>array</td>
+        <td>Direct Subito.it search, category, or individual listing (.htm) URLs to scrape. What it does: scrapes filtered search pages or extracts full details directly from listing pages while preserving all URL filters. Format: full https://www.subito.it/... URLs. Examples: https://www.subito.it/annunci-lombardia/vendita/telefonia/?q=iphone, https://www.subito.it/annunci-italia/vendita/usato/?q=bici, or https://www.subito.it/telefonia/iphone-15-milano-123456789.htm. Default: empty array.</td>
+      </tr>
+<tr>
+        <td><code>region</code></td>
+        <td>string</td>
+        <td>Target Italian region for keyword searches. What it does: restricts keyword search results to listings in the chosen region or across all of Italy. Format: lowercase region slug. Examples: italia for nationwide results, lombardia for Milan and Lombardy, lazio for Rome and Lazio, or piemonte for Turin. Default: italia.</td>
+      </tr>
+<tr>
+        <td><code>minPrice</code></td>
+        <td>number</td>
+        <td>Exclude listings priced below this amount in EUR for keyword searches. What it does: passes the ps minimum price filter to Subito.it and verifies returned rows against the threshold. Format: non-negative number in EUR. Examples: 50, 150, 500, or leave empty for no minimum. Default: unset (no lower bound).</td>
+      </tr>
+<tr>
+        <td><code>maxPrice</code></td>
+        <td>number</td>
+        <td>Exclude listings priced above this amount in EUR for keyword searches. What it does: passes the pe maximum price filter to Subito.it and verifies returned rows against the cap. Format: non-negative number in EUR. Examples: 200, 600, 1500, or leave empty for no maximum. Default: unset (no upper bound).</td>
+      </tr>
+<tr>
+        <td><code>shippingOnly</code></td>
+        <td>boolean</td>
+        <td>Return only listings that offer TuttoSubito shipping. What it does: applies the shp=true filter to keyword searches so local-pickup-only listings are excluded. Format: boolean true or false. Examples: true for shippable items only, false for all listings including local pickup. Default: false.</td>
+      </tr>
+<tr>
+        <td><code>sortBy</code></td>
+        <td>string</td>
+        <td>Order in which Subito.it returns keyword search results. What it does: sets the sort parameter on Subito.it search requests. Format: enum value. Examples: datedesc for newest listings first, dateasc for oldest first, priceasc for lowest price first, or pricedesc for highest price first. Default: datedesc.</td>
+      </tr>
+<tr>
+        <td><code>maxResultsPerSearch</code></td>
+        <td>integer</td>
+        <td>Maximum number of listings to collect for each keyword or direct search URL. What it does: caps pagination per search input to control runtime and cost. Format: positive integer between 1 and 1000. Examples: 20 for a quick test, 60 for two pages, 150 for broader coverage, or 500 for deep market research. Default: 60.</td>
+      </tr>
+<tr>
+        <td><code>proxyConfiguration</code></td>
+        <td>object</td>
+        <td>Apify Proxy settings used for Subito.it requests. What it does: routes API and HTML requests through Apify Proxy, retrying with proxy automatically if direct requests receive HTTP 403 or 429. Format: Apify proxy configuration object. Examples: Apify Residential proxy with countryCode IT for best reliability, or disabled for local testing. Default: Apify Residential proxy in Italy.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Optional Apify dataset ID that receives a copy of every output row in addition to the run&#39;s default dataset. What it does: appends scraped rows to a shared dataset across scheduled runs. Format: 17-character Apify dataset ID (letters and digits). Examples: aBcD1234efGh5678i, xYz9876abCd5432e, or leave blank to skip. Default: empty.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional parent run or workflow identifier stamped into every output row as runId. What it does: links output records back to an upstream pipeline or job. Format: any short alphanumeric identifier or 17-character Apify run ID. Examples: aBcD1234efGh5678i, daily-it-check-01, or leave blank to skip. Default: empty.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

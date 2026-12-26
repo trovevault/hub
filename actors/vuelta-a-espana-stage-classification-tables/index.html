@@ -50,11 +50,54 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~vuelta-a-espana-stage-classification-tables/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~vuelta-a-espana-stage-classification-tables/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;year&quot;: 2024
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>year</code> <span class="badge">required</span></td>
+        <td>integer</td>
+        <td>Vuelta a Espana edition to return. The archive covers 1935, 1936, 1941, 1942, 1945 to 1948, 1950, and 1955 to 2025. Any other year returns no rows and a message with the available years. Recent editions have the most complete tables.</td>
+      </tr>
+<tr>
+        <td><code>stage</code></td>
+        <td>string</td>
+        <td>Use all for every stage of the edition, or enter a stage number such as 1, 12, or 21. Stage-specific classification rows represent standings after that stage.</td>
+      </tr>
+<tr>
+        <td><code>classifications</code></td>
+        <td>array</td>
+        <td>Result tables to return. Stage gives the stage result. General, points, mountains, young rider, and team give the standing after each selected stage. Older editions do not have every table. Tables that are missing or known to be wrong are listed in the run summary.</td>
+      </tr>
+<tr>
+        <td><code>maxRank</code></td>
+        <td>integer</td>
+        <td>Highest rank returned for each selected table. Use 1 for winners/leaders, 10 to 25 for compact analysis, or a higher value for fuller tables.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Optional existing Apify dataset ID. When provided, the actor writes the same rows to the default dataset and appends them to this dataset for pipeline workflows.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional workflow identifier copied to output rows so scheduled runs or external systems can group exports.</td>
+      </tr>
+<tr>
+        <td><code>proxyConfiguration</code></td>
+        <td>object</td>
+        <td>Not used. The Actor reads a bundled archive and makes no requests to other websites. The field is kept so that saved inputs keep working.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

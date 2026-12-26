@@ -50,11 +50,51 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~finn-eiendom-property-discovery-scraper/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~finn-eiendom-property-discovery-scraper/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;location&quot;: &quot;Oslo&quot;,
+  &quot;operation&quot;: &quot;sale&quot;,
+  &quot;propertyType&quot;: &quot;apartment&quot;
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>location</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>Norwegian city to search. Use English names where common, for example Oslo, Bergen, Trondheim, Stavanger, Tromso, Drammen, Kristiansand, or Fredrikstad. City-level searches are more stable than broad country searches.</td>
+      </tr>
+<tr>
+        <td><code>operation</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>Choose whether to discover FINN Eiendom properties offered for sale or for rent.</td>
+      </tr>
+<tr>
+        <td><code>propertyType</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>Choose the type of property to discover. Use Any to return the broadest listing set supported by FINN Eiendom.</td>
+      </tr>
+<tr>
+        <td><code>maxItems</code></td>
+        <td>integer</td>
+        <td>Maximum number of property listings to return. Use smaller values for quick checks and higher values for broader market discovery.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Optional Apify dataset ID to append each saved listing to, in addition to this run&#39;s default dataset. Use this when chaining multiple discovery actors into one shared dataset.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional external or Apify run ID copied into each output row and RUN_SUMMARY. Use this to trace listings back to a parent workflow run.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

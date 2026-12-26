@@ -50,11 +50,81 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~domain-security-scanner/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~domain-security-scanner/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;domains&quot;: [
+    &quot;example.com&quot;
+  ]
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>domains</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>Domains to check for active malware, phishing, scam, botnet, community-report, and blacklist signals. URLs are accepted and normalized to their hostname. Each run supports up to 500 unique domains.</td>
+      </tr>
+<tr>
+        <td><code>urlscanApiKey</code></td>
+        <td>string</td>
+        <td>Adds verdict retrieval for recent archived urlscan.io scans. Without a key, the actor can report scan presence but cannot retrieve verdict details. Both free-account and commercial keys are supported.</td>
+      </tr>
+<tr>
+        <td><code>abuseChAuthKey</code></td>
+        <td>string</td>
+        <td>Activates URLHaus and ThreatFox lookups. Both services now require an abuse.ch Auth-Key; free community and commercial keys are supported subject to abuse.ch terms.</td>
+      </tr>
+<tr>
+        <td><code>otxApiKey</code></td>
+        <td>string</td>
+        <td>Improves OTX request quotas for community pulse lookups. Omit it to use OTX&#39;s public lookup access.</td>
+      </tr>
+<tr>
+        <td><code>phishStatsApiKey</code></td>
+        <td>string</td>
+        <td>Raises the PhishStats daily quota from anonymous access to your registered or commercial plan allowance. Send the psk_ key created in PhishStats settings.</td>
+      </tr>
+<tr>
+        <td><code>triageApiKey</code></td>
+        <td>string</td>
+        <td>Activates read-only Triage search for domains extracted from malware sandbox analyses in the last year. The actor never submits URLs or files to the sandbox.</td>
+      </tr>
+<tr>
+        <td><code>threatCatApiKey</code></td>
+        <td>string</td>
+        <td>Activates ThreatCat domain-feed matching for the feeds allowed by your timed download key. The actor respects the documented one-request-per-second limit.</td>
+      </tr>
+<tr>
+        <td><code>mispInstanceUrl</code></td>
+        <td>string</td>
+        <td>HTTPS base URL of a MISP instance whose ingested attributes should be searched, for example https://misp.security-team.example. Use it with a MISP API key. This supports MISP default feeds after your instance has fetched them.</td>
+      </tr>
+<tr>
+        <td><code>mispApiKey</code></td>
+        <td>string</td>
+        <td>Read-only authentication key for the MISP instance URL. Both values are required to activate MISP attribute searches.</td>
+      </tr>
+<tr>
+        <td><code>virusTotalApiKey</code></td>
+        <td>string</td>
+        <td>Adds VirusTotal domain analysis and engine verdict counts. Free and commercial API keys are supported; your VirusTotal plan controls quotas and permitted use.</td>
+      </tr>
+<tr>
+        <td><code>safeBrowsingApiKey</code></td>
+        <td>string</td>
+        <td>Adds Google&#39;s malware and social-engineering URL matches for both HTTP and HTTPS versions of each domain.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Push each result to an existing Apify dataset as well as the run&#39;s default dataset. Use this to combine scheduled runs or feed a downstream actor.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

@@ -50,11 +50,93 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~hotel-stay-price-comparison/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~hotel-stay-price-comparison/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;destination&quot;: &quot;Lisbon, Portugal&quot;,
+  &quot;checkIn&quot;: &quot;2026-09-12&quot;,
+  &quot;checkOut&quot;: &quot;2026-09-15&quot;,
+  &quot;guests&quot;: 2,
+  &quot;rooms&quot;: 1,
+  &quot;accommodationTypes&quot;: [
+    &quot;hotel&quot;,
+    &quot;aparthotel&quot;,
+    &quot;guesthouse&quot;,
+    &quot;short_term_rental&quot;
+  ],
+  &quot;maxTotalPrice&quot;: 1000,
+  &quot;requiredAmenities&quot;: [],
+  &quot;preferredAmenities&quot;: [],
+  &quot;maxResults&quot;: 1
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>destination</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>City, neighborhood, region, or destination to search. Use a specific place for cleaner results, such as Lisbon, Portugal or Baixa, Lisbon.</td>
+      </tr>
+<tr>
+        <td><code>checkIn</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>Arrival date in YYYY-MM-DD format. Prices and room availability are date-dependent.</td>
+      </tr>
+<tr>
+        <td><code>checkOut</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>Departure date in YYYY-MM-DD format. Must be after check-in.</td>
+      </tr>
+<tr>
+        <td><code>guests</code> <span class="badge">required</span></td>
+        <td>integer</td>
+        <td>Number of guests staying. This affects pricing, room fit, and short-term rental availability.</td>
+      </tr>
+<tr>
+        <td><code>rooms</code> <span class="badge">required</span></td>
+        <td>integer</td>
+        <td>Number of rooms needed for hotel-style stays. Use 1 for most leisure or solo business searches.</td>
+      </tr>
+<tr>
+        <td><code>accommodationTypes</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>Types of stays to compare. Short-term rental covers apartment, studio, villa, home, and similar stay listings exposed in the accommodation search.</td>
+      </tr>
+<tr>
+        <td><code>maxTotalPrice</code></td>
+        <td>integer</td>
+        <td>Preferred maximum price for the whole stay, not just nightly rate. The default is intentionally broad so the built-in smoke run stays resilient.</td>
+      </tr>
+<tr>
+        <td><code>currency</code></td>
+        <td>string</td>
+        <td>Preferred display currency for source searches where supported.</td>
+      </tr>
+<tr>
+        <td><code>requiredAmenities</code></td>
+        <td>array</td>
+        <td>Amenities that should be present. Leave empty for broad searches or smoke tests.</td>
+      </tr>
+<tr>
+        <td><code>preferredAmenities</code></td>
+        <td>array</td>
+        <td>Nice-to-have amenities. Matching preferred amenities improve value and fit, but missing them is not treated as a hard warning.</td>
+      </tr>
+<tr>
+        <td><code>maxResults</code></td>
+        <td>integer</td>
+        <td>Maximum ranked accommodation rows to save. The default is one row so the built-in Apify test stays fast; increase it for real comparison runs.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Optional existing Apify dataset ID to append the same ranked rows to, in addition to the default run dataset.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

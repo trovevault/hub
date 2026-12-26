@@ -50,11 +50,49 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~shazam-charts-by-country-city/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~shazam-charts-by-country-city/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;markets&quot;: [
+    &quot;Portugal&quot;
+  ],
+  &quot;cities&quot;: [
+    &quot;Lisbon&quot;
+  ]
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>markets</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>Shazam Top 200 markets to export. Global is the worldwide chart. Choose All markets to fetch every country Shazam publishes. Examples: Global and United States, or Portugal and Brazil. Default: Global.</td>
+      </tr>
+<tr>
+        <td><code>cities</code></td>
+        <td>array</td>
+        <td>Optional cities to export the Shazam Top 50 for, one per line. Names are matched ignoring case and accents, and the city&#39;s country does not need to be in Markets. London means London, United Kingdom, unless Canada is selected in Markets without the United Kingdom. Examples: Lisbon, New York City, Paris, São Paulo. Default: empty.</td>
+      </tr>
+<tr>
+        <td><code>genres</code></td>
+        <td>array</td>
+        <td>Optional genre charts to export for each selected market that publishes them; unavailable combinations are skipped. Examples: Pop and Dance with Global, Country with United States. Default: empty.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Optional Apify dataset that receives a copy of every chart row in addition to the run&#39;s default dataset. What it does: appends this run&#39;s rows to an existing dataset, so scheduled daily runs accumulate in one place. Format: pick a dataset from your account, or pass its 17-character ID (letters and digits) through the API. Examples: a dataset named music-charts-daily, or aBcD1234efGh5678i. Default: empty, which writes only to the run&#39;s default dataset.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional parent Apify run ID written into every output row as the runId field. What it does: stamps each row with an upstream run identifier so results trace back through a pipeline. Format: a 17-character Apify run ID (letters and digits), found in the run URL or run detail. Examples: aBcD1234efGh5678i, or leave empty to skip. Default: empty, which leaves runId unset on output rows.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

@@ -50,11 +50,47 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~pokemon-card-price-analyzer/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~pokemon-card-price-analyzer/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;cards&quot;: [
+    {
+      &quot;name&quot;: &quot;Pikachu&quot;,
+      &quot;set&quot;: &quot;Base Set&quot;,
+      &quot;number&quot;: &quot;58/102&quot;,
+      &quot;variant&quot;: &quot;Unlimited Normal&quot;,
+      &quot;candidatePrice&quot;: 25
+    }
+  ]
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>cards</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>One card per object. Variant is optional; leave it blank to return every priced ungraded printing found for that card. Candidate price is optional and enables the price comparison fields.</td>
+      </tr>
+<tr>
+        <td><code>currency</code></td>
+        <td>string</td>
+        <td>USD uses US market observations. EUR uses European market observations.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Optional Apify dataset ID where the same result rows will also be stored.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional reference copied into each result so you can join it to your own workflow.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

@@ -50,11 +50,40 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~keyword-opportunity-finder/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~keyword-opportunity-finder/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;keyword&quot;: &quot;robot vacuum&quot;,
+  &quot;maxQuestions&quot;: 3
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>keyword</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>The topic to research. The actor will find People Also Ask questions from Google for this keyword and score each one as a product opportunity. Example: &#39;Shopify store analysis&#39;, &#39;Amazon price tracking&#39;, &#39;email marketing automation&#39;.</td>
+      </tr>
+<tr>
+        <td><code>maxQuestions</code></td>
+        <td>integer</td>
+        <td>Maximum number of People Also Ask questions to collect and score. Each question requires 2 additional requests (allintitle + Apify Store), so higher values increase run time and cost.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to push results into in addition to the default dataset. Useful for combining results from multiple runs or integrating with downstream actors.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>ID of a previous actor run to associate this run with. Used for chaining actors in multi-step pipelines.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

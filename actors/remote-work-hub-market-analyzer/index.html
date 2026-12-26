@@ -50,11 +50,50 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~remote-work-hub-market-analyzer/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~remote-work-hub-market-analyzer/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;locations&quot;: [
+    &quot;Lisbon, Portugal&quot;
+  ],
+  &quot;buyerProfile&quot;: &quot;coworking_operator&quot;,
+  &quot;benchmarkAgainst&quot;: [
+    &quot;Porto, Portugal&quot;
+  ]
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>locations</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>Cities to analyze for remote-work market opportunity. Use city and country when possible, for example `Lisbon, Portugal`, `Porto, Portugal`, or `Barcelona, Spain`. The actor returns one decision row per location.</td>
+      </tr>
+<tr>
+        <td><code>buyerProfile</code></td>
+        <td>string</td>
+        <td>The business profile behind the analysis. A coworking operator sees a different opportunity score than a tourism board, coliving operator, real estate developer, or remote team.</td>
+      </tr>
+<tr>
+        <td><code>benchmarkAgainst</code></td>
+        <td>array</td>
+        <td>Cities to use as a comparison set. This makes the output relative, for example whether Lisbon is above or below Porto on coworking supply, workspace density, community momentum, and opportunity score. Leave blank for actor-owned default benchmarks.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to append results to, in addition to the default run dataset. Leave blank for normal runs.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional external run or client batch ID. When supplied, it is copied to each output row.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

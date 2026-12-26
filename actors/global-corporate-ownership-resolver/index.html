@@ -50,11 +50,57 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~global-corporate-ownership-resolver/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~global-corporate-ownership-resolver/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;queries&quot;: [
+    &quot;Apple Inc&quot;,
+    &quot;Spotify Technology&quot;
+  ]
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>queries</code></td>
+        <td>array</td>
+        <td>List of company names (e.g. Apple Inc) or 20-character LEI codes (e.g. HWUPKR0MPOU8FGXBT394).</td>
+      </tr>
+<tr>
+        <td><code>jurisdiction</code></td>
+        <td>string</td>
+        <td>Optional 2-letter ISO country code filter for name searches (e.g. US, SE, GB, DE).</td>
+      </tr>
+<tr>
+        <td><code>includeSubsidiaries</code></td>
+        <td>boolean</td>
+        <td>When enabled, fetches up to 25 direct child entities for each resolved company.</td>
+      </tr>
+<tr>
+        <td><code>items</code></td>
+        <td>array</td>
+        <td>Optional array of objects: [{&quot;query&quot;: &quot;Apple Inc&quot;, &quot;jurisdiction&quot;: &quot;US&quot;, &quot;includeSubsidiaries&quot;: true}]. Overrides the simple queries list when provided.</td>
+      </tr>
+<tr>
+        <td><code>maxItems</code></td>
+        <td>integer</td>
+        <td>Safety cap on how many entities to resolve in a single batch run (1 to 10000).</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Optional Apify dataset ID to also push resolved ownership records into.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional correlation run ID attached to every output record as runId.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

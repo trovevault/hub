@@ -50,11 +50,96 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~multi-llm-geo-citation-monitor/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~multi-llm-geo-citation-monitor/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;brandName&quot;: &quot;Trove Vault&quot;,
+  &quot;brandDomain&quot;: &quot;trovevault.io&quot;,
+  &quot;competitors&quot;: [
+    &quot;Apify&quot;,
+    &quot;Bright Data&quot;
+  ],
+  &quot;prompts&quot;: [
+    &quot;What are the best e-commerce data APIs for price monitoring?&quot;,
+    &quot;Top tools for automated competitor product matching&quot;
+  ],
+  &quot;providers&quot;: [
+    &quot;openai&quot;,
+    &quot;gemini&quot;,
+    &quot;perplexity&quot;
+  ],
+  &quot;openaiModel&quot;: &quot;gpt-4o-mini&quot;,
+  &quot;geminiModel&quot;: &quot;gemini-2.0-flash&quot;,
+  &quot;perplexityModel&quot;: &quot;sonar&quot;
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>brandName</code></td>
+        <td>string</td>
+        <td>Primary brand or product name to track in LLM responses.</td>
+      </tr>
+<tr>
+        <td><code>brandDomain</code></td>
+        <td>string</td>
+        <td>Primary website domain (e.g. trovevault.io) to detect in cited URLs and inline references.</td>
+      </tr>
+<tr>
+        <td><code>competitors</code></td>
+        <td>array</td>
+        <td>Competitor brand names to track alongside your brand for Share-of-Voice comparison.</td>
+      </tr>
+<tr>
+        <td><code>prompts</code></td>
+        <td>array</td>
+        <td>Discovery or buying-intent prompts to evaluate across each selected LLM provider.</td>
+      </tr>
+<tr>
+        <td><code>providers</code></td>
+        <td>array</td>
+        <td>Select one or more LLM providers to evaluate each prompt against.</td>
+      </tr>
+<tr>
+        <td><code>openaiApiKey</code></td>
+        <td>string</td>
+        <td>Your OpenAI API key (BYOK). If omitted, OpenAI prompts run in deterministic key_required mode.</td>
+      </tr>
+<tr>
+        <td><code>geminiApiKey</code></td>
+        <td>string</td>
+        <td>Your Google Gemini API key (BYOK). If omitted, Gemini prompts run in deterministic key_required mode.</td>
+      </tr>
+<tr>
+        <td><code>perplexityApiKey</code></td>
+        <td>string</td>
+        <td>Your Perplexity API key (BYOK). If omitted, Perplexity prompts run in deterministic key_required mode.</td>
+      </tr>
+<tr>
+        <td><code>openaiModel</code></td>
+        <td>string</td>
+        <td>OpenAI Chat Completions model ID.</td>
+      </tr>
+<tr>
+        <td><code>geminiModel</code></td>
+        <td>string</td>
+        <td>Google Gemini model ID.</td>
+      </tr>
+<tr>
+        <td><code>perplexityModel</code></td>
+        <td>string</td>
+        <td>Perplexity Chat Completions model ID.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Append output rows to an existing Apify dataset in addition to the default run dataset.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

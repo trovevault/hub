@@ -50,11 +50,44 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~eu-withdrawal-button-auditor/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~eu-withdrawal-button-auditor/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;startUrls&quot;: [
+    {
+      &quot;url&quot;: &quot;https://example.com/&quot;,
+      &quot;label&quot;: &quot;Example website&quot;
+    }
+  ]
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>startUrls</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>One or more public website URLs to audit. Use homepages for full-site triage, or specific checkout, account, subscription, terms, cancellation, or withdrawal pages when you already know the relevant flow.</td>
+      </tr>
+<tr>
+        <td><code>proxyConfiguration</code></td>
+        <td>object</td>
+        <td>Proxy settings for browser visits. Leave disabled for open websites. Enable Apify Proxy when a target blocks datacenter traffic, shows regional EU behavior only from specific locations, or returns 403, 429, CAPTCHA, or bot-protection pages.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to append audit results to, in addition to the default run dataset. Use this for recurring compliance pipelines that combine multiple scheduled runs into one dataset. Leave blank to write only to the default run dataset.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>ID of an upstream audit, client job, or scheduled workflow to associate with results. The actor copies this value into output rows so external systems can connect withdrawal-button findings to their own pipeline. Leave blank for standalone runs.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

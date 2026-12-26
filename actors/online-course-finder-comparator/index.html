@@ -50,11 +50,78 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~online-course-finder-comparator/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~online-course-finder-comparator/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;topic&quot;: &quot;AI agents&quot;,
+  &quot;learnerGoal&quot;: &quot;Learn to build practical AI agent workflows for business automation&quot;,
+  &quot;platforms&quot;: [
+    &quot;coursera&quot;,
+    &quot;skillshare&quot;
+  ],
+  &quot;mustHaveCriteria&quot;: [
+    &quot;hands-on projects&quot;
+  ],
+  &quot;maxCoursesPerPlatform&quot;: 5
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>topic</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>Skill, subject, or course topic to search for. Example: AI agents, Python automation, Excel for finance, UX research. Use a specific phrase for cleaner course discovery.</td>
+      </tr>
+<tr>
+        <td><code>learnerGoal</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>Outcome the learner or team wants after the course. Example: Build practical AI agent workflows for business automation in 4 weeks. This is used to rank fit and explain each recommendation.</td>
+      </tr>
+<tr>
+        <td><code>decisionContext</code></td>
+        <td>string</td>
+        <td>Why you are choosing a course. The actor adapts recommendation language for an individual learner, career switcher, certification buyer, team training, or procurement shortlist.</td>
+      </tr>
+<tr>
+        <td><code>experienceLevel</code></td>
+        <td>string</td>
+        <td>Current learner level. Choose beginner for first exposure, intermediate for practical builders, advanced for experienced practitioners, or any when level does not matter.</td>
+      </tr>
+<tr>
+        <td><code>mustHaveCriteria</code></td>
+        <td>array</td>
+        <td>Selection requirements that matter most. The actor flags courses that appear to match or miss these criteria and explains missing evidence when public pages do not expose enough data.</td>
+      </tr>
+<tr>
+        <td><code>budgetPreference</code></td>
+        <td>string</td>
+        <td>How price should affect ranking. Best overall value balances price and quality, cheapest first favors low cost, quality over price rewards proof signals, and free options first favors free or audit-friendly courses.</td>
+      </tr>
+<tr>
+        <td><code>platforms</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>Course platforms to prospect. Coursera uses public search pages. Skillshare uses its public class sitemap because the search page blocks HTTP requests.</td>
+      </tr>
+<tr>
+        <td><code>maxCoursesPerPlatform</code></td>
+        <td>integer</td>
+        <td>Maximum number of course candidates to keep from each platform. Use 3 to 10 for quick recommendations or 20 to 50 for broader L&amp;D research.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Optional existing Apify dataset ID to append the same recommendation rows to, in addition to the default run dataset.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional identifier copied to output rows for downstream tracing in larger workflows.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

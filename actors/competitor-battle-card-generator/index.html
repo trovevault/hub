@@ -50,11 +50,84 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~competitor-battle-card-generator/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~competitor-battle-card-generator/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;myCompanyName&quot;: &quot;Shopify&quot;,
+  &quot;myCompanyWebsite&quot;: &quot;https://www.shopify.com&quot;,
+  &quot;competitorName&quot;: &quot;WooCommerce&quot;,
+  &quot;competitorWebsite&quot;: &quot;https://woocommerce.com&quot;,
+  &quot;targetPersona&quot;: &quot;Head of E-Commerce&quot;,
+  &quot;useCase&quot;: &quot;Direct-to-consumer store launch&quot;
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>myCompanyName</code></td>
+        <td>string</td>
+        <td>Sets your company or product name on the battle card. Format: plain text string. Examples: &#39;Shopify&#39;, &#39;HubSpot&#39;, &#39;Stripe&#39;, &#39;Acme Cloud&#39;. When empty, falls back to myCompany.name if provided.</td>
+      </tr>
+<tr>
+        <td><code>myCompanyWebsite</code></td>
+        <td>string</td>
+        <td>Public website URL of your company used to extract positioning, pricing, and security signals. Format: full https URL or domain. Examples: &#39;https://www.shopify.com&#39;, &#39;https://hubspot.com&#39;, &#39;https://stripe.com&#39;. When empty, only user-supplied strengths and notes are used.</td>
+      </tr>
+<tr>
+        <td><code>competitorName</code></td>
+        <td>string</td>
+        <td>Sets the competitor company or product name to evaluate. Format: plain text string. Examples: &#39;WooCommerce&#39;, &#39;Salesforce&#39;, &#39;Adyen&#39;, &#39;LegacyFlow&#39;. When empty, falls back to competitor.name if provided.</td>
+      </tr>
+<tr>
+        <td><code>competitorWebsite</code></td>
+        <td>string</td>
+        <td>Public website URL of the competitor used to read public homepage, pricing, features, and security pages. Format: full https URL or domain. Examples: &#39;https://woocommerce.com&#39;, &#39;https://salesforce.com&#39;, &#39;https://adyen.com&#39;. When empty, relies on notesOrReviewSnippets.</td>
+      </tr>
+<tr>
+        <td><code>targetPersona</code></td>
+        <td>string</td>
+        <td>Tailors discovery questions and executive framing to the buyer role. Format: job title string. Examples: &#39;Head of E-Commerce&#39;, &#39;VP of Revenue Operations&#39;, &#39;IT Security Director&#39;, &#39;CFO&#39;. When empty, generates general executive discovery questions.</td>
+      </tr>
+<tr>
+        <td><code>useCase</code></td>
+        <td>string</td>
+        <td>Focuses the quick pitch and discovery questions on one buying scenario. Format: short phrase. Examples: &#39;Direct-to-consumer store launch&#39;, &#39;CRM deduplication&#39;, &#39;Global checkout expansion&#39;. When empty, covers general product comparison.</td>
+      </tr>
+<tr>
+        <td><code>claimToCheck</code></td>
+        <td>string</td>
+        <td>Evaluates a prospect-reported competitor claim against collected evidence. Format: plain text sentence. Examples: &#39;WooCommerce is completely free with no monthly fees&#39;, &#39;Competitor includes SOC 2 Type II compliance&#39;, &#39;Setup takes under 10 minutes&#39;. When empty, claim verification is skipped.</td>
+      </tr>
+<tr>
+        <td><code>myKeyStrengths</code></td>
+        <td>array</td>
+        <td>Highlights your team&#39;s strongest differentiators in Where We Win and the Quick Pitch. Format: list of short bullet strings, one per line. Examples: &#39;Managed hosting and PCI compliance&#39;, &#39;15-minute self-serve onboarding&#39;, &#39;Transparent monthly pricing&#39;. When empty, strengths are inferred from your public pages.</td>
+      </tr>
+<tr>
+        <td><code>notesOrReviewSnippets</code></td>
+        <td>string</td>
+        <td>Adds first-hand call notes, buyer quotes, or public review excerpts as numbered evidence. Format: plain text paragraph. Examples: &#39;Prospect noted 6-week onboarding&#39;, &#39;Review mentions high extension fees&#39;, &#39;Buyer needs EU GDPR residency&#39;. When empty, only public web pages and profile fields are used.</td>
+      </tr>
+<tr>
+        <td><code>fetchPublicPages</code></td>
+        <td>boolean</td>
+        <td>Controls whether the Actor fetches public homepage, pricing, features, and security pages. Format: boolean. Examples: true (live web extraction), false (offline mode using only supplied text). Defaults to true.</td>
+      </tr>
+<tr>
+        <td><code>llmApiKey</code></td>
+        <td>string</td>
+        <td>Optional secret API key for an OpenAI-compatible LLM provider. Format: secret bearer key string. Examples: &#39;sk-proj-...&#39;, &#39;sk-or-v1-...&#39;. When empty, runs in fast deterministic signal-extraction mode.</td>
+      </tr>
+<tr>
+        <td><code>llmBaseUrl</code></td>
+        <td>string</td>
+        <td>Base URL for OpenAI-compatible chat completions when llmApiKey is set. Format: https URL without trailing slash. Examples: &#39;https://api.openai.com/v1&#39;, &#39;https://openrouter.ai/api/v1&#39;. Defaults to https://api.openai.com/v1.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

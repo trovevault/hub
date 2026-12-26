@@ -50,11 +50,52 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~luma-attendee-profile-exporter/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~luma-attendee-profile-exporter/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;guestStatuses&quot;: [
+    &quot;approved&quot;
+  ],
+  &quot;maxGuests&quot;: 500
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>lumaApiKey</code></td>
+        <td>string</td>
+        <td>Your Luma API key for a calendar or organization that can manage the target event. Luma API access may require a paid Luma plan. If this is empty, the actor returns a setup-required row explaining what to add.</td>
+      </tr>
+<tr>
+        <td><code>eventId</code></td>
+        <td>string</td>
+        <td>The Luma event ID to export. It usually starts with evt-. If this is empty, the actor returns a setup-required row explaining what to add.</td>
+      </tr>
+<tr>
+        <td><code>guestStatuses</code></td>
+        <td>array</td>
+        <td>Select one or more guest statuses to export. Use Approved for the usual attendee follow-up list, or add Pending approval, Waitlist, Invited, or Session when you want a wider event pipeline.</td>
+      </tr>
+<tr>
+        <td><code>maxGuests</code></td>
+        <td>integer</td>
+        <td>Maximum guests to export. Lower this for quick tests; raise it for full event exports.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to append results into in addition to the default dataset.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Pipeline run identifier to copy into each output row when chaining this actor with other workflows.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

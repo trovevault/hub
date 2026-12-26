@@ -50,11 +50,47 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~kkami-products-scraper/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~kkami-products-scraper/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;startUrls&quot;: [
+    &quot;https://www.kkami.nl/shop/child/child-unisex/stripe-roro-tee/&quot;
+  ],
+  &quot;maxProducts&quot;: 1
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>startUrls</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>One or more kkami.nl URLs to scrape. Accepts product pages (e.g. https://www.kkami.nl/shop/child/child-unisex/madeleine-set-set-of-3/) and category or brand pages (e.g. https://www.kkami.nl/brand/bonito/). Category pages are automatically paginated — all products across all pages are scraped.</td>
+      </tr>
+<tr>
+        <td><code>maxProducts</code></td>
+        <td>integer</td>
+        <td>Maximum total number of products to scrape across all input URLs. Set to 0 to scrape all products found.</td>
+      </tr>
+<tr>
+        <td><code>proxyConfiguration</code></td>
+        <td>object</td>
+        <td>Optional proxy settings for requests. KKAMI may require interactive human verification even when a residential proxy is used.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to append scraped products to. The actor writes results to this dataset in addition to its default run dataset, useful for aggregating output from multiple runs. Leave blank to use only the default dataset for this run.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify actor run to associate results with. Used when chaining actors in multi-step pipelines or integrations. Leave blank for standalone runs.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

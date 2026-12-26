@@ -50,11 +50,81 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~chess-opponent-analyzer/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~chess-opponent-analyzer/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;lichessUsername&quot;: &quot;DrNykterstein&quot;,
+  &quot;dateFrom&quot;: &quot;&quot;,
+  &quot;dateTo&quot;: &quot;&quot;
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>lichessUsername</code></td>
+        <td>string</td>
+        <td>The Lichess username of the player to analyze. The actor fetches all available rated games for this player and builds a full opening repertoire analysis. Example: &#39;DrNykterstein&#39; (Magnus Carlsen) or &#39;nihalsarin&#39; (Nihal Sarin). Case-insensitive. Required when platform is &#39;lichess&#39; or &#39;all&#39;.</td>
+      </tr>
+<tr>
+        <td><code>chesscomUsername</code></td>
+        <td>string</td>
+        <td>The Chess.com username of the player to analyze. The actor fetches games from the Chess.com public API. Example: &#39;MagnusCarlsen&#39; or &#39;Hikaru&#39;. Required when platform is &#39;chesscom&#39; or &#39;all&#39;. Chess.com usernames are case-insensitive.</td>
+      </tr>
+<tr>
+        <td><code>platform</code></td>
+        <td>string</td>
+        <td>Which platform(s) to fetch games from. &#39;lichess&#39; uses the free Lichess API (no token required). &#39;chesscom&#39; uses the public Chess.com API. &#39;all&#39; fetches from both and merges results. Recommendation: start with &#39;lichess&#39; -- it has the best API and includes many official events.</td>
+      </tr>
+<tr>
+        <td><code>dateFrom</code></td>
+        <td>string</td>
+        <td>Start of the date range to fetch games from, in ISO format (YYYY-MM-DD). Example: &#39;2024-01-01&#39;. Leave empty to fetch from the beginning of the player&#39;s history. Combine with dateTo to focus on a specific tournament preparation window, e.g. last 6 months.</td>
+      </tr>
+<tr>
+        <td><code>dateTo</code></td>
+        <td>string</td>
+        <td>End of the date range to fetch games from, in ISO format (YYYY-MM-DD). Example: &#39;2024-12-31&#39;. Leave empty to fetch up to today. Useful for studying a player&#39;s form before a specific event.</td>
+      </tr>
+<tr>
+        <td><code>timeControls</code></td>
+        <td>array</td>
+        <td>Which time controls to include. Select multiple to compare repertoire differences across speeds. Recommendation: use &#39;classical&#39; or &#39;rapid&#39; for serious tournament preparation -- blitz/bullet repertoires often differ significantly from classical play.</td>
+      </tr>
+<tr>
+        <td><code>rated</code></td>
+        <td>string</td>
+        <td>Whether to include rated games, casual games, or both. Recommendation: use &#39;rated&#39; -- rated games reflect a player&#39;s real preparation and effort. Casual games may include experiments or intentional losses.</td>
+      </tr>
+<tr>
+        <td><code>color</code></td>
+        <td>string</td>
+        <td>Whether to analyze games where the target player had white, black, or both colors. Use &#39;both&#39; for a full repertoire overview. Use &#39;white&#39; or &#39;black&#39; to study a specific color in depth -- e.g. to answer &#39;what does he play against 1.e4?&#39;</td>
+      </tr>
+<tr>
+        <td><code>minOpponentRating</code></td>
+        <td>integer</td>
+        <td>Only include games where the opponent&#39;s rating is at or above this value. Example: 2400 filters out games vs club players and focuses on elite-level games. Set to 0 to include all games. For professional preparation, 2300-2500 is a reasonable threshold.</td>
+      </tr>
+<tr>
+        <td><code>maxGames</code></td>
+        <td>integer</td>
+        <td>Maximum number of games to fetch and analyze. Higher values give more statistically significant opening frequencies but take longer and cost more. Recommendation: 200-500 for most players. Use 1000+ only for players with very large game libraries or rare openings.</td>
+      </tr>
+<tr>
+        <td><code>openingTreeDepth</code></td>
+        <td>integer</td>
+        <td>How many half-moves (plies) to include in the opening tree. 12 plies = 6 full moves, which covers most opening theory. Higher values reveal deeper preparation but produce larger output. Recommendation: 12 for general study, 20-24 for specific line preparation.</td>
+      </tr>
+<tr>
+        <td><code>exportPgn</code></td>
+        <td>boolean</td>
+        <td>If enabled, saves all fetched games as a single PGN file to the actor&#39;s key-value store. The download URL is included in the output as &#39;pgnExport&#39;. Use this to load games directly into Chessbase, Stockfish, or any PGN viewer for deep analysis.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

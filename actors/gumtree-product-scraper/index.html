@@ -50,11 +50,67 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~gumtree-product-scraper/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~gumtree-product-scraper/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;searchTerms&quot;: [
+    &quot;iphone&quot;
+  ],
+  &quot;maxResultsPerSearch&quot;: 20
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>searchTerms</code></td>
+        <td>array</td>
+        <td>Keywords to search on Gumtree UK. What it does: runs a keyword search for each term. Format: one keyword or phrase per line. Examples: iphone, nintendo switch, road bike, or dyson vacuum. Default: [&quot;iphone&quot;] when both searchTerms and searchUrls are empty.</td>
+      </tr>
+<tr>
+        <td><code>searchUrls</code></td>
+        <td>array</td>
+        <td>Direct Gumtree UK search, category, or listing detail URLs to scrape alongside or instead of keyword searches. What it does: extracts listings directly from pasted Gumtree URLs while preserving URL filters. Format: full https:// URLs on www.gumtree.com. Examples: https://www.gumtree.com/search?search_category=all&amp;q=ps5 or https://www.gumtree.com/for-sale/phones/mobile-phones/iphone. Default: empty.</td>
+      </tr>
+<tr>
+        <td><code>minPrice</code></td>
+        <td>integer</td>
+        <td>Lower bound for listing sale price in GBP. What it does: excludes listings priced below this threshold on keyword searches. Format: non-negative integer. Examples: 50, 150, 300, or leave empty for no minimum. Default: unset.</td>
+      </tr>
+<tr>
+        <td><code>maxPrice</code></td>
+        <td>integer</td>
+        <td>Upper bound for listing sale price in GBP. What it does: excludes listings priced above this threshold on keyword searches. Format: positive integer greater than or equal to minPrice. Examples: 100, 400, 800, or leave empty for no maximum. Default: unset.</td>
+      </tr>
+<tr>
+        <td><code>sortBy</code></td>
+        <td>string</td>
+        <td>Sort order applied to Gumtree keyword search results. What it does: controls how Gumtree ranks returned listings. Format: enum value. Examples: date, price_lowest_first, price_highest_first, or distance. Default: date.</td>
+      </tr>
+<tr>
+        <td><code>maxResultsPerSearch</code></td>
+        <td>integer</td>
+        <td>Maximum number of unique listings to collect per keyword or direct search URL. What it does: caps pagination to control runtime and cost. Format: positive integer between 1 and 2000. Examples: 20, 60, 100, or 500. Default: 60.</td>
+      </tr>
+<tr>
+        <td><code>proxyConfiguration</code></td>
+        <td>object</td>
+        <td>Optional Apify Proxy settings for routing requests. What it does: routes requests through Apify Proxy when enabled. Format: standard Apify proxyConfiguration JSON object. Default: {&quot;useApifyProxy&quot;: false}.</td>
+      </tr>
+<tr>
+        <td><code>maxConcurrency</code></td>
+        <td>integer</td>
+        <td>Maximum number of parallel HTTP requests processed by the crawler. What it does: limits concurrent connections to avoid rate limiting. Format: positive integer between 1 and 20. Default: 5.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional parent run or workflow identifier copied into every output row as runId. What it does: links output records back to an upstream pipeline. Format: alphanumeric string or 17-character Apify run ID. Examples: aBcD1234efGh5678i, daily-uk-01, or leave blank to skip. Default: empty.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

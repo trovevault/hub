@@ -50,11 +50,69 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~world-cup-results-tables/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~world-cup-results-tables/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;year&quot;: &quot;2026&quot;
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>year</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>World Cup tournament year to retrieve. The default is 2026 for the Canada, Mexico, and USA tournament. Earlier supported tournaments are included for historical dashboards and comparisons.</td>
+      </tr>
+<tr>
+        <td><code>stage</code></td>
+        <td>string</td>
+        <td>Tournament stage to return. Use all for the full tournament, group for group-stage matches and tables, or knockout for knockout-round match rows only.</td>
+      </tr>
+<tr>
+        <td><code>group</code></td>
+        <td>string</td>
+        <td>Optional group filter. Leave as all to include every group. Group tables are calculated only from completed group matches.</td>
+      </tr>
+<tr>
+        <td><code>team</code></td>
+        <td>string</td>
+        <td>Optional team name filter. When filled, match rows include only games where either team contains this text. Leave blank for the full selected tournament scope.</td>
+      </tr>
+<tr>
+        <td><code>includeMatches</code></td>
+        <td>boolean</td>
+        <td>Whether to return match rows with dates, teams, venues, scores, stage, group, status, and winner.</td>
+      </tr>
+<tr>
+        <td><code>includeGroupTables</code></td>
+        <td>boolean</td>
+        <td>Whether to calculate and return group standings from completed group-stage matches. Knockout matches never affect group tables.</td>
+      </tr>
+<tr>
+        <td><code>completedOnly</code></td>
+        <td>boolean</td>
+        <td>When enabled, match rows include only games that already have a full-time score. Group tables are always calculated from completed group-stage matches.</td>
+      </tr>
+<tr>
+        <td><code>maxMatches</code></td>
+        <td>integer</td>
+        <td>Maximum match rows to return after filters. Use a small value for test runs and scheduled checks, or a larger value for full-tournament exports.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to append results to, in addition to the default Matches and Group Tables outputs. Use this when chaining scheduled World Cup updates into a long-lived dashboard dataset.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify actor run or workflow step to associate with output rows. The actor copies this value into each row when provided.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

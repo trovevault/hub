@@ -50,11 +50,48 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~domain-ownership-checker/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~domain-ownership-checker/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;domains&quot;: [
+    &quot;apify.com&quot;,
+    &quot;cloudflare.com&quot;,
+    &quot;example.com&quot;
+  ]
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>domains</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>List of domains to check. Any format works: example.com, https://example.com, www.example.com.</td>
+      </tr>
+<tr>
+        <td><code>includeWayback</code></td>
+        <td>boolean</td>
+        <td>Query the Internet Archive for the domain&#39;s first and last snapshot dates. Useful for researching domains you want to acquire — see when it was last actively used and how long it was live.</td>
+      </tr>
+<tr>
+        <td><code>expiryWarningDays</code></td>
+        <td>integer</td>
+        <td>Flag a domain as expiring soon if it expires within this many days. Defaults to 30.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to push results into in addition to the default dataset. Useful for combining results from multiple runs or integrating with downstream actors.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>ID of a previous actor run to associate this run with. Used for chaining actors in multi-step pipelines.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

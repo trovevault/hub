@@ -50,11 +50,75 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~marketplace-fee-calculator/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~marketplace-fee-calculator/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;country&quot;: &quot;US&quot;,
+  &quot;marketplaces&quot;: [
+    &quot;amazon&quot;,
+    &quot;ebay&quot;,
+    &quot;etsy&quot;
+  ],
+  &quot;fulfillmentScenario&quot;: &quot;compare&quot;,
+  &quot;products&quot;: [
+    {
+      &quot;sku&quot;: &quot;ceramic-mug-12oz&quot;,
+      &quot;productName&quot;: &quot;12 oz ceramic mug&quot;,
+      &quot;category&quot;: &quot;home_kitchen&quot;,
+      &quot;salePrice&quot;: 24.99,
+      &quot;productCost&quot;: 6.25,
+      &quot;shippingCharged&quot;: 4.99,
+      &quot;shippingCostToSeller&quot;: 5.65,
+      &quot;weightOz&quot;: 14,
+      &quot;lengthIn&quot;: 5,
+      &quot;widthIn&quot;: 4,
+      &quot;heightIn&quot;: 4
+    }
+  ]
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>country</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>Country fee schedule to use. The current version supports US marketplace rules only.</td>
+      </tr>
+<tr>
+        <td><code>marketplaces</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>Marketplaces to compare. Select one for a focused estimate or several to compare fee burden and margin side by side.</td>
+      </tr>
+<tr>
+        <td><code>fulfillmentScenario</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>Choose seller fulfilled, marketplace fulfilled where supported, or compare both. Amazon supports FBA and seller fulfilled. eBay and Etsy are calculated as seller fulfilled in this version.</td>
+      </tr>
+<tr>
+        <td><code>desiredMarginPercent</code></td>
+        <td>number</td>
+        <td>Target profit margin used to calculate the recommended minimum sale price. Example: use 30 to target 30% margin after marketplace fees, fulfillment, shipping cost, and product cost.</td>
+      </tr>
+<tr>
+        <td><code>products</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>Products to estimate. Include price, category, product cost, shipping charged to the buyer, shipping cost paid by the seller, and physical size when comparing Amazon FBA.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Optional existing Apify dataset ID to append the same fee calculation rows to, in addition to the default run dataset.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional identifier copied to output rows for downstream tracing in repricing, sourcing, or catalog workflows.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

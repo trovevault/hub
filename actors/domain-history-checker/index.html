@@ -50,11 +50,37 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~domain-history-checker/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~domain-history-checker/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;domains&quot;: [
+    &quot;example.com&quot;,
+    &quot;oldsite.com&quot;
+  ]
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>domains</code></td>
+        <td>array</td>
+        <td>Root domains to check against RDAP, Wayback Machine, URLHaus, ThreatFox, and DNS blacklists. Examples: example.com, oldsite.org, https://www.example.net/page. Protocols, www, paths, and trailing slashes are normalized to the root domain.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Optional existing Apify dataset ID to append results to, in addition to this run&#39;s default dataset. Leave empty to write only to the default dataset. Use this to combine several smaller domain-history batches.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional workflow or parent run ID copied into each output row. Leave empty for standalone checks. Use this to trace domain-history batches inside larger Apify or TroveVault pipelines.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

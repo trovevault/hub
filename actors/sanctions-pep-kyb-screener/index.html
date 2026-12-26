@@ -50,11 +50,66 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~sanctions-pep-kyb-screener/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~sanctions-pep-kyb-screener/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;names&quot;: [
+    &quot;Acme Robotics Inc&quot;,
+    &quot;Bank Melli Iran&quot;
+  ],
+  &quot;lists&quot;: [
+    &quot;ofac_sdn&quot;,
+    &quot;ofac_consolidated&quot;
+  ]
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>names</code></td>
+        <td>array</td>
+        <td>List of company or individual names to screen against the selected sanctions lists.</td>
+      </tr>
+<tr>
+        <td><code>entityType</code></td>
+        <td>string</td>
+        <td>Filter sanctions records by entity type. Select &#39;any&#39; to screen against both organizations and individuals.</td>
+      </tr>
+<tr>
+        <td><code>minMatchScore</code></td>
+        <td>number</td>
+        <td>Normalized token and Dice bigram similarity threshold (0.5 to 1.0) required to report a match.</td>
+      </tr>
+<tr>
+        <td><code>lists</code></td>
+        <td>array</td>
+        <td>Official primary-source sanctions lists to screen against.</td>
+      </tr>
+<tr>
+        <td><code>items</code></td>
+        <td>array</td>
+        <td>Optional array of structured objects with &#39;name&#39; and optional &#39;entityType&#39;, &#39;minMatchScore&#39;, and &#39;lists&#39;. When provided, overrides &#39;names&#39;.</td>
+      </tr>
+<tr>
+        <td><code>maxItems</code></td>
+        <td>integer</td>
+        <td>Safety cap on how many entities to screen in a single batch run (1 to 10000).</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Optional Apify dataset ID to also push screening results into.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional pipeline run identifier attached to every output row.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

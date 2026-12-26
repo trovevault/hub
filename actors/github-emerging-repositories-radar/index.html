@@ -50,11 +50,58 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~github-emerging-repositories-radar/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~github-emerging-repositories-radar/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;query&quot;: &quot;browser automation&quot;,
+  &quot;language&quot;: &quot;JavaScript&quot;,
+  &quot;businessGoal&quot;: &quot;integrate&quot;,
+  &quot;timeWindow&quot;: &quot;weekly&quot;,
+  &quot;maxResults&quot;: 10
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>query</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>Searches repository names, descriptions, and README-relevant metadata. Examples: browser automation, ecommerce scraping, LLM evaluation, privacy analytics.</td>
+      </tr>
+<tr>
+        <td><code>language</code></td>
+        <td>string</td>
+        <td>Limits results to one primary programming language. Examples: JavaScript, Python, Go, and Rust. If omitted, repositories in any language are eligible.</td>
+      </tr>
+<tr>
+        <td><code>businessGoal</code></td>
+        <td>string</td>
+        <td>Changes each repository&#39;s recommended action: integrate, partner, sponsor, or monitor. Default: integrate.</td>
+      </tr>
+<tr>
+        <td><code>timeWindow</code></td>
+        <td>string</td>
+        <td>Period used for the internal GitHub Trending signal. Use daily for fresh signals, weekly for a balanced scan, monthly for broader trends, or yearly for durable projects. Default: weekly.</td>
+      </tr>
+<tr>
+        <td><code>createdAfter</code></td>
+        <td>string</td>
+        <td>Keeps repositories created on or after an ISO 8601 date such as 2025-01-01. If omitted, no creation-date filter is applied.</td>
+      </tr>
+<tr>
+        <td><code>maxResults</code></td>
+        <td>integer</td>
+        <td>Maximum number of ranked repositories to return, from 1 to 100. Use 10 for a quick shortlist or 100 for wider mapping. Default: 25.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>External workflow identifier copied into RUN_SUMMARY for reconciliation. If omitted, no external run identifier is recorded.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

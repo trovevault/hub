@@ -50,11 +50,50 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~shopify-seo-performance-auditor/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~shopify-seo-performance-auditor/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;startUrls&quot;: [
+    {
+      &quot;url&quot;: &quot;https://www.deathwishcoffee.com&quot;,
+      &quot;label&quot;: &quot;Public Shopify storefront&quot;
+    }
+  ],
+  &quot;maxPagesPerStore&quot;: 5
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>startUrls</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>One to ten public Shopify storefront homepages to audit. Examples: https://www.deathwishcoffee.com and https://shop.example.com. The actor deduplicates URLs and samples public templates without Shopify admin access.</td>
+      </tr>
+<tr>
+        <td><code>maxPagesPerStore</code></td>
+        <td>integer</td>
+        <td>Maximum representative pages audited per store, from 5 to 500. The five-page quick audit measures Lighthouse on the homepage; larger audits measure up to three templates. Default: 25 pages.</td>
+      </tr>
+<tr>
+        <td><code>proxyConfiguration</code></td>
+        <td>object</td>
+        <td>Controls network access. Leave disabled for open stores. Enable Apify Proxy only when a storefront returns access-denied, rate-limit, or region-specific responses. Default: disabled.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Existing Apify dataset ID that receives a copy of every finding row, in addition to the run&#39;s default dataset. Example: a shared monthly-monitoring dataset. If omitted, only the default dataset is written.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Client, project, or workflow identifier copied into every output row and RUN_SUMMARY. Examples: client-acme or audit-2026-08. If omitted, the field is not added to rows.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

@@ -50,11 +50,42 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~email-domain-blacklist-checker/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~email-domain-blacklist-checker/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;domains&quot;: [
+    &quot;mybrand.com&quot;,
+    &quot;newsletter.example.com&quot;
+  ]
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>domains</code></td>
+        <td>array</td>
+        <td>One or more sending domains to check against email spam and reputation blacklists. Enter the domain part of an email address — e.g. if you want to check &#39;contact@mybrand.com&#39;, enter &#39;mybrand.com&#39;. Accepts any format: with or without https://, www, or trailing slash. Each domain is checked against 15 blocklists (Spamhaus, SURBL, SpamCop, Barracuda, and more) plus SPF, DMARC, MX, and PTR records.</td>
+      </tr>
+<tr>
+        <td><code>inputDatasetId</code></td>
+        <td>string</td>
+        <td>Read domains, URLs, or emails from an existing Apify dataset (up to 1000 items) in addition to or instead of Domains to Check.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to append results to, in addition to the default run dataset. Useful for merging blacklist check results from multiple runs into a single shared dataset. Find your dataset ID in the Apify console under Storage &gt; Datasets. Leave blank to write results only to the default dataset for this run.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify actor run to associate this run&#39;s results with. Used when chaining actors in multi-step pipelines or integrations to link output back to a parent run. Find your run ID in the Apify console under Runs. Leave blank for standalone runs.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

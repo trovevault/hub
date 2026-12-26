@@ -50,11 +50,85 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~federal-contracts-scraper/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~federal-contracts-scraper/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;startDate&quot;: &quot;2026-01-01&quot;,
+  &quot;endDate&quot;: &quot;2026-01-31&quot;,
+  &quot;keywords&quot;: [
+    &quot;cybersecurity&quot;
+  ],
+  &quot;newAwardsOnly&quot;: true,
+  &quot;maxResults&quot;: 3
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>keywords</code></td>
+        <td>array</td>
+        <td>Optional award-description search terms, such as cybersecurity or laboratory equipment. Up to 10 terms.</td>
+      </tr>
+<tr>
+        <td><code>recipientSearchText</code></td>
+        <td>string</td>
+        <td>Optional recipient company or organization name. USAspending performs a text search across recipient records.</td>
+      </tr>
+<tr>
+        <td><code>naicsCodes</code></td>
+        <td>array</td>
+        <td>Optional NAICS industry codes, for example 541512 for computer systems design. Up to 25 codes.</td>
+      </tr>
+<tr>
+        <td><code>agencies</code></td>
+        <td>array</td>
+        <td>Optional top-tier awarding agency names, such as Department of Veterans Affairs. Up to 25 names.</td>
+      </tr>
+<tr>
+        <td><code>startDate</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>Required beginning of the inclusive search period. USAspending search endpoints cover 2007-10-01 onward.</td>
+      </tr>
+<tr>
+        <td><code>endDate</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>Required end of the inclusive search period. The range may cover at most 366 days.</td>
+      </tr>
+<tr>
+        <td><code>newAwardsOnly</code></td>
+        <td>boolean</td>
+        <td>When true, use the award base transaction date so results focus on awards first established in the period. This can exclude later modifications to older awards.</td>
+      </tr>
+<tr>
+        <td><code>dateType</code></td>
+        <td>string</td>
+        <td>Date used by USAspending: action date (latest transaction), signed date, last modified date, or new award base transaction date. Usually leave the default.</td>
+      </tr>
+<tr>
+        <td><code>awardTypeCodes</code></td>
+        <td>array</td>
+        <td>Optional USAspending award codes. The default selects procurement contracts; change only when you intentionally need other award types.</td>
+      </tr>
+<tr>
+        <td><code>maxResults</code></td>
+        <td>integer</td>
+        <td>Maximum rows returned in this run. Larger values increase output size and API work.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Optional Apify dataset ID. Matching rows are appended there and also written to this run&#39;s default dataset.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional client or pipeline reference copied to each row, for example govcon-search-2026-09.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

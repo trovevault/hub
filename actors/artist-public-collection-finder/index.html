@@ -50,11 +50,57 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~artist-public-collection-finder/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~artist-public-collection-finder/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;artistNames&quot;: [
+    &quot;Louise Bourgeois&quot;,
+    &quot;Leonardo da Vinci&quot;
+  ]
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>artistNames</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>One or more artist names to search across public collection data. Use common catalog names, for example `Louise Bourgeois`, `Leonardo da Vinci`, `Pablo Picasso`, or `Georgia O&#39;Keeffe`.</td>
+      </tr>
+<tr>
+        <td><code>dateFrom</code></td>
+        <td>integer</td>
+        <td>Earliest work creation year to include when a machine-readable year is available. Leave blank to include all available dates.</td>
+      </tr>
+<tr>
+        <td><code>dateTo</code></td>
+        <td>integer</td>
+        <td>Latest work creation year to include when a machine-readable year is available. Leave blank to include all available dates.</td>
+      </tr>
+<tr>
+        <td><code>onlyWorksWithImages</code></td>
+        <td>boolean</td>
+        <td>When enabled, only returns records with an image URL or thumbnail. Keep disabled for broader research coverage because many official records do not expose reusable images.</td>
+      </tr>
+<tr>
+        <td><code>maxResults</code></td>
+        <td>integer</td>
+        <td>Maximum number of matching work rows to write for each artist. Use a smaller value for quick checks and a larger value for deeper research exports.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to append results to, in addition to the default run dataset. Use this for research pipelines that combine many artist searches.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional workflow identifier copied into output rows and summaries so downstream systems can trace this artist lookup.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

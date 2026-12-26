@@ -50,11 +50,48 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~e-commerce-store-data-enricher/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~e-commerce-store-data-enricher/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;domains&quot;: [
+    &quot;chubbiesshorts.com&quot;,
+    &quot;tentree.com&quot;,
+    &quot;ruggable.com&quot;
+  ]
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>domains</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>List of e-commerce store domains to enrich. Enter domains without the https:// prefix (e.g., allbirds.com, gymshark.com). Each domain returns 25 data points: merchant name, emails, phones, social media profiles (8 platforms), e-commerce platform, chatbot vendor, review platform, newsletter signup flag, App Store and Google Play URLs, return and shipping policy URLs, industry, country, product count, and creation date.</td>
+      </tr>
+<tr>
+        <td><code>platforms</code></td>
+        <td>array</td>
+        <td>Only return stores running on the selected e-commerce platforms. Leave empty to return all stores regardless of platform. Useful when you have a mixed list of domains and only want results for a specific platform (e.g., only Shopify stores).</td>
+      </tr>
+<tr>
+        <td><code>maxConcurrency</code></td>
+        <td>integer</td>
+        <td>How many store domains to process in parallel. Higher values make the run faster but use more memory. Recommended: 5-10 for most runs, up to 50 for large batches.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to push results into in addition to the default dataset. Useful for combining results from multiple runs or integrating with downstream actors.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>ID of a previous actor run to associate this run with. Used for chaining actors in multi-step pipelines.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

@@ -50,11 +50,70 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~spotify-daily-top-200-charts-by-country/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~spotify-daily-top-200-charts-by-country/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;markets&quot;: [
+    &quot;Global&quot;,
+    &quot;United States&quot;,
+    &quot;Brazil&quot;,
+    &quot;Portugal&quot;
+  ],
+  &quot;chartType&quot;: &quot;daily&quot;
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>markets</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>Spotify chart markets to export. Choose All markets to fetch every supported market.</td>
+      </tr>
+<tr>
+        <td><code>chartType</code></td>
+        <td>string</td>
+        <td>Select Daily Top 200 (default) or Weekly Top 200.</td>
+      </tr>
+<tr>
+        <td><code>topN</code></td>
+        <td>integer</td>
+        <td>Limit output to the top N ranked songs per market (for example 10 for Top 10, 50 for Top 50, or 200 for the full chart). Default: 200.</td>
+      </tr>
+<tr>
+        <td><code>newEntriesOnly</code></td>
+        <td>boolean</td>
+        <td>When enabled, returns only songs marked as NEW entries on the selected chart.</td>
+      </tr>
+<tr>
+        <td><code>artistFilter</code></td>
+        <td>array</td>
+        <td>Optional list of artist names (case-insensitive partial match). Leave empty to return all artists.</td>
+      </tr>
+<tr>
+        <td><code>trackFilter</code></td>
+        <td>array</td>
+        <td>Optional list of track titles or keywords (case-insensitive partial match). Leave empty to return all tracks.</td>
+      </tr>
+<tr>
+        <td><code>minStreams</code></td>
+        <td>integer</td>
+        <td>Exclude songs with fewer than this many daily (or weekly) streams. Leave empty for no minimum.</td>
+      </tr>
+<tr>
+        <td><code>includeTrackDetails</code></td>
+        <td>boolean</td>
+        <td>Enriches each unique track with HD coverImage, releaseDate, durationMs/durationFormatted, isExplicit, allArtists (with Spotify URLs), audioPreviewUrl, and hasMusicVideo. Billed 1x per unique track enriched across all selected markets.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional workflow or pipeline run ID copied into every output row as runId.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

@@ -50,11 +50,70 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~unified-ats-job-board-aggregator/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~unified-ats-job-board-aggregator/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;companySlugs&quot;: [
+    &quot;stripe&quot;,
+    &quot;openai&quot;
+  ],
+  &quot;atsPlatforms&quot;: [
+    &quot;auto&quot;
+  ]
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>companySlugs</code></td>
+        <td>array</td>
+        <td>List of company board slugs to query (for example: stripe, openai, figma).</td>
+      </tr>
+<tr>
+        <td><code>atsPlatforms</code></td>
+        <td>array</td>
+        <td>ATS platforms to query. Use &#39;auto&#39; to probe Greenhouse, Lever, and Ashby in parallel first, then SmartRecruiters and Workable if none match.</td>
+      </tr>
+<tr>
+        <td><code>keywordFilter</code></td>
+        <td>string</td>
+        <td>Optional case-insensitive keyword to match against job title, department, location, or employment type.</td>
+      </tr>
+<tr>
+        <td><code>remoteOnly</code></td>
+        <td>boolean</td>
+        <td>When enabled, only jobs with workMode equal to &#39;remote&#39; are returned.</td>
+      </tr>
+<tr>
+        <td><code>maxJobsPerCompany</code></td>
+        <td>integer</td>
+        <td>Maximum number of filtered jobs to return per company slug (1 to 500).</td>
+      </tr>
+<tr>
+        <td><code>items</code></td>
+        <td>array</td>
+        <td>Optional array of per-company query objects, e.g. [{&quot;companySlug&quot;: &quot;stripe&quot;, &quot;atsPlatforms&quot;: [&quot;greenhouse&quot;], &quot;keywordFilter&quot;: &quot;engineer&quot;, &quot;remoteOnly&quot;: false, &quot;maxJobsPerCompany&quot;: 25}]. When provided, overrides companySlugs.</td>
+      </tr>
+<tr>
+        <td><code>maxItems</code></td>
+        <td>integer</td>
+        <td>Safety cap on total normalized jobs pushed to the dataset in a single batch run (1 to 5000).</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Optional Apify dataset ID to also push normalized job records into.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional correlation run ID attached to every output record as runId.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

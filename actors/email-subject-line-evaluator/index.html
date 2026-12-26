@@ -50,11 +50,62 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~email-subject-line-evaluator/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~email-subject-line-evaluator/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;subjectLines&quot;: [
+    &quot;Summer sale: 20% off until Sunday&quot;,
+    &quot;Something special just landed ☀️&quot;,
+    &quot;{{first_name}}, your summer offer is here&quot;
+  ],
+  &quot;campaignType&quot;: &quot;promotion&quot;,
+  &quot;industry&quot;: &quot;ecommerce&quot;,
+  &quot;audienceContext&quot;: &quot;existing_customers&quot;,
+  &quot;campaignTopic&quot;: &quot;20% off the summer collection until Sunday&quot;
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>subjectLines</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>Enter 2–50 subject line variants, one per line. Use the exact personalization tokens that your email platform will receive, such as {{first_name}} or *|FNAME|*.</td>
+      </tr>
+<tr>
+        <td><code>campaignType</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>Choose the email workflow these subject lines belong to. This changes context scoring and test recommendations.</td>
+      </tr>
+<tr>
+        <td><code>industry</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>Select the closest industry. Industry is used only where the evidence supports a contextual difference; it is not treated as a universal benchmark.</td>
+      </tr>
+<tr>
+        <td><code>audienceContext</code> <span class="badge">required</span></td>
+        <td>string</td>
+        <td>Describe the recipient relationship. Change this when the same campaign could be sent to prospects, active subscribers, customers, or inactive contacts.</td>
+      </tr>
+<tr>
+        <td><code>campaignTopic</code></td>
+        <td>string</td>
+        <td>Briefly state what the email contains, for example “20% off the summer collection until Sunday”. This helps the Actor judge clarity and produce a safer rewrite without inventing an offer.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Push the same evaluation rows into an existing Apify dataset in addition to this run&#39;s default dataset.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Attach your own workflow or upstream run identifier to every output row.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

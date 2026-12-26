@@ -50,11 +50,91 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~cross-border-landed-cost-engine/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~cross-border-landed-cost-engine/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;sku&quot;: &quot;SKU-DEMO-01&quot;,
+  &quot;unitCost&quot;: 14.5,
+  &quot;costCurrency&quot;: &quot;USD&quot;,
+  &quot;shippingCost&quot;: 4.2,
+  &quot;sellingPrice&quot;: 49.99,
+  &quot;sellingCurrency&quot;: &quot;EUR&quot;,
+  &quot;originCountry&quot;: &quot;CN&quot;,
+  &quot;destinationCountry&quot;: &quot;DE&quot;,
+  &quot;category&quot;: &quot;apparel&quot;,
+  &quot;marketplace&quot;: &quot;amazon_fba_eu&quot;,
+  &quot;weightKg&quot;: 0.45,
+  &quot;returnRatePct&quot;: 8,
+  &quot;targetMarginPct&quot;: 25
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>sku</code></td>
+        <td>string</td>
+        <td>Unique product identifier or SKU code for the single-SKU calculation.</td>
+      </tr>
+<tr>
+        <td><code>unitCost</code></td>
+        <td>number</td>
+        <td>Supplier unit manufacturing or wholesale cost in the Cost Currency.</td>
+      </tr>
+<tr>
+        <td><code>costCurrency</code></td>
+        <td>string</td>
+        <td>3-letter ISO currency code for unitCost and shippingCost.</td>
+      </tr>
+<tr>
+        <td><code>shippingCost</code></td>
+        <td>number</td>
+        <td>International freight or shipping cost per unit in the Cost Currency.</td>
+      </tr>
+<tr>
+        <td><code>sellingPrice</code></td>
+        <td>number</td>
+        <td>Customer-facing retail price in the Selling Currency.</td>
+      </tr>
+<tr>
+        <td><code>sellingCurrency</code></td>
+        <td>string</td>
+        <td>3-letter ISO currency code for sellingPrice and all output monetary fields.</td>
+      </tr>
+<tr>
+        <td><code>originCountry</code></td>
+        <td>string</td>
+        <td>2-letter ISO country code where the goods ship from.</td>
+      </tr>
+<tr>
+        <td><code>destinationCountry</code></td>
+        <td>string</td>
+        <td>2-letter ISO country code of the buyer destination market.</td>
+      </tr>
+<tr>
+        <td><code>category</code></td>
+        <td>string</td>
+        <td>Product category used to resolve default customs duty rates when no HS code or override is supplied.</td>
+      </tr>
+<tr>
+        <td><code>marketplace</code></td>
+        <td>string</td>
+        <td>Marketplace or payment preset used to calculate referral and fulfillment/payment fees.</td>
+      </tr>
+<tr>
+        <td><code>weightKg</code></td>
+        <td>number</td>
+        <td>Unit package weight in kilograms (used for FBA fulfillment fee tiers).</td>
+      </tr>
+<tr>
+        <td><code>returnRatePct</code></td>
+        <td>number</td>
+        <td>Expected customer return rate percentage (0 to 95) reserved against net profit.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

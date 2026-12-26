@@ -50,11 +50,71 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~us-ev-charger-area-monitor/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~us-ev-charger-area-monitor/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;states&quot;: [
+    &quot;CA&quot;
+  ],
+  &quot;zipCodes&quot;: [],
+  &quot;accessTypes&quot;: [
+    &quot;public&quot;
+  ],
+  &quot;connectorTypes&quot;: []
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>states</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>One or more US state abbreviations. The actor returns public EV charging stations in those states and can be narrowed by city or ZIP code.</td>
+      </tr>
+<tr>
+        <td><code>city</code></td>
+        <td>string</td>
+        <td>Optional city filter. Use this when a fleet, depot, or site team only needs stations inside one city within the selected state.</td>
+      </tr>
+<tr>
+        <td><code>zipCodes</code></td>
+        <td>array</td>
+        <td>Optional ZIP codes to monitor. Leave blank for state or city coverage. Use ZIP codes for depot territories, route planning, and localized reliability checks.</td>
+      </tr>
+<tr>
+        <td><code>maxStations</code></td>
+        <td>integer</td>
+        <td>Maximum stations to return across the full run. Set 100 for a quick city check, 1000 for a larger state sample, or higher for full state coverage.</td>
+      </tr>
+<tr>
+        <td><code>includePlannedStations</code></td>
+        <td>boolean</td>
+        <td>Include planned or not-yet-open stations when available. Leave disabled for operational monitoring focused on chargers drivers can use now.</td>
+      </tr>
+<tr>
+        <td><code>accessTypes</code></td>
+        <td>array</td>
+        <td>Choose whether to include public stations, private stations, or both. Public stations are useful for driver-facing route planning. Private stations are useful for infrastructure mapping, fleet depots, workplace charging, and site-host research.</td>
+      </tr>
+<tr>
+        <td><code>connectorTypes</code></td>
+        <td>array</td>
+        <td>Optional connector filters such as J1772, TESLA, J1772COMBO, or CHADEMO. Leave blank to include all connector types.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to append station observations to, in addition to the default run dataset.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>ID of a parent actor run to copy into each output row for pipeline traceability.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

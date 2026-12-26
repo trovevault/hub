@@ -50,11 +50,72 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~ecommerce-checkout-pixel-monitor/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~ecommerce-checkout-pixel-monitor/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;productUrls&quot;: [
+    &quot;https://www.allbirds.com/products/mens-wool-runners&quot;
+  ],
+  &quot;platform&quot;: &quot;auto&quot;,
+  &quot;expectedPixels&quot;: [
+    &quot;meta&quot;,
+    &quot;ga4&quot;,
+    &quot;gtm&quot;
+  ]
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>productUrls</code></td>
+        <td>array</td>
+        <td>List of product page URLs to monitor. Used when Custom storefronts (JSON) is empty.</td>
+      </tr>
+<tr>
+        <td><code>platform</code></td>
+        <td>string</td>
+        <td>E-commerce platform used for selector matching and fallback cart/checkout paths.</td>
+      </tr>
+<tr>
+        <td><code>expectedPixels</code></td>
+        <td>array</td>
+        <td>Conversion pixel providers expected to fire during the checkout flow. Missing pixels lower the health score and mark the storefront as degraded.</td>
+      </tr>
+<tr>
+        <td><code>captureScreenshots</code></td>
+        <td>boolean</td>
+        <td>Save PNG screenshots for each step (product load, add to cart, checkout load) to the Key-Value Store.</td>
+      </tr>
+<tr>
+        <td><code>storefronts</code></td>
+        <td>array</td>
+        <td>Optional list of storefront objects for custom flows. Each entry requires productUrl and optionally platform, addToCartSelector, cartUrl, checkoutSelector, expectedPixels, captureScreenshots, and timeoutMs.</td>
+      </tr>
+<tr>
+        <td><code>maxStorefronts</code></td>
+        <td>integer</td>
+        <td>Safety cap on the number of storefronts checked in a single batch run (1 to 1000).</td>
+      </tr>
+<tr>
+        <td><code>timeoutMs</code></td>
+        <td>integer</td>
+        <td>Default navigation and selector timeout in milliseconds per step (5000 to 120000).</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Optional Apify Dataset ID to also push storefront health records to (in addition to the default dataset).</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional pipeline correlation run ID attached to every output record.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

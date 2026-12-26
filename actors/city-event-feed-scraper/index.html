@@ -50,11 +50,61 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~city-event-feed-scraper/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~city-event-feed-scraper/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;cities&quot;: [
+    &quot;London&quot;
+  ],
+  &quot;sources&quot;: [
+    &quot;eventbrite&quot;,
+    &quot;songkick&quot;
+  ],
+  &quot;maxEventsPerCity&quot;: 25
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>cities</code></td>
+        <td>array</td>
+        <td>Select one or more cities to monitor for upcoming events. Both Eventbrite and Songkick are scraped for each city selected.</td>
+      </tr>
+<tr>
+        <td><code>startDate</code></td>
+        <td>string</td>
+        <td>Start of the date range to monitor (YYYY-MM-DD). Defaults to today if left blank.</td>
+      </tr>
+<tr>
+        <td><code>endDate</code></td>
+        <td>string</td>
+        <td>End of the date range to monitor (YYYY-MM-DD). Defaults to 30 days from today if left blank.</td>
+      </tr>
+<tr>
+        <td><code>sources</code></td>
+        <td>array</td>
+        <td>Which sources to scrape. Leave empty or include both to scrape all sources (recommended).</td>
+      </tr>
+<tr>
+        <td><code>maxEventsPerCity</code></td>
+        <td>integer</td>
+        <td>Maximum number of events to return per city (after deduplication across sources). Set to 0 for no limit.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to push results into in addition to the default dataset. Useful for combining results from multiple runs or integrating with downstream actors.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>ID of a previous actor run to associate this run with. Used for chaining actors in multi-step pipelines.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

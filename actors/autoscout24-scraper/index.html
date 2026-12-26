@@ -50,11 +50,73 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~autoscout24-scraper/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~autoscout24-scraper/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;searchTerms&quot;: [
+    &quot;volkswagen golf&quot;
+  ],
+  &quot;country&quot;: &quot;&quot;,
+  &quot;maxResultsPerSearch&quot;: 20
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>searchTerms</code></td>
+        <td>array</td>
+        <td>Keywords or car models to search on AutoScout24, one per line. What it does: runs a separate search for each keyword using the selected country, price range, and sort order. Format: plain vehicle make, model, or keyword. Examples: volkswagen golf, bmw 320d, audi a4 avant, or porsche 911. Default: [&quot;volkswagen golf&quot;] when both searchTerms and searchUrls are empty.</td>
+      </tr>
+<tr>
+        <td><code>searchUrls</code></td>
+        <td>array</td>
+        <td>Direct AutoScout24 search or regional domain URLs to scrape. What it does: scrapes filtered search pages on autoscout24.com or regional domains (such as autoscout24.de or autoscout24.it) while preserving all URL filters. Format: full https:// URLs on any AutoScout24 domain. Examples: https://www.autoscout24.com/lst?kwd=golf&amp;cy=D, https://www.autoscout24.de/lst/volkswagen/golf, or https://www.autoscout24.it/lst/bmw/serie-3. Default: empty array.</td>
+      </tr>
+<tr>
+        <td><code>country</code></td>
+        <td>string</td>
+        <td>Target European country market for keyword searches. What it does: restricts keyword search results to listings located in the selected country, or searches across all European markets. Format: AutoScout24 country code. Examples: empty string for All Europe, D for Germany, I for Italy, B for Belgium, NL for Netherlands. Default: All Europe.</td>
+      </tr>
+<tr>
+        <td><code>minPrice</code></td>
+        <td>integer</td>
+        <td>Exclude listings priced below this amount in EUR for keyword searches. What it does: passes the pricefrom filter to AutoScout24 and verifies returned rows against the minimum. Format: non-negative integer in EUR. Examples: 5000, 10000, 25000, or leave empty for no minimum. Default: unset.</td>
+      </tr>
+<tr>
+        <td><code>maxPrice</code></td>
+        <td>integer</td>
+        <td>Exclude listings priced above this amount in EUR for keyword searches. What it does: passes the priceto filter to AutoScout24 and verifies returned rows against the maximum. Format: positive integer in EUR. Examples: 15000, 30000, 60000, or leave empty for no maximum. Default: unset.</td>
+      </tr>
+<tr>
+        <td><code>sortBy</code></td>
+        <td>string</td>
+        <td>Order in which AutoScout24 returns keyword search results. What it does: sets the sort parameter on AutoScout24 search requests. Format: enum value. Examples: standard for best match, price for lowest price first, age for newest listings first, or mileage for lowest mileage first. Default: standard.</td>
+      </tr>
+<tr>
+        <td><code>maxResultsPerSearch</code></td>
+        <td>integer</td>
+        <td>Maximum number of unique listings to collect for each keyword or direct search URL. What it does: caps pagination per search input to control runtime and cost. Format: positive integer between 1 and 2000. Examples: 20 for a quick test, 60 for three pages, 200 for broader market coverage. Default: 60.</td>
+      </tr>
+<tr>
+        <td><code>proxyConfiguration</code></td>
+        <td>object</td>
+        <td>Apify Proxy settings used for AutoScout24 HTTP requests. What it does: routes requests through Apify Proxy when enabled, or runs directly when disabled. Format: standard Apify proxyConfiguration JSON object. Examples: disabled by default, or Apify Datacenter/Residential proxy for large runs. Default: {&quot;useApifyProxy&quot;: false}.</td>
+      </tr>
+<tr>
+        <td><code>maxConcurrency</code></td>
+        <td>integer</td>
+        <td>Maximum number of parallel HTTP requests to AutoScout24. What it does: controls crawler concurrency to balance speed and rate limits. Format: integer between 1 and 20. Examples: 3 for gentle crawling, 5 for balanced speed, 10 for fast runs with proxies. Default: 5.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional parent run or workflow identifier stamped into every output row as runId. What it does: links output records back to an upstream pipeline or job. Format: short alphanumeric identifier or 17-character Apify run ID. Examples: aBcD1234efGh5678i, daily-eu-cars-01, or leave blank to skip. Default: empty.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

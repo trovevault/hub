@@ -50,11 +50,86 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~shopify-products-scraper/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~shopify-products-scraper/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;domains&quot;: [
+    &quot;https://deathwishcoffee.com&quot;
+  ],
+  &quot;maxProducts&quot;: 25,
+  &quot;countries&quot;: [
+    &quot;US&quot;
+  ],
+  &quot;globalMaxProducts&quot;: 100
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>domains</code></td>
+        <td>array</td>
+        <td>One or more Shopify store domains, collection URLs, or product URLs (one per line). Automatically detects full stores (deathwishcoffee.com), collections (/collections/coffee), and single products (/products/dark-roast). Clear this field when running Global Keyword Search only.</td>
+      </tr>
+<tr>
+        <td><code>storeKeywords</code></td>
+        <td>array</td>
+        <td>Optional keywords to filter products inside the stores listed above (one keyword or phrase per line). Matches title, vendor, type, tags, handle, or description. Leave empty to scrape all products.</td>
+      </tr>
+<tr>
+        <td><code>maxProducts</code></td>
+        <td>integer</td>
+        <td>Maximum number of products to return per store domain. Use 25 for a quick test, 100 for a sample, or 0 for the full public catalogue. Default: 0 (unlimited). Note: this limit counts products, not variants. When Output Format is set to variant (one row per SKU), the dataset can contain more rows than this number because every variant of each product is included with no per-SKU cap.</td>
+      </tr>
+<tr>
+        <td><code>outputMode</code></td>
+        <td>string</td>
+        <td>Choose how dataset rows are structured. Product mode outputs one row per product with variants nested inside. Variant mode expands each variant/SKU into its own flat row, ideal for Excel, Google Sheets, and repricing tools. Default: product.</td>
+      </tr>
+<tr>
+        <td><code>globalKeywords</code></td>
+        <td>array</td>
+        <td>Product keywords to search across all Shopify stores globally (one per line), such as &quot;linen shirt&quot;, &quot;dark roast coffee&quot;, or &quot;trail running shoes&quot;. Returns matching products with store domains, prices, ratings, variants, and images.</td>
+      </tr>
+<tr>
+        <td><code>countries</code></td>
+        <td>array</td>
+        <td>Buyer markets to query for each Global Search keyword. Runs every keyword against each selected country to return localized prices, currencies, and shipping availability. Default: United States (US).</td>
+      </tr>
+<tr>
+        <td><code>globalMaxProducts</code></td>
+        <td>integer</td>
+        <td>Maximum number of products to return for each keyword and market combination. Use 25 for a quick test, 100 for standard discovery, or 500 for broad market scans. Default: 100. Note: this limit counts products, not variants. When Output Format is set to variant (one row per SKU), the dataset can contain more rows than this number because every variant of each product is included with no per-SKU cap.</td>
+      </tr>
+<tr>
+        <td><code>globalOutputMode</code></td>
+        <td>string</td>
+        <td>Choose how dataset rows are structured. Product mode outputs one row per product with variants nested inside. Variant mode expands each variant/SKU into its own flat row, ideal for Excel, Google Sheets, and repricing tools. Default: product.</td>
+      </tr>
+<tr>
+        <td><code>includeInventoryDetails</code></td>
+        <td>boolean</td>
+        <td>Applies to both Specific Store runs and Global Keyword Search runs. Fetches each product&#39;s public store detail page to add barcodes/GTINs, SEO metadata, brand, inventory management, quantity rules, and selling plans when the store publishes them. Also adds exact stock quantities and inventory policy for stores that make them public; many stores do not. Billing: charged once per successfully enriched product, including when the store returns other details but no stock quantity. Default: disabled.</td>
+      </tr>
+<tr>
+        <td><code>includeRecommendedProducts</code></td>
+        <td>boolean</td>
+        <td>Applies to Specific Store runs only. Fetches each product&#39;s related and cross-sell products from Shopify&#39;s public recommendations endpoint. Billing: 1 Recommended Products event per product that returns recommendations. Default: disabled.</td>
+      </tr>
+<tr>
+        <td><code>maxRecommendedProducts</code></td>
+        <td>integer</td>
+        <td>Only used when Recommended Products is enabled above. Sets how many related products to include per item (1 to 10). Adds no extra charges. Default: 4.</td>
+      </tr>
+<tr>
+        <td><code>includeMarketPrices</code></td>
+        <td>boolean</td>
+        <td>Applies to Specific Store runs only. Fetches localized Shopify Markets prices and currencies for the countries selected below. Billing: 1 Market Prices event per enriched product, regardless of how many countries you select. Default: disabled.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

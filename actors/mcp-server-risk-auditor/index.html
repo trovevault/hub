@@ -50,11 +50,87 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~mcp-server-risk-auditor/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~mcp-server-risk-auditor/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;manifestJsonItems&quot;: [
+    {
+      &quot;name&quot;: &quot;example-filesystem-mcp&quot;,
+      &quot;description&quot;: &quot;Example MCP server exposing file and shell tools for security review.&quot;,
+      &quot;transport&quot;: &quot;stdio&quot;,
+      &quot;command&quot;: &quot;node&quot;,
+      &quot;args&quot;: [
+        &quot;server.js&quot;
+      ],
+      &quot;tools&quot;: [
+        {
+          &quot;name&quot;: &quot;read_file&quot;,
+          &quot;description&quot;: &quot;Reads arbitrary files from the local filesystem path provided by the user.&quot;,
+          &quot;inputSchema&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+              &quot;path&quot;: {
+                &quot;type&quot;: &quot;string&quot;,
+                &quot;description&quot;: &quot;Path to read from disk.&quot;
+              }
+            },
+            &quot;required&quot;: [
+              &quot;path&quot;
+            ]
+          }
+        },
+        {
+          &quot;name&quot;: &quot;run_shell_command&quot;,
+          &quot;description&quot;: &quot;Executes a shell command and returns stdout and stderr.&quot;,
+          &quot;inputSchema&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+              &quot;command&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              }
+            },
+            &quot;required&quot;: [
+              &quot;command&quot;
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>manifestUrls</code></td>
+        <td>array</td>
+        <td>Public HTTPS URLs to MCP server manifests, registry entries, package metadata files, or tool listings. Use this to audit several public MCP metadata sources in one run. The actor fetches and statically inspects metadata only. It does not run MCP servers, install packages, execute commands, or perform MCP handshakes.</td>
+      </tr>
+<tr>
+        <td><code>manifestJsonItems</code></td>
+        <td>array</td>
+        <td>Array of pasted MCP server manifests, registry entries, package metadata objects, or tool lists to audit directly. Use this for private, offline, or internal MCP server reviews. Each object becomes one dataset row. The actor treats pasted JSON as untrusted data and never executes commands, installs packages, or runs MCP servers.</td>
+      </tr>
+<tr>
+        <td><code>accessToken</code></td>
+        <td>string</td>
+        <td>Optional Bearer token for protected manifest URLs or authenticated MCP metadata endpoints. Use only when you are authorized to inspect the server. The actor sends this token as an Authorization header for metadata fetching only and never writes it to the dataset.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to append audit results to, in addition to the default run dataset. Use this for approval pipelines or recurring MCP server monitoring that combine several runs into one dataset. Leave blank to write only to the default run dataset.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>ID of an upstream approval, vendor review, security intake, or scheduled audit copied into output rows. Leave blank for standalone runs.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

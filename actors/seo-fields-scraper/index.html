@@ -50,11 +50,85 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~seo-fields-scraper/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~seo-fields-scraper/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;startUrls&quot;: [
+    {
+      &quot;url&quot;: &quot;https://apify.com/&quot;,
+      &quot;label&quot;: &quot;Apify homepage&quot;
+    }
+  ],
+  &quot;maxPages&quot;: 3
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>startUrls</code> <span class="badge">required</span></td>
+        <td>array</td>
+        <td>One or more website URLs to audit for SEO metadata. The actor fetches each URL, extracts title, meta description, canonical, robots, headings, Open Graph, Twitter Card fields, and optionally follows same-domain HTML links. Accepts full public URLs such as `https://apify.com/` or sitemap URLs such as `https://apify.com/sitemap.xml`. Start with a homepage or sitemap for site audits, and use specific URLs for page QA or competitor checks.</td>
+      </tr>
+<tr>
+        <td><code>maxPages</code></td>
+        <td>integer</td>
+        <td>Maximum number of pages to output across the run. The actor stops creating successful page rows after this cap, while still reporting structured errors for failed seed URLs. Use 3 to 10 for smoke tests and 25 to 200 for practical website audits. Higher values cover more pages but increase run time and request cost.</td>
+      </tr>
+<tr>
+        <td><code>crawlDepth</code></td>
+        <td>integer</td>
+        <td>How many link levels to follow from each HTML start URL. `0` audits only the provided URLs, `1` also audits links found on those pages, and higher values crawl deeper within the same website when allowed. Recommended: `0` for known page lists, `1` for fast site samples, and `2` only when you need broader coverage.</td>
+      </tr>
+<tr>
+        <td><code>requestTimeoutSecs</code></td>
+        <td>integer</td>
+        <td>HTTP timeout for each page or sitemap request. The actor uses this limit when fetching HTML and XML over the network. Use 20 to 30 seconds for most public websites, and increase it only for slow sites. Higher values reduce false timeout errors but make blocked or broken URLs take longer to finish.</td>
+      </tr>
+<tr>
+        <td><code>renderingMode</code></td>
+        <td>string</td>
+        <td>Controls whether the actor uses only fast HTTP requests or opens a real browser for JavaScript-rendered pages. `HTTP_ONLY` is cheapest and best for most SEO audits because many sites put title, meta description, canonical, robots, Open Graph, and Twitter tags in raw HTML. `BROWSER_FALLBACK` tries HTTP first, then uses Playwright only when the raw HTML has sparse metadata; this is recommended for mixed websites. `BROWSER_ONLY` renders every page in a browser, which helps JavaScript-heavy sites but is slower and more expensive. Browser mode does not guarantee success on strongly protected websites such as Amazon; use Apify Proxy and small page limits for those tests.</td>
+      </tr>
+<tr>
+        <td><code>browserWaitSecs</code></td>
+        <td>integer</td>
+        <td>Extra time to wait after a browser page reaches DOMContentLoaded when `renderingMode` uses Playwright. This gives JavaScript frameworks time to inject title, meta, canonical, social, or heading tags before extraction. Use 3 to 5 seconds for most rendered pages, 8 to 15 seconds for slow single-page apps, and keep it low for large crawls because every additional second increases runtime and cost. This field is ignored in `HTTP_ONLY` mode.</td>
+      </tr>
+<tr>
+        <td><code>sameDomainOnly</code></td>
+        <td>boolean</td>
+        <td>When enabled, the actor follows only links on the same hostname as each start URL. This keeps website audits focused and prevents third-party social, payment, CDN, or documentation links from consuming the page limit. Disable it only when you deliberately want to audit linked external pages.</td>
+      </tr>
+<tr>
+        <td><code>includeOpenGraph</code></td>
+        <td>boolean</td>
+        <td>When enabled, the actor extracts Open Graph fields such as `og:title`, `og:description`, `og:image`, `og:type`, and `og:url`. These fields are useful for social previews, content QA, and competitor metadata reviews. Disable this field only if you want a smaller dataset focused on core search metadata.</td>
+      </tr>
+<tr>
+        <td><code>includeTwitterCards</code></td>
+        <td>boolean</td>
+        <td>When enabled, the actor extracts Twitter Card fields such as `twitter:title`, `twitter:description`, `twitter:image`, `twitter:card`, and `twitter:site`. These fields help validate social sharing previews and metadata consistency. Disable this field for simpler technical SEO exports.</td>
+      </tr>
+<tr>
+        <td><code>includeHeadings</code></td>
+        <td>boolean</td>
+        <td>When enabled, the actor extracts the first H1, H1 count, and a small sample of H2 headings. Use it to catch missing or duplicated H1s and compare page titles against visible content. Disable it when you only need HTML head metadata fields.</td>
+      </tr>
+<tr>
+        <td><code>proxyConfiguration</code></td>
+        <td>object</td>
+        <td>Proxy settings for website requests. The actor applies this configuration to HTML pages, sitemap files, and discovered links. Enable Apify Proxy, preferably residential groups, when the target website returns HTTP 403, 429, CAPTCHA, Cloudflare, or region-specific blocks. Leave it disabled for open websites to keep runs cheaper and simpler.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>ID of an existing Apify dataset to append results to, in addition to the default run dataset. Use this for SEO pipelines that combine several actor runs into one dataset. Leave blank to write only to the default run dataset.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>

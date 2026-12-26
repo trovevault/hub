@@ -50,11 +50,75 @@
   }
 }</code></pre>
     <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~wallapop-product-scraper/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~wallapop-product-scraper/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'</code></pre>
+  -d '{
+  &quot;searchTerms&quot;: [
+    &quot;iphone 15&quot;
+  ],
+  &quot;countries&quot;: [
+    &quot;es&quot;
+  ],
+  &quot;maxResultsPerSearch&quot;: 50
+}'</code></pre>
   </div>
 
-  
+  <div class="card">
+    <h2>Input Parameters</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody><tr>
+        <td><code>searchTerms</code></td>
+        <td>array</td>
+        <td>Keywords to search on Wallapop across each selected country market. What it does: runs a keyword search for each term in every selected country. Format: one keyword or phrase per line. Examples: iphone 15 pro, nintendo switch, vespa 125, or macbook air. Default: [&quot;iphone 15&quot;] when both searchTerms and searchUrls are empty.</td>
+      </tr>
+<tr>
+        <td><code>searchUrls</code></td>
+        <td>array</td>
+        <td>Direct Wallapop search URLs or individual item detail URLs to scrape alongside or instead of keyword searches. What it does: extracts listings directly from pasted Wallapop URLs while preserving URL filters. Format: full https:// URLs on wallapop.com domains. Examples: https://es.wallapop.com/app/search?keywords=ps5, https://it.wallapop.com/app/search?keywords=bicicletta, or https://es.wallapop.com/item/iphone-15-pro-1042891234. Default: empty.</td>
+      </tr>
+<tr>
+        <td><code>countries</code></td>
+        <td>array</td>
+        <td>Wallapop country markets to query for each search term. What it does: runs every keyword against all selected markets with localized currency and headers. Format: select one or more countries. Examples: Spain, Italy, Portugal, United Kingdom, or France. Default: [&quot;es&quot;].</td>
+      </tr>
+<tr>
+        <td><code>minPrice</code></td>
+        <td>integer</td>
+        <td>Lower bound for listing sale price in the local market currency (EUR or GBP). What it does: excludes listings priced below this threshold on keyword searches. Format: non-negative integer. Examples: 50, 150, 300, or leave empty for no minimum. Default: unset.</td>
+      </tr>
+<tr>
+        <td><code>maxPrice</code></td>
+        <td>integer</td>
+        <td>Upper bound for listing sale price in the local market currency (EUR or GBP). What it does: excludes listings priced above this threshold on keyword searches. Format: positive integer greater than or equal to minPrice. Examples: 100, 400, 800, or leave empty for no maximum. Default: unset.</td>
+      </tr>
+<tr>
+        <td><code>sortBy</code></td>
+        <td>string</td>
+        <td>Sort order applied to Wallapop keyword search results. What it does: controls how Wallapop ranks returned listings. Format: enum value. Examples: most_relevance, newest, price_low_to_high, or price_high_to_low. Default: most_relevance.</td>
+      </tr>
+<tr>
+        <td><code>maxResultsPerSearch</code></td>
+        <td>integer</td>
+        <td>Maximum number of unique listings to collect per keyword and country or per direct search URL. What it does: caps pagination to control runtime and cost. Format: positive integer between 1 and 2000. Examples: 20, 50, 100, or 500. Default: 50.</td>
+      </tr>
+<tr>
+        <td><code>proxyConfiguration</code></td>
+        <td>object</td>
+        <td>Optional Apify Proxy settings used as an automatic fallback when direct requests receive HTTP 403 or 429. What it does: routes blocked requests through Apify Proxy. Format: standard Apify proxyConfiguration JSON object. Examples: disabled by default, or Residential proxies if a market blocks cloud IPs. Default: {&quot;useApifyProxy&quot;: false}.</td>
+      </tr>
+<tr>
+        <td><code>datasetId</code></td>
+        <td>string</td>
+        <td>Optional Apify dataset ID that receives a copy of every output row in addition to the default run dataset. What it does: appends scraped listings to an existing dataset. Format: 17-character Apify dataset ID. Examples: aBcD1234efGh5678i, xYz9876abCd5432e, or leave blank to skip. Default: empty.</td>
+      </tr>
+<tr>
+        <td><code>runId</code></td>
+        <td>string</td>
+        <td>Optional parent run or workflow identifier copied into every output row as runId. What it does: links output records back to an upstream pipeline. Format: alphanumeric string or 17-character Apify run ID. Examples: aBcD1234efGh5678i, daily-es-01, or leave blank to skip. Default: empty.</td>
+      </tr></tbody>
+    </table>
+  </div>
 </body>
 </html>
