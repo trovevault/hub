@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>TroveVault Engineering &amp; Automation Hub</title>
+    <link>https://trovevault.github.io/hub/</link>
+    <atom:link href="https://trovevault.github.io/hub/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Production automation patterns, n8n workflows, and MCP tools by TroveVault.</description>
+    <lastBuildDate>Sat, 26 Dec 2026 09:11:51 GMT</lastBuildDate>
+    <item>
+      <title>Artist Public Collection Finder</title>
+      <link>https://trovevault.github.io/hub/actors/artist-public-collection-finder/</link>
+      <guid isPermaLink="true">https://trovevault.github.io/hub/actors/artist-public-collection-finder/</guid>
+      <pubDate>Sat, 26 Dec 2026 09:11:51 GMT</pubDate>
+      <description>Find public collection records for artists with normalized institutions, creation dates, catalog details, links, images, rights statements, and evidence tiers.</description>
+      <category>E-Commerce Ops, Catalog &amp; Margin</category>
+    </item>
+    <item>
+      <title>E-Commerce Tech Stack Detector</title>
+      <link>https://trovevault.github.io/hub/actors/e-commerce-tech-stack-detector/</link>
+      <guid isPermaLink="true">https://trovevault.github.io/hub/actors/e-commerce-tech-stack-detector/</guid>
+      <pubDate>Sat, 26 Dec 2026 09:11:51 GMT</pubDate>
+      <description>Instantly detect which e-commerce platform any online store is running and which apps and technologies are installed, all from a simple URL input. No API key required.</description>
+      <category>E-Commerce Ops, Catalog &amp; Margin</category>
+    </item>
+    <item>
+      <title>Influencer Pricing Calculator - Rates by Platform</title>
+      <link>https://trovevault.github.io/hub/actors/influencer-pricing-calculator/</link>
+      <guid isPermaLink="true">https://trovevault.github.io/hub/actors/influencer-pricing-calculator/</guid>
+      <pubDate>Sat, 26 Dec 2026 09:11:51 GMT</pubDate>
+      <description>Estimate influencer rates per post, story, reel, video, and more across Instagram, YouTube, TikTok, Twitter/X, LinkedIn, Facebook, Pinterest, and Twitch. Based on 2026 industry-standard formulas. No scraping, no API keys, instant results.</description>
+      <category>E-Commerce Ops, Catalog &amp; Margin</category>
+    </item>
+    <item>
+      <title>Keyword Opportunity Finder</title>
+      <link>https://trovevault.github.io/hub/actors/keyword-opportunity-finder/</link>
+      <guid isPermaLink="true">https://trovevault.github.io/hub/actors/keyword-opportunity-finder/</guid>
+      <pubDate>Sat, 26 Dec 2026 09:11:51 GMT</pubDate>
+      <description>Find high-potential product and content opportunities from real Google search questions. The Keyword Opportunity Finder scrapes People Also Ask questions for any keyword, measures keyword difficulty via search counts, checks the Apify Store for existing actor coverage, and scores each question.</description>
+      <category>E-Commerce Ops, Catalog &amp; Margin</category>
+    </item>
+    <item>
+      <title>Michelin Restaurant Finder</title>
+      <link>https://trovevault.github.io/hub/actors/michelin-restaurant-finder/</link>
+      <guid isPermaLink="true">https://trovevault.github.io/hub/actors/michelin-restaurant-finder/</guid>
+      <pubDate>Sat, 26 Dec 2026 09:11:51 GMT</pubDate>
+      <description>Extract structured data from the Michelin Guide, including restaurant name, Michelin distinction, cuisine type, price range, and location for any of 54 major cities worldwide. No API key required.</description>
+      <category>E-Commerce Ops, Catalog &amp; Margin</category>
+    </item>
+    <item>
+      <title>Portugal Supermarket Prices Scraper</title>
+      <link>https://trovevault.github.io/hub/actors/portugal-supermarket-prices/</link>
+      <guid isPermaLink="true">https://trovevault.github.io/hub/actors/portugal-supermarket-prices/</guid>
+      <pubDate>Sat, 26 Dec 2026 09:11:51 GMT</pubDate>
+      <description>Scrape current product and promotional prices from Continente, Auchan, and Pingo Doce in one normalized dataset.</description>
+      <category>E-Commerce Ops, Catalog &amp; Margin</category>
+    </item>
+    <item>
+      <title>Shopify Products Scraper</title>
+      <link>https://trovevault.github.io/hub/actors/shopify-products-scraper/</link>
+      <guid isPermaLink="true">https://trovevault.github.io/hub/actors/shopify-products-scraper/</guid>
+      <pubDate>Sat, 26 Dec 2026 09:11:51 GMT</pubDate>
+      <description>Scrape full catalogues from specific Shopify stores or search across millions of Shopify stores globally by keyword with no API keys or proxies. Extract prices, real inventory counts when public, variant IDs, SKUs, barcodes/GTINs, options, weights, images, SEO, and metafields.</description>
+      <category>E-Commerce Ops, Catalog &amp; Margin</category>
+    </item>
+    <item>
+      <title>US EV Charger Area Monitor</title>
+      <link>https://trovevault.github.io/hub/actors/us-ev-charger-area-monitor/</link>
+      <guid isPermaLink="true">https://trovevault.github.io/hub/actors/us-ev-charger-area-monitor/</guid>
+      <pubDate>Sat, 26 Dec 2026 09:11:51 GMT</pubDate>
+      <description>Monitors US EV charging stations by state, city, ZIP, network, pricing, connectors, and status. Export data, run via API, schedule and monitor runs, or integrate with other tools.</description>
+      <category>E-Commerce Ops, Catalog &amp; Margin</category>
+    </item>
+    <item>
+      <title>Apify Store README Optimizer</title>
+      <link>https://trovevault.github.io/hub/actors/apify-store-readme-optimizer/</link>
+      <guid isPermaLink="true">https://trovevault.github.io/hub/actors/apify-store-readme-optimizer/</guid>
+      <pubDate>Sat, 26 Dec 2026 09:11:51 GMT</pubDate>
+      <description>Fetches public Apify Store Actor READMEs and generates cleaner, review-ready optimization drafts with stronger structure, use cases, examples, troubleshooting, and API-safe snippets.</description>
+      <category>E-Commerce Ops, Catalog &amp; Margin</category>
+    </item>
+    <item>
+      <title>Auchan Portugal Prices Scraper</title>
+      <link>https://trovevault.github.io/hub/actors/auchan-portugal-prices/</link>
+      <guid isPermaLink="true">https://trovevault.github.io/hub/actors/auchan-portugal-prices/</guid>
+      <pubDate>Sat, 26 Dec 2026 09:11:51 GMT</pubDate>
+      <description>Scrape current Auchan Portugal product prices, promotions, brands, package sizes, unit prices, images, and URLs.</description>
+      <category>E-Commerce Ops, Catalog &amp; Margin</category>
+    </item>
+    <item>
+      <title>Continente Portugal Prices Scraper</title>
+      <link>https://trovevault.github.io/hub/actors/continente-portugal-prices/</link>
+      <guid isPermaLink="true">https://trovevault.github.io/hub/actors/continente-portugal-prices/</guid>
+      <pubDate>Sat, 26 Dec 2026 09:11:51 GMT</pubDate>
+      <description>Scrape current Continente Portugal product prices, promotions, brands, package sizes, unit prices, images, and URLs.</description>
+      <category>E-Commerce Ops, Catalog &amp; Margin</category>
+    </item>
+    <item>
+      <title>Product Price History &amp; Deal Quality Scorer</title>
+      <link>https://trovevault.github.io/hub/actors/deal-quality-scorer/</link>
+      <guid isPermaLink="true">https://trovevault.github.io/hub/actors/deal-quality-scorer/</guid>
+      <pubDate>Sat, 26 Dec 2026 09:11:51 GMT</pubDate>
+      <description>Track marketplaces and storefront product pages, build price history, detect fake discounts, and score whether deals are real, weak, or inflated.</description>
+      <category>E-Commerce Ops, Catalog &amp; Margin</category>
+    </item>
+    <item>
+      <title>E-commerce Store Data Enricher</title>
+      <link>https://trovevault.github.io/hub/actors/e-commerce-store-data-enricher/</link>
+      <guid isPermaLink="true">https://trovevault.github.io/hub/actors/e-commerce-store-data-enricher/</guid>
+      <pubDate>Sat, 26 Dec 2026 09:11:51 GMT</pubDate>
+      <description>Takes a list of e-commerce store domains and extracts comprehensive public data from each store, including merchant info, contact details, social media profiles, platform detection, and more.</description>
+      <category>E-Commerce Ops, Catalog &amp; Margin</category>
+    </item>
+    <item>
+      <title>E-Commerce Migration Risk Auditor</title>
+      <link>https://trovevault.github.io/hub/actors/ecommerce-migration-risk-auditor/</link>
+      <guid isPermaLink="true">https://trovevault.github.io/hub/actors/ecommerce-migration-risk-auditor/</guid>
+      <pubDate>Sat, 26 Dec 2026 09:11:51 GMT</pubDate>
+      <description>Audits storefront URLs for migration complexity, source platform, visible integrations, replacement workstreams, discovery questions, and risk fields.</description>
+      <category>E-Commerce Ops, Catalog &amp; Margin</category>
+    </item>
+    <item>
+      <title>E-commerce Theme Detector</title>
+      <link>https://trovevault.github.io/hub/actors/ecommerce-theme-detector/</link>
+      <guid isPermaLink="true">https://trovevault.github.io/hub/actors/ecommerce-theme-detector/</guid>
+      <pubDate>Sat, 26 Dec 2026 09:11:51 GMT</pubDate>
+      <description>Detect the active theme of any e-commerce store from its HTML. Works on Shopify, WooCommerce, WordPress, Magento, PrestaShop, Shopware, OpenCart, BigCommerce, Wix, and Squarespace. No API keys. No proxies. Bulk detection in seconds.</description>
+      <category>E-Commerce Ops, Catalog &amp; Margin</category>
+    </item>
+    <item>
+      <title>Hotel &amp; Stay Price Comparison</title>
+      <link>https://trovevault.github.io/hub/actors/hotel-stay-price-comparison/</link>
+      <guid isPermaLink="true">https://trovevault.github.io/hub/actors/hotel-stay-price-comparison/</guid>
+      <pubDate>Sat, 26 Dec 2026 09:11:51 GMT</pubDate>
+      <description>Compares bookable hotels and stays with totalStayPrice, pricePerNight, amenities, rating, reviewCount, and bookingUrl.</description>
+      <category>E-Commerce Ops, Catalog &amp; Margin</category>
+    </item>
+    <item>
+      <title>Marketplace Fee &amp; Profit Calculator</title>
+      <link>https://trovevault.github.io/hub/actors/marketplace-fee-calculator/</link>
+      <guid isPermaLink="true">https://trovevault.github.io/hub/actors/marketplace-fee-calculator/</guid>
+      <pubDate>Sat, 26 Dec 2026 09:11:51 GMT</pubDate>
+      <description>Calculates Amazon, eBay, and Etsy seller fees, fulfillment costs, net profit, margin, breakeven price, and pricing recommendations for marketplace products.</description>
+      <category>E-Commerce Ops, Catalog &amp; Margin</category>
+    </item>
+    <item>
+      <title>Online Course Finder &amp; Comparator</title>
+      <link>https://trovevault.github.io/hub/actors/online-course-finder-comparator/</link>
+      <guid isPermaLink="true">https://trovevault.github.io/hub/actors/online-course-finder-comparator/</guid>
+      <pubDate>Sat, 26 Dec 2026 09:11:51 GMT</pubDate>
+      <description>Find and compare online courses for a learner goal using public Coursera search pages and Skillshare class sitemap discovery. Produces ranked shortlist rows with buyingDecision, goalFitScore, valueForMoneyScore, confidenceTier, missingData and redFlags.</description>
+      <category>E-Commerce Ops, Catalog &amp; Margin</category>
+    </item>
+    <item>
+      <title>Pingo Doce Portugal Prices Scraper</title>
+      <link>https://trovevault.github.io/hub/actors/pingo-doce-portugal-prices/</link>
+      <guid isPermaLink="true">https://trovevault.github.io/hub/actors/pingo-doce-portugal-prices/</guid>
+      <pubDate>Sat, 26 Dec 2026 09:11:51 GMT</pubDate>
+      <description>Scrape current Pingo Doce Portugal product prices, promotions, brands, package sizes, unit prices, images, and URLs.</description>
+      <category>E-Commerce Ops, Catalog &amp; Margin</category>
+    </item>
+    <item>
+      <title>Pokémon Card Price Analyzer</title>
+      <link>https://trovevault.github.io/hub/actors/pokemon-card-price-analyzer/</link>
+      <guid isPermaLink="true">https://trovevault.github.io/hub/actors/pokemon-card-price-analyzer/</guid>
+      <pubDate>Sat, 26 Dec 2026 09:11:51 GMT</pubDate>
+      <description>Search current ungraded Pokémon card prices by name or set, with optional collector-number, variant, and asking-price filters.</description>
+      <category>E-Commerce Ops, Catalog &amp; Margin</category>
+    </item>
+    <item>
+      <title>PrestaShop Products Scraper</title>
+      <link>https://trovevault.github.io/hub/actors/prestashop-products-scraper/</link>
+      <guid isPermaLink="true">https://trovevault.github.io/hub/actors/prestashop-products-scraper/</guid>
+      <pubDate>Sat, 26 Dec 2026 09:11:51 GMT</pubDate>
+      <description>Use this actor to collect public PrestaShop catalog data without a webservice key. It discovers product pages through sitemaps and storefront HTML, then normalizes titles, prices, stock signals, SKUs, images, categories, or product URLs for price monitoring, competitor analysis, and market research.</description>
+      <category>E-Commerce Ops, Catalog &amp; Margin</category>
+    </item>
+    <item>
+      <title>Product Scam Risk Checker</title>
+      <link>https://trovevault.github.io/hub/actors/product-scam-risk-checker/</link>
+      <guid isPermaLink="true">https://trovevault.github.io/hub/actors/product-scam-risk-checker/</guid>
+      <pubDate>Sat, 26 Dec 2026 09:11:51 GMT</pubDate>
+      <description>Checks store URLs for verdict, riskScore, storeMaturityScore, paymentSafetyStatus, and redFlagDensity. Export data, run via API, schedule and monitor runs, or integrate with other tools.</description>
+      <category>E-Commerce Ops, Catalog &amp; Margin</category>
+    </item>
+    <item>
+      <title>Quarterly Earnings Monitor</title>
+      <link>https://trovevault.github.io/hub/actors/quarterly-earnings-monitor/</link>
+      <guid isPermaLink="true">https://trovevault.github.io/hub/actors/quarterly-earnings-monitor/</guid>
+      <pubDate>Sat, 26 Dec 2026 09:11:51 GMT</pubDate>
+      <description>Track quarterly revenue, EPS, margin, cash flow, and trend signals for public company tickers.</description>
+      <category>E-Commerce Ops, Catalog &amp; Margin</category>
+    </item>
+    <item>
+      <title>Remote Work Hub Market Analyzer</title>
+      <link>https://trovevault.github.io/hub/actors/remote-work-hub-market-analyzer/</link>
+      <guid isPermaLink="true">https://trovevault.github.io/hub/actors/remote-work-hub-market-analyzer/</guid>
+      <pubDate>Sat, 26 Dec 2026 09:11:51 GMT</pubDate>
+      <description>Compare cities for remote work and coworking market opportunity with opportunityScore, benchmark deltas, internetQualityScore, and recommendedAction.</description>
+      <category>E-Commerce Ops, Catalog &amp; Margin</category>
+    </item>
+    <item>
+      <title>Ryanair Fare Finder</title>
+      <link>https://trovevault.github.io/hub/actors/ryanair-fare-finder/</link>
+      <guid isPermaLink="true">https://trovevault.github.io/hub/actors/ryanair-fare-finder/</guid>
+      <pubDate>Sat, 26 Dec 2026 09:11:51 GMT</pubDate>
+      <description>Find Ryanair fares by city, flexible dates, total price, route airports, booking link, and monthly fare deal signal.</description>
+      <category>E-Commerce Ops, Catalog &amp; Margin</category>
+    </item>
+    <item>
+      <title>Shopify SEO &amp; Performance Auditor</title>
+      <link>https://trovevault.github.io/hub/actors/shopify-seo-performance-auditor/</link>
+      <guid isPermaLink="true">https://trovevault.github.io/hub/actors/shopify-seo-performance-auditor/</guid>
+      <pubDate>Sat, 26 Dec 2026 09:11:51 GMT</pubDate>
+      <description>Audits public Shopify stores for prioritized technical SEO, canonical, duplicate-content, structured-data, image, Lighthouse, and third-party bloat findings.</description>
+      <category>E-Commerce Ops, Catalog &amp; Margin</category>
+    </item>
+    <item>
+      <title>Shopware Products Scraper</title>
+      <link>https://trovevault.github.io/hub/actors/shopware-products-scraper/</link>
+      <guid isPermaLink="true">https://trovevault.github.io/hub/actors/shopware-products-scraper/</guid>
+      <pubDate>Sat, 26 Dec 2026 09:11:51 GMT</pubDate>
+      <description>Use this actor to collect public Shopware catalog data from storefront pages. It discovers product pages through product sitemaps and storefront HTML, normalizes titles, prices, stock signals, SKUs, images, categories, and product URLs for price monitoring, competitor analysis, and market research.</description>
+      <category>E-Commerce Ops, Catalog &amp; Margin</category>
+    </item>
+    <item>
+      <title>Steam Game Price Tracker</title>
+      <link>https://trovevault.github.io/hub/actors/steam-game-price-tracker/</link>
+      <guid isPermaLink="true">https://trovevault.github.io/hub/actors/steam-game-price-tracker/</guid>
+      <pubDate>Sat, 26 Dec 2026 09:11:51 GMT</pubDate>
+      <description>Scrape current Steam prices, active sale discounts, user review scores, Metacritic scores, and game metadata for any list of games. Accepts game titles or numeric Steam App IDs. Use it to monitor Steam sales, build game deal alerts, benchmark pricing across regions, or enrich a game catalog.</description>
+      <category>E-Commerce Ops, Catalog &amp; Margin</category>
+    </item>
+    <item>
+      <title>US &amp; Canada Salary Calculator - State &amp; Provincial Net Pay</title>
+      <link>https://trovevault.github.io/hub/actors/us-ca-salary-calculator/</link>
+      <guid isPermaLink="true">https://trovevault.github.io/hub/actors/us-ca-salary-calculator/</guid>
+      <pubDate>Sat, 26 Dec 2026 09:11:51 GMT</pubDate>
+      <description>Calculate your net take-home pay in the United States or Canada. Includes federal income tax, state/provincial tax for all 50 US states and all Canadian provinces, FICA (Social Security &amp; Medicare), CPP/QPP, EI/QPIP, and self-employment tax. Based on 2026 IRS and CRA rates.</description>
+      <category>E-Commerce Ops, Catalog &amp; Margin</category>
+    </item>
+    <item>
+      <title>Spotify Top 200 Charts Scraper</title>
+      <link>https://trovevault.github.io/hub/actors/spotify-daily-top-200-charts-by-country/</link>
+      <guid isPermaLink="true">https://trovevault.github.io/hub/actors/spotify-daily-top-200-charts-by-country/</guid>
+      <pubDate>Sat, 26 Dec 2026 09:11:51 GMT</pubDate>
+      <description>Export Spotify Daily &amp; Weekly Top 200 chart rows across 70+ countries with ranks, movement, daily/weekly/total streams, new-entry flags, and optional track metadata enrichment.</description>
+      <category>Specialized Scrapers &amp; Market Intelligence</category>
+    </item>
+  </channel>
+</rss>

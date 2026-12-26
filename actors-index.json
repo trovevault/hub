@@ -1,0 +1,3396 @@
+{
+  "generatedAt": "2026-12-26T08:01:55.047Z",
+  "totalActors": 148,
+  "actors": [
+    {
+      "slug": "artist-public-collection-finder",
+      "actorId": "trovevault/artist-public-collection-finder",
+      "title": "Artist Public Collection Finder",
+      "source": "apify-remote",
+      "vertical": "ecommerce-ops",
+      "priorityScore": 100,
+      "storeUrl": "https://apify.com/trovevault/artist-public-collection-finder",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/artist-public-collection-finder",
+      "kitPath": "dist/kits/artist-public-collection-finder",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/shopify",
+        "reddit:r/ecommerce",
+        "reddit:r/FulfillmentByAmazon",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "e-commerce-tech-stack-detector",
+      "actorId": "trovevault/e-commerce-tech-stack-detector",
+      "title": "E-Commerce Tech Stack Detector",
+      "source": "apify-remote",
+      "vertical": "ecommerce-ops",
+      "priorityScore": 100,
+      "storeUrl": "https://apify.com/trovevault/e-commerce-tech-stack-detector",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/e-commerce-tech-stack-detector",
+      "kitPath": "dist/kits/e-commerce-tech-stack-detector",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/shopify",
+        "reddit:r/ecommerce",
+        "reddit:r/FulfillmentByAmazon",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "influencer-pricing-calculator",
+      "actorId": "trovevault/influencer-pricing-calculator",
+      "title": "Influencer Pricing Calculator - Rates by Platform",
+      "source": "apify-remote",
+      "vertical": "ecommerce-ops",
+      "priorityScore": 100,
+      "storeUrl": "https://apify.com/trovevault/influencer-pricing-calculator",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/influencer-pricing-calculator",
+      "kitPath": "dist/kits/influencer-pricing-calculator",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/shopify",
+        "reddit:r/ecommerce",
+        "reddit:r/FulfillmentByAmazon",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "keyword-opportunity-finder",
+      "actorId": "trovevault/keyword-opportunity-finder",
+      "title": "Keyword Opportunity Finder",
+      "source": "apify-remote",
+      "vertical": "ecommerce-ops",
+      "priorityScore": 100,
+      "storeUrl": "https://apify.com/trovevault/keyword-opportunity-finder",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/keyword-opportunity-finder",
+      "kitPath": "dist/kits/keyword-opportunity-finder",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/shopify",
+        "reddit:r/ecommerce",
+        "reddit:r/FulfillmentByAmazon",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "michelin-restaurant-finder",
+      "actorId": "trovevault/michelin-restaurant-finder",
+      "title": "Michelin Restaurant Finder",
+      "source": "apify-remote",
+      "vertical": "ecommerce-ops",
+      "priorityScore": 100,
+      "storeUrl": "https://apify.com/trovevault/michelin-restaurant-finder",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/michelin-restaurant-finder",
+      "kitPath": "dist/kits/michelin-restaurant-finder",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/shopify",
+        "reddit:r/ecommerce",
+        "reddit:r/FulfillmentByAmazon",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "portugal-supermarket-prices",
+      "actorId": "trovevault/portugal-supermarket-prices",
+      "title": "Portugal Supermarket Prices Scraper",
+      "source": "apify-remote",
+      "vertical": "ecommerce-ops",
+      "priorityScore": 100,
+      "storeUrl": "https://apify.com/trovevault/portugal-supermarket-prices",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/portugal-supermarket-prices",
+      "kitPath": "dist/kits/portugal-supermarket-prices",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/shopify",
+        "reddit:r/ecommerce",
+        "reddit:r/FulfillmentByAmazon",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "shopify-products-scraper",
+      "actorId": "trovevault/shopify-products-scraper",
+      "title": "Shopify Products Scraper",
+      "source": "apify-remote",
+      "vertical": "ecommerce-ops",
+      "priorityScore": 100,
+      "storeUrl": "https://apify.com/trovevault/shopify-products-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/shopify-products-scraper",
+      "kitPath": "dist/kits/shopify-products-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/shopify",
+        "reddit:r/ecommerce",
+        "reddit:r/FulfillmentByAmazon",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "us-ev-charger-area-monitor",
+      "actorId": "trovevault/us-ev-charger-area-monitor",
+      "title": "US EV Charger Area Monitor",
+      "source": "apify-remote",
+      "vertical": "ecommerce-ops",
+      "priorityScore": 100,
+      "storeUrl": "https://apify.com/trovevault/us-ev-charger-area-monitor",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/us-ev-charger-area-monitor",
+      "kitPath": "dist/kits/us-ev-charger-area-monitor",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/shopify",
+        "reddit:r/ecommerce",
+        "reddit:r/FulfillmentByAmazon",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "apify-store-readme-optimizer",
+      "actorId": "trovevault/apify-store-readme-optimizer",
+      "title": "Apify Store README Optimizer",
+      "source": "apify-remote",
+      "vertical": "ecommerce-ops",
+      "priorityScore": 93,
+      "storeUrl": "https://apify.com/trovevault/apify-store-readme-optimizer",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/apify-store-readme-optimizer",
+      "kitPath": "dist/kits/apify-store-readme-optimizer",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/shopify",
+        "reddit:r/ecommerce",
+        "reddit:r/FulfillmentByAmazon",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "auchan-portugal-prices",
+      "actorId": "trovevault/auchan-portugal-prices",
+      "title": "Auchan Portugal Prices Scraper",
+      "source": "apify-remote",
+      "vertical": "ecommerce-ops",
+      "priorityScore": 93,
+      "storeUrl": "https://apify.com/trovevault/auchan-portugal-prices",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/auchan-portugal-prices",
+      "kitPath": "dist/kits/auchan-portugal-prices",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/shopify",
+        "reddit:r/ecommerce",
+        "reddit:r/FulfillmentByAmazon",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "continente-portugal-prices",
+      "actorId": "trovevault/continente-portugal-prices",
+      "title": "Continente Portugal Prices Scraper",
+      "source": "apify-remote",
+      "vertical": "ecommerce-ops",
+      "priorityScore": 93,
+      "storeUrl": "https://apify.com/trovevault/continente-portugal-prices",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/continente-portugal-prices",
+      "kitPath": "dist/kits/continente-portugal-prices",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/shopify",
+        "reddit:r/ecommerce",
+        "reddit:r/FulfillmentByAmazon",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "deal-quality-scorer",
+      "actorId": "trovevault/deal-quality-scorer",
+      "title": "Product Price History & Deal Quality Scorer",
+      "source": "apify-remote",
+      "vertical": "ecommerce-ops",
+      "priorityScore": 93,
+      "storeUrl": "https://apify.com/trovevault/deal-quality-scorer",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/deal-quality-scorer",
+      "kitPath": "dist/kits/deal-quality-scorer",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/shopify",
+        "reddit:r/ecommerce",
+        "reddit:r/FulfillmentByAmazon",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "e-commerce-store-data-enricher",
+      "actorId": "trovevault/e-commerce-store-data-enricher",
+      "title": "E-commerce Store Data Enricher",
+      "source": "apify-remote",
+      "vertical": "ecommerce-ops",
+      "priorityScore": 93,
+      "storeUrl": "https://apify.com/trovevault/e-commerce-store-data-enricher",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/e-commerce-store-data-enricher",
+      "kitPath": "dist/kits/e-commerce-store-data-enricher",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/shopify",
+        "reddit:r/ecommerce",
+        "reddit:r/FulfillmentByAmazon",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "ecommerce-migration-risk-auditor",
+      "actorId": "trovevault/ecommerce-migration-risk-auditor",
+      "title": "E-Commerce Migration Risk Auditor",
+      "source": "apify-remote",
+      "vertical": "ecommerce-ops",
+      "priorityScore": 93,
+      "storeUrl": "https://apify.com/trovevault/ecommerce-migration-risk-auditor",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/ecommerce-migration-risk-auditor",
+      "kitPath": "dist/kits/ecommerce-migration-risk-auditor",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/shopify",
+        "reddit:r/ecommerce",
+        "reddit:r/FulfillmentByAmazon",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "ecommerce-theme-detector",
+      "actorId": "trovevault/ecommerce-theme-detector",
+      "title": "E-commerce Theme Detector",
+      "source": "apify-remote",
+      "vertical": "ecommerce-ops",
+      "priorityScore": 93,
+      "storeUrl": "https://apify.com/trovevault/ecommerce-theme-detector",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/ecommerce-theme-detector",
+      "kitPath": "dist/kits/ecommerce-theme-detector",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/shopify",
+        "reddit:r/ecommerce",
+        "reddit:r/FulfillmentByAmazon",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "hotel-stay-price-comparison",
+      "actorId": "trovevault/hotel-stay-price-comparison",
+      "title": "Hotel & Stay Price Comparison",
+      "source": "apify-remote",
+      "vertical": "ecommerce-ops",
+      "priorityScore": 93,
+      "storeUrl": "https://apify.com/trovevault/hotel-stay-price-comparison",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/hotel-stay-price-comparison",
+      "kitPath": "dist/kits/hotel-stay-price-comparison",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/shopify",
+        "reddit:r/ecommerce",
+        "reddit:r/FulfillmentByAmazon",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "marketplace-fee-calculator",
+      "actorId": "trovevault/marketplace-fee-calculator",
+      "title": "Marketplace Fee & Profit Calculator",
+      "source": "apify-remote",
+      "vertical": "ecommerce-ops",
+      "priorityScore": 93,
+      "storeUrl": "https://apify.com/trovevault/marketplace-fee-calculator",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/marketplace-fee-calculator",
+      "kitPath": "dist/kits/marketplace-fee-calculator",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/shopify",
+        "reddit:r/ecommerce",
+        "reddit:r/FulfillmentByAmazon",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "online-course-finder-comparator",
+      "actorId": "trovevault/online-course-finder-comparator",
+      "title": "Online Course Finder & Comparator",
+      "source": "apify-remote",
+      "vertical": "ecommerce-ops",
+      "priorityScore": 93,
+      "storeUrl": "https://apify.com/trovevault/online-course-finder-comparator",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/online-course-finder-comparator",
+      "kitPath": "dist/kits/online-course-finder-comparator",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/shopify",
+        "reddit:r/ecommerce",
+        "reddit:r/FulfillmentByAmazon",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "pingo-doce-portugal-prices",
+      "actorId": "trovevault/pingo-doce-portugal-prices",
+      "title": "Pingo Doce Portugal Prices Scraper",
+      "source": "apify-remote",
+      "vertical": "ecommerce-ops",
+      "priorityScore": 93,
+      "storeUrl": "https://apify.com/trovevault/pingo-doce-portugal-prices",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/pingo-doce-portugal-prices",
+      "kitPath": "dist/kits/pingo-doce-portugal-prices",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/shopify",
+        "reddit:r/ecommerce",
+        "reddit:r/FulfillmentByAmazon",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "pokemon-card-price-analyzer",
+      "actorId": "trovevault/pokemon-card-price-analyzer",
+      "title": "Pokémon Card Price Analyzer",
+      "source": "apify-remote",
+      "vertical": "ecommerce-ops",
+      "priorityScore": 93,
+      "storeUrl": "https://apify.com/trovevault/pokemon-card-price-analyzer",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/pokemon-card-price-analyzer",
+      "kitPath": "dist/kits/pokemon-card-price-analyzer",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/shopify",
+        "reddit:r/ecommerce",
+        "reddit:r/FulfillmentByAmazon",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "prestashop-products-scraper",
+      "actorId": "trovevault/prestashop-products-scraper",
+      "title": "PrestaShop Products Scraper",
+      "source": "apify-remote",
+      "vertical": "ecommerce-ops",
+      "priorityScore": 93,
+      "storeUrl": "https://apify.com/trovevault/prestashop-products-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/prestashop-products-scraper",
+      "kitPath": "dist/kits/prestashop-products-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/shopify",
+        "reddit:r/ecommerce",
+        "reddit:r/FulfillmentByAmazon",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "product-scam-risk-checker",
+      "actorId": "trovevault/product-scam-risk-checker",
+      "title": "Product Scam Risk Checker",
+      "source": "apify-remote",
+      "vertical": "ecommerce-ops",
+      "priorityScore": 93,
+      "storeUrl": "https://apify.com/trovevault/product-scam-risk-checker",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/product-scam-risk-checker",
+      "kitPath": "dist/kits/product-scam-risk-checker",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/shopify",
+        "reddit:r/ecommerce",
+        "reddit:r/FulfillmentByAmazon",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "quarterly-earnings-monitor",
+      "actorId": "trovevault/quarterly-earnings-monitor",
+      "title": "Quarterly Earnings Monitor",
+      "source": "apify-remote",
+      "vertical": "ecommerce-ops",
+      "priorityScore": 93,
+      "storeUrl": "https://apify.com/trovevault/quarterly-earnings-monitor",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/quarterly-earnings-monitor",
+      "kitPath": "dist/kits/quarterly-earnings-monitor",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/shopify",
+        "reddit:r/ecommerce",
+        "reddit:r/FulfillmentByAmazon",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "remote-work-hub-market-analyzer",
+      "actorId": "trovevault/remote-work-hub-market-analyzer",
+      "title": "Remote Work Hub Market Analyzer",
+      "source": "apify-remote",
+      "vertical": "ecommerce-ops",
+      "priorityScore": 93,
+      "storeUrl": "https://apify.com/trovevault/remote-work-hub-market-analyzer",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/remote-work-hub-market-analyzer",
+      "kitPath": "dist/kits/remote-work-hub-market-analyzer",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/shopify",
+        "reddit:r/ecommerce",
+        "reddit:r/FulfillmentByAmazon",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "ryanair-fare-finder",
+      "actorId": "trovevault/ryanair-fare-finder",
+      "title": "Ryanair Fare Finder",
+      "source": "apify-remote",
+      "vertical": "ecommerce-ops",
+      "priorityScore": 93,
+      "storeUrl": "https://apify.com/trovevault/ryanair-fare-finder",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/ryanair-fare-finder",
+      "kitPath": "dist/kits/ryanair-fare-finder",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/shopify",
+        "reddit:r/ecommerce",
+        "reddit:r/FulfillmentByAmazon",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "shopify-seo-performance-auditor",
+      "actorId": "trovevault/shopify-seo-performance-auditor",
+      "title": "Shopify SEO & Performance Auditor",
+      "source": "apify-remote",
+      "vertical": "ecommerce-ops",
+      "priorityScore": 93,
+      "storeUrl": "https://apify.com/trovevault/shopify-seo-performance-auditor",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/shopify-seo-performance-auditor",
+      "kitPath": "dist/kits/shopify-seo-performance-auditor",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/shopify",
+        "reddit:r/ecommerce",
+        "reddit:r/FulfillmentByAmazon",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "shopware-products-scraper",
+      "actorId": "trovevault/shopware-products-scraper",
+      "title": "Shopware Products Scraper",
+      "source": "apify-remote",
+      "vertical": "ecommerce-ops",
+      "priorityScore": 93,
+      "storeUrl": "https://apify.com/trovevault/shopware-products-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/shopware-products-scraper",
+      "kitPath": "dist/kits/shopware-products-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/shopify",
+        "reddit:r/ecommerce",
+        "reddit:r/FulfillmentByAmazon",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "steam-game-price-tracker",
+      "actorId": "trovevault/steam-game-price-tracker",
+      "title": "Steam Game Price Tracker",
+      "source": "apify-remote",
+      "vertical": "ecommerce-ops",
+      "priorityScore": 93,
+      "storeUrl": "https://apify.com/trovevault/steam-game-price-tracker",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/steam-game-price-tracker",
+      "kitPath": "dist/kits/steam-game-price-tracker",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/shopify",
+        "reddit:r/ecommerce",
+        "reddit:r/FulfillmentByAmazon",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "us-ca-salary-calculator",
+      "actorId": "trovevault/us-ca-salary-calculator",
+      "title": "US & Canada Salary Calculator - State & Provincial Net Pay",
+      "source": "apify-remote",
+      "vertical": "ecommerce-ops",
+      "priorityScore": 93,
+      "storeUrl": "https://apify.com/trovevault/us-ca-salary-calculator",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/us-ca-salary-calculator",
+      "kitPath": "dist/kits/us-ca-salary-calculator",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/shopify",
+        "reddit:r/ecommerce",
+        "reddit:r/FulfillmentByAmazon",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "spotify-daily-top-200-charts-by-country",
+      "actorId": "trovevault/spotify-daily-top-200-charts-by-country",
+      "title": "Spotify Top 200 Charts Scraper",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 92,
+      "storeUrl": "https://apify.com/trovevault/spotify-daily-top-200-charts-by-country",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/spotify-daily-top-200-charts-by-country",
+      "kitPath": "dist/kits/spotify-daily-top-200-charts-by-country",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "spotify-new-music-friday-by-country",
+      "actorId": "trovevault/spotify-new-music-friday-by-country",
+      "title": "Spotify New Music Friday by Country",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 92,
+      "storeUrl": "https://apify.com/trovevault/spotify-new-music-friday-by-country",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/spotify-new-music-friday-by-country",
+      "kitPath": "dist/kits/spotify-new-music-friday-by-country",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "woocommerce-products-scraper",
+      "actorId": "trovevault/woocommerce-products-scraper",
+      "title": "WooCommerce Products Scraper",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 92,
+      "storeUrl": "https://apify.com/trovevault/woocommerce-products-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/woocommerce-products-scraper",
+      "kitPath": "dist/kits/woocommerce-products-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "movie-box-office-tracker",
+      "actorId": "trovevault/movie-box-office-tracker",
+      "title": "Movie Box Office Tracker",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 91,
+      "storeUrl": "https://apify.com/trovevault/movie-box-office-tracker",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/movie-box-office-tracker",
+      "kitPath": "dist/kits/movie-box-office-tracker",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "vinted-scraper-monitor",
+      "actorId": "trovevault/vinted-scraper-monitor",
+      "title": "Vinted Scraper & New Listing Monitor",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 91,
+      "storeUrl": "https://apify.com/trovevault/vinted-scraper-monitor",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/vinted-scraper-monitor",
+      "kitPath": "dist/kits/vinted-scraper-monitor",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "ad-pixel-id-extractor",
+      "actorId": "trovevault/ad-pixel-id-extractor",
+      "title": "Ad Pixel Id Extractor",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 90,
+      "storeUrl": "https://apify.com/trovevault/ad-pixel-id-extractor",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/ad-pixel-id-extractor",
+      "kitPath": "dist/kits/ad-pixel-id-extractor",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "bigcommerce-products-scraper",
+      "actorId": "trovevault/bigcommerce-products-scraper",
+      "title": "BigCommerce Products Scraper",
+      "source": "apify-remote",
+      "vertical": "ecommerce-ops",
+      "priorityScore": 89,
+      "storeUrl": "https://apify.com/trovevault/bigcommerce-products-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/bigcommerce-products-scraper",
+      "kitPath": "dist/kits/bigcommerce-products-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/shopify",
+        "reddit:r/ecommerce",
+        "reddit:r/FulfillmentByAmazon",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "cross-border-landed-cost-engine",
+      "actorId": "trovevault/cross-border-landed-cost-engine",
+      "title": "Cross-Border Landed Cost & Marketplace Margin Engine",
+      "source": "apify-remote",
+      "vertical": "ecommerce-ops",
+      "priorityScore": 89,
+      "storeUrl": "https://apify.com/trovevault/cross-border-landed-cost-engine",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/cross-border-landed-cost-engine",
+      "kitPath": "dist/kits/cross-border-landed-cost-engine",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/shopify",
+        "reddit:r/ecommerce",
+        "reddit:r/FulfillmentByAmazon",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "europa-league-results-tables",
+      "actorId": "trovevault/europa-league-results-tables",
+      "title": "Europa League Results & Tables",
+      "source": "apify-remote",
+      "vertical": "regtech-compliance",
+      "priorityScore": 89,
+      "storeUrl": "https://apify.com/trovevault/europa-league-results-tables",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/europa-league-results-tables",
+      "kitPath": "dist/kits/europa-league-results-tables",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "huggingface-datasets",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/gdpr",
+        "reddit:r/SaaS",
+        "reddit:r/ecommerce"
+      ]
+    },
+    {
+      "slug": "olx-portugal-property-scraper",
+      "actorId": "trovevault/olx-portugal-property-scraper",
+      "title": "OLX Portugal Property Scraper",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 89,
+      "storeUrl": "https://apify.com/trovevault/olx-portugal-property-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/olx-portugal-property-scraper",
+      "kitPath": "dist/kits/olx-portugal-property-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "remax-portugal-property-scraper",
+      "actorId": "trovevault/remax-portugal-property-scraper",
+      "title": "RE/MAX Portugal Property Scraper",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 88,
+      "storeUrl": "https://apify.com/trovevault/remax-portugal-property-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/remax-portugal-property-scraper",
+      "kitPath": "dist/kits/remax-portugal-property-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "conference-league-results-tables",
+      "actorId": "trovevault/conference-league-results-tables",
+      "title": "Conference League Results & Tables",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 87,
+      "storeUrl": "https://apify.com/trovevault/conference-league-results-tables",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/conference-league-results-tables",
+      "kitPath": "dist/kits/conference-league-results-tables",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "eu-salary-calculator",
+      "actorId": "trovevault/eu-salary-calculator",
+      "title": "EU Salary Calculator - Net Pay Across All 27 EU Countries",
+      "source": "apify-remote",
+      "vertical": "regtech-compliance",
+      "priorityScore": 87,
+      "storeUrl": "https://apify.com/trovevault/eu-salary-calculator",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/eu-salary-calculator",
+      "kitPath": "dist/kits/eu-salary-calculator",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "huggingface-datasets",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/gdpr",
+        "reddit:r/SaaS",
+        "reddit:r/ecommerce"
+      ]
+    },
+    {
+      "slug": "tour-de-france-stage-classification-tables",
+      "actorId": "trovevault/tour-de-france-stage-classification-tables",
+      "title": "Tour de France Stage & Classification Tables",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 87,
+      "storeUrl": "https://apify.com/trovevault/tour-de-france-stage-classification-tables",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/tour-de-france-stage-classification-tables",
+      "kitPath": "dist/kits/tour-de-france-stage-classification-tables",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "startup-funding-rounds-tracker",
+      "actorId": "trovevault/startup-funding-rounds-tracker",
+      "title": "Fundraising Scraper: Startup Funding Rounds Tracker",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 86,
+      "storeUrl": "https://apify.com/trovevault/startup-funding-rounds-tracker",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/startup-funding-rounds-tracker",
+      "kitPath": "dist/kits/startup-funding-rounds-tracker",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "world-cup-results-tables",
+      "actorId": "trovevault/world-cup-results-tables",
+      "title": "World Cup Results & Tables",
+      "source": "apify-remote",
+      "vertical": "data-etl",
+      "priorityScore": 86,
+      "storeUrl": "https://apify.com/trovevault/world-cup-results-tables",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/world-cup-results-tables",
+      "kitPath": "dist/kits/world-cup-results-tables",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/dataengineering",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "champions-league-results-tables",
+      "actorId": "trovevault/champions-league-results-tables",
+      "title": "Champions League Results & Tables",
+      "source": "apify-remote",
+      "vertical": "data-etl",
+      "priorityScore": 85,
+      "storeUrl": "https://apify.com/trovevault/champions-league-results-tables",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/champions-league-results-tables",
+      "kitPath": "dist/kits/champions-league-results-tables",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/dataengineering",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "city-event-feed-scraper",
+      "actorId": "trovevault/city-event-feed-scraper",
+      "title": "City Event Feed Scraper",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 85,
+      "storeUrl": "https://apify.com/trovevault/city-event-feed-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/city-event-feed-scraper",
+      "kitPath": "dist/kits/city-event-feed-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "competitor-ads-scraper",
+      "actorId": "trovevault/competitor-ads-scraper",
+      "title": "Competitor Ads Scraper",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 85,
+      "storeUrl": "https://apify.com/trovevault/competitor-ads-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/competitor-ads-scraper",
+      "kitPath": "dist/kits/competitor-ads-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "kkami-products-scraper",
+      "actorId": "trovevault/kkami-products-scraper",
+      "title": "KKAMI Product Scraper",
+      "source": "apify-remote",
+      "vertical": "ecommerce-ops",
+      "priorityScore": 85,
+      "storeUrl": "https://apify.com/trovevault/kkami-products-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/kkami-products-scraper",
+      "kitPath": "dist/kits/kkami-products-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/shopify",
+        "reddit:r/ecommerce",
+        "reddit:r/FulfillmentByAmazon",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "olympic-medal-event-results-tables",
+      "actorId": "trovevault/olympic-medal-event-results-tables",
+      "title": "Olympic Medal & Event Results Tables",
+      "source": "apify-remote",
+      "vertical": "data-etl",
+      "priorityScore": 85,
+      "storeUrl": "https://apify.com/trovevault/olympic-medal-event-results-tables",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/olympic-medal-event-results-tables",
+      "kitPath": "dist/kits/olympic-medal-event-results-tables",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/dataengineering",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "ecommerce-checkout-pixel-monitor",
+      "actorId": "trovevault/ecommerce-checkout-pixel-monitor",
+      "title": "E-Commerce Checkout & Conversion Pixel Synthetic Monitor",
+      "source": "apify-remote",
+      "vertical": "ecommerce-ops",
+      "priorityScore": 84,
+      "storeUrl": "https://apify.com/trovevault/ecommerce-checkout-pixel-monitor",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/ecommerce-checkout-pixel-monitor",
+      "kitPath": "dist/kits/ecommerce-checkout-pixel-monitor",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/shopify",
+        "reddit:r/ecommerce",
+        "reddit:r/FulfillmentByAmazon",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "email-domain-blacklist-checker",
+      "actorId": "trovevault/email-domain-blacklist-checker",
+      "title": "Email Domain Blacklist Checker",
+      "source": "apify-remote",
+      "vertical": "data-etl",
+      "priorityScore": 84,
+      "storeUrl": "https://apify.com/trovevault/email-domain-blacklist-checker",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/email-domain-blacklist-checker",
+      "kitPath": "dist/kits/email-domain-blacklist-checker",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/dataengineering",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "domain-security-scanner",
+      "actorId": "trovevault/domain-security-scanner",
+      "title": "Domain Security Scanner",
+      "source": "apify-remote",
+      "vertical": "data-etl",
+      "priorityScore": 82,
+      "storeUrl": "https://apify.com/trovevault/domain-security-scanner",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/domain-security-scanner",
+      "kitPath": "dist/kits/domain-security-scanner",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/dataengineering",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "domain-history-checker",
+      "actorId": "trovevault/domain-history-checker",
+      "title": "Domain History Checker",
+      "source": "apify-remote",
+      "vertical": "data-etl",
+      "priorityScore": 81,
+      "storeUrl": "https://apify.com/trovevault/domain-history-checker",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/domain-history-checker",
+      "kitPath": "dist/kits/domain-history-checker",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/dataengineering",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "copa-libertadores-results-tables",
+      "actorId": "trovevault/copa-libertadores-results-tables",
+      "title": "Copa Libertadores Results & Tables",
+      "source": "apify-remote",
+      "vertical": "data-etl",
+      "priorityScore": 80,
+      "storeUrl": "https://apify.com/trovevault/copa-libertadores-results-tables",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/copa-libertadores-results-tables",
+      "kitPath": "dist/kits/copa-libertadores-results-tables",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/dataengineering",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "ai-commerce-agent-readiness-auditor",
+      "actorId": "trovevault/ai-commerce-agent-readiness-auditor",
+      "title": "AI Commerce Agent Readiness Auditor",
+      "source": "apify-remote",
+      "vertical": "regtech-compliance",
+      "priorityScore": 78,
+      "storeUrl": "https://apify.com/trovevault/ai-commerce-agent-readiness-auditor",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/ai-commerce-agent-readiness-auditor",
+      "kitPath": "dist/kits/ai-commerce-agent-readiness-auditor",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "huggingface-datasets",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/gdpr",
+        "reddit:r/SaaS",
+        "reddit:r/ecommerce"
+      ]
+    },
+    {
+      "slug": "ai-serp-intent-extractor---search-intent-classifier",
+      "actorId": "trovevault/ai-serp-intent-extractor---search-intent-classifier",
+      "title": "SERP Intent Extractor - Search Intent Classifier",
+      "source": "apify-remote",
+      "vertical": "sales-revops",
+      "priorityScore": 78,
+      "storeUrl": "https://apify.com/trovevault/ai-serp-intent-extractor---search-intent-classifier",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/ai-serp-intent-extractor---search-intent-classifier",
+      "kitPath": "dist/kits/ai-serp-intent-extractor---search-intent-classifier",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/salesops",
+        "reddit:r/coldemail",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "airline-reliability-complaint-benchmark",
+      "actorId": "trovevault/airline-reliability-complaint-benchmark",
+      "title": "Airline Reliability & Complaint Benchmark",
+      "source": "apify-remote",
+      "vertical": "sales-revops",
+      "priorityScore": 78,
+      "storeUrl": "https://apify.com/trovevault/airline-reliability-complaint-benchmark",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/airline-reliability-complaint-benchmark",
+      "kitPath": "dist/kits/airline-reliability-complaint-benchmark",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/salesops",
+        "reddit:r/coldemail",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "chess-ratings-aggregator",
+      "actorId": "trovevault/chess-ratings-aggregator",
+      "title": "Chess Ratings Aggregator",
+      "source": "apify-remote",
+      "vertical": "sales-revops",
+      "priorityScore": 78,
+      "storeUrl": "https://apify.com/trovevault/chess-ratings-aggregator",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/chess-ratings-aggregator",
+      "kitPath": "dist/kits/chess-ratings-aggregator",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/salesops",
+        "reddit:r/coldemail",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "club-world-cup-results-tables",
+      "actorId": "trovevault/club-world-cup-results-tables",
+      "title": "Club World Cup Results & Tables",
+      "source": "apify-remote",
+      "vertical": "data-etl",
+      "priorityScore": 78,
+      "storeUrl": "https://apify.com/trovevault/club-world-cup-results-tables",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/club-world-cup-results-tables",
+      "kitPath": "dist/kits/club-world-cup-results-tables",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/dataengineering",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "conference-events-scout",
+      "actorId": "trovevault/conference-events-scout",
+      "title": "Conference Events Scout",
+      "source": "apify-remote",
+      "vertical": "sales-revops",
+      "priorityScore": 78,
+      "storeUrl": "https://apify.com/trovevault/conference-events-scout",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/conference-events-scout",
+      "kitPath": "dist/kits/conference-events-scout",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/salesops",
+        "reddit:r/coldemail",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "crm-account-research-agent",
+      "actorId": "trovevault/crm-account-research-agent",
+      "title": "CRM Account Research Agent",
+      "source": "apify-remote",
+      "vertical": "sales-revops",
+      "priorityScore": 78,
+      "storeUrl": "https://apify.com/trovevault/crm-account-research-agent",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/crm-account-research-agent",
+      "kitPath": "dist/kits/crm-account-research-agent",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/salesops",
+        "reddit:r/coldemail",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "email-list-hygiene",
+      "actorId": "trovevault/email-list-hygiene",
+      "title": "Email List Hygiene",
+      "source": "apify-remote",
+      "vertical": "sales-revops",
+      "priorityScore": 78,
+      "storeUrl": "https://apify.com/trovevault/email-list-hygiene",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/email-list-hygiene",
+      "kitPath": "dist/kits/email-list-hygiene",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/salesops",
+        "reddit:r/coldemail",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "email-subject-line-evaluator",
+      "actorId": "trovevault/email-subject-line-evaluator",
+      "title": "Email Subject Line A/B Test Evaluator",
+      "source": "apify-remote",
+      "vertical": "agent-infra",
+      "priorityScore": 78,
+      "storeUrl": "https://apify.com/trovevault/email-subject-line-evaluator",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/email-subject-line-evaluator",
+      "kitPath": "dist/kits/email-subject-line-evaluator",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "mcp-directories",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/AI_Agents",
+        "reddit:r/LangChain",
+        "reddit:r/LocalLLaMA",
+        "github-issues"
+      ]
+    },
+    {
+      "slug": "eu-withdrawal-button-auditor",
+      "actorId": "trovevault/eu-withdrawal-button-auditor",
+      "title": "EU Withdrawal Button Compliance Auditor",
+      "source": "apify-remote",
+      "vertical": "regtech-compliance",
+      "priorityScore": 78,
+      "storeUrl": "https://apify.com/trovevault/eu-withdrawal-button-auditor",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/eu-withdrawal-button-auditor",
+      "kitPath": "dist/kits/eu-withdrawal-button-auditor",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "huggingface-datasets",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/gdpr",
+        "reddit:r/SaaS",
+        "reddit:r/ecommerce"
+      ]
+    },
+    {
+      "slug": "eurovision-results-scoreboards",
+      "actorId": "trovevault/eurovision-results-scoreboards",
+      "title": "Eurovision Results & Scoreboards",
+      "source": "apify-remote",
+      "vertical": "regtech-compliance",
+      "priorityScore": 78,
+      "storeUrl": "https://apify.com/trovevault/eurovision-results-scoreboards",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/eurovision-results-scoreboards",
+      "kitPath": "dist/kits/eurovision-results-scoreboards",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "huggingface-datasets",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/gdpr",
+        "reddit:r/SaaS",
+        "reddit:r/ecommerce"
+      ]
+    },
+    {
+      "slug": "f1-race-history",
+      "actorId": "trovevault/f1-race-history",
+      "title": "Formula 1 Race History: Driver & Team Results",
+      "source": "apify-remote",
+      "vertical": "agent-infra",
+      "priorityScore": 78,
+      "storeUrl": "https://apify.com/trovevault/f1-race-history",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/f1-race-history",
+      "kitPath": "dist/kits/f1-race-history",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "mcp-directories",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/AI_Agents",
+        "reddit:r/LangChain",
+        "reddit:r/LocalLLaMA",
+        "github-issues"
+      ]
+    },
+    {
+      "slug": "github-emerging-repositories-radar",
+      "actorId": "trovevault/github-emerging-repositories-radar",
+      "title": "GitHub Emerging Repositories Radar",
+      "source": "apify-remote",
+      "vertical": "sales-revops",
+      "priorityScore": 78,
+      "storeUrl": "https://apify.com/trovevault/github-emerging-repositories-radar",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/github-emerging-repositories-radar",
+      "kitPath": "dist/kits/github-emerging-repositories-radar",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/salesops",
+        "reddit:r/coldemail",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "golf-tournament-history",
+      "actorId": "trovevault/golf-tournament-history",
+      "title": "Golf Tournament History: PGA, LPGA, DP World & LIV Results",
+      "source": "apify-remote",
+      "vertical": "agent-infra",
+      "priorityScore": 78,
+      "storeUrl": "https://apify.com/trovevault/golf-tournament-history",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/golf-tournament-history",
+      "kitPath": "dist/kits/golf-tournament-history",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "mcp-directories",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/AI_Agents",
+        "reddit:r/LangChain",
+        "reddit:r/LocalLLaMA",
+        "github-issues"
+      ]
+    },
+    {
+      "slug": "jd-bias-compliance-risk-auditor",
+      "actorId": "trovevault/jd-bias-compliance-risk-auditor",
+      "title": "Job Description Bias And Risk Auditor",
+      "source": "apify-remote",
+      "vertical": "regtech-compliance",
+      "priorityScore": 78,
+      "storeUrl": "https://apify.com/trovevault/jd-bias-compliance-risk-auditor",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/jd-bias-compliance-risk-auditor",
+      "kitPath": "dist/kits/jd-bias-compliance-risk-auditor",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "huggingface-datasets",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/gdpr",
+        "reddit:r/SaaS",
+        "reddit:r/ecommerce"
+      ]
+    },
+    {
+      "slug": "job-posting-age-anomaly-detector",
+      "actorId": "trovevault/job-posting-age-anomaly-detector",
+      "title": "Job Posting Age Anomaly Detector",
+      "source": "apify-remote",
+      "vertical": "sales-revops",
+      "priorityScore": 78,
+      "storeUrl": "https://apify.com/trovevault/job-posting-age-anomaly-detector",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/job-posting-age-anomaly-detector",
+      "kitPath": "dist/kits/job-posting-age-anomaly-detector",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/salesops",
+        "reddit:r/coldemail",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "luma-attendee-profile-exporter",
+      "actorId": "trovevault/luma-attendee-profile-exporter",
+      "title": "Luma Attendee Profile Exporter",
+      "source": "apify-remote",
+      "vertical": "sales-revops",
+      "priorityScore": 78,
+      "storeUrl": "https://apify.com/trovevault/luma-attendee-profile-exporter",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/luma-attendee-profile-exporter",
+      "kitPath": "dist/kits/luma-attendee-profile-exporter",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/salesops",
+        "reddit:r/coldemail",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "mcp-server-risk-auditor",
+      "actorId": "trovevault/mcp-server-risk-auditor",
+      "title": "MCP Server Risk Auditor",
+      "source": "apify-remote",
+      "vertical": "agent-infra",
+      "priorityScore": 78,
+      "storeUrl": "https://apify.com/trovevault/mcp-server-risk-auditor",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/mcp-server-risk-auditor",
+      "kitPath": "dist/kits/mcp-server-risk-auditor",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "mcp-directories",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/AI_Agents",
+        "reddit:r/LangChain",
+        "reddit:r/LocalLLaMA",
+        "github-issues"
+      ]
+    },
+    {
+      "slug": "mlb-game-log",
+      "actorId": "trovevault/mlb-game-log",
+      "title": "MLB Game Log: Player & Team Match History",
+      "source": "apify-remote",
+      "vertical": "agent-infra",
+      "priorityScore": 78,
+      "storeUrl": "https://apify.com/trovevault/mlb-game-log",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/mlb-game-log",
+      "kitPath": "dist/kits/mlb-game-log",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "mcp-directories",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/AI_Agents",
+        "reddit:r/LangChain",
+        "reddit:r/LocalLLaMA",
+        "github-issues"
+      ]
+    },
+    {
+      "slug": "motogp-race-history",
+      "actorId": "trovevault/motogp-race-history",
+      "title": "MotoGP Race History: Rider Results incl. Sprints",
+      "source": "apify-remote",
+      "vertical": "agent-infra",
+      "priorityScore": 78,
+      "storeUrl": "https://apify.com/trovevault/motogp-race-history",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/motogp-race-history",
+      "kitPath": "dist/kits/motogp-race-history",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "mcp-directories",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/AI_Agents",
+        "reddit:r/LangChain",
+        "reddit:r/LocalLLaMA",
+        "github-issues"
+      ]
+    },
+    {
+      "slug": "nba-game-log",
+      "actorId": "trovevault/nba-game-log",
+      "title": "NBA Game Log: Player & Team Match History",
+      "source": "apify-remote",
+      "vertical": "agent-infra",
+      "priorityScore": 78,
+      "storeUrl": "https://apify.com/trovevault/nba-game-log",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/nba-game-log",
+      "kitPath": "dist/kits/nba-game-log",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "mcp-directories",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/AI_Agents",
+        "reddit:r/LangChain",
+        "reddit:r/LocalLLaMA",
+        "github-issues"
+      ]
+    },
+    {
+      "slug": "nfl-game-log",
+      "actorId": "trovevault/nfl-game-log",
+      "title": "NFL Game Log: Player & Team Match History",
+      "source": "apify-remote",
+      "vertical": "agent-infra",
+      "priorityScore": 78,
+      "storeUrl": "https://apify.com/trovevault/nfl-game-log",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/nfl-game-log",
+      "kitPath": "dist/kits/nfl-game-log",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "mcp-directories",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/AI_Agents",
+        "reddit:r/LangChain",
+        "reddit:r/LocalLLaMA",
+        "github-issues"
+      ]
+    },
+    {
+      "slug": "nhl-game-log",
+      "actorId": "trovevault/nhl-game-log",
+      "title": "NHL Game Log: Player & Team Match History",
+      "source": "apify-remote",
+      "vertical": "agent-infra",
+      "priorityScore": 78,
+      "storeUrl": "https://apify.com/trovevault/nhl-game-log",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/nhl-game-log",
+      "kitPath": "dist/kits/nhl-game-log",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "mcp-directories",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/AI_Agents",
+        "reddit:r/LangChain",
+        "reddit:r/LocalLLaMA",
+        "github-issues"
+      ]
+    },
+    {
+      "slug": "rumble-creator-video-signal-monitor",
+      "actorId": "trovevault/rumble-creator-video-signal-monitor",
+      "title": "Rumble Creator & Video Signal Monitor",
+      "source": "apify-remote",
+      "vertical": "sales-revops",
+      "priorityScore": 78,
+      "storeUrl": "https://apify.com/trovevault/rumble-creator-video-signal-monitor",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/rumble-creator-video-signal-monitor",
+      "kitPath": "dist/kits/rumble-creator-video-signal-monitor",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/salesops",
+        "reddit:r/coldemail",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "soccer-match-history",
+      "actorId": "trovevault/soccer-match-history",
+      "title": "Football (Soccer) Match History: Player & Team Results",
+      "source": "apify-remote",
+      "vertical": "agent-infra",
+      "priorityScore": 78,
+      "storeUrl": "https://apify.com/trovevault/soccer-match-history",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/soccer-match-history",
+      "kitPath": "dist/kits/soccer-match-history",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "mcp-directories",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/AI_Agents",
+        "reddit:r/LangChain",
+        "reddit:r/LocalLLaMA",
+        "github-issues"
+      ]
+    },
+    {
+      "slug": "tennis-match-history",
+      "actorId": "trovevault/tennis-match-history",
+      "title": "Tennis Match History: ATP & WTA Player Results",
+      "source": "apify-remote",
+      "vertical": "agent-infra",
+      "priorityScore": 78,
+      "storeUrl": "https://apify.com/trovevault/tennis-match-history",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/tennis-match-history",
+      "kitPath": "dist/kits/tennis-match-history",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "mcp-directories",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/AI_Agents",
+        "reddit:r/LangChain",
+        "reddit:r/LocalLLaMA",
+        "github-issues"
+      ]
+    },
+    {
+      "slug": "uefa-euro-results-tables",
+      "actorId": "trovevault/uefa-euro-results-tables",
+      "title": "UEFA Euro Results & Tables",
+      "source": "apify-remote",
+      "vertical": "regtech-compliance",
+      "priorityScore": 78,
+      "storeUrl": "https://apify.com/trovevault/uefa-euro-results-tables",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/uefa-euro-results-tables",
+      "kitPath": "dist/kits/uefa-euro-results-tables",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "huggingface-datasets",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/gdpr",
+        "reddit:r/SaaS",
+        "reddit:r/ecommerce"
+      ]
+    },
+    {
+      "slug": "ufc-mma-fight-history",
+      "actorId": "trovevault/ufc-mma-fight-history",
+      "title": "UFC & MMA Fight History: Fighter Records & Results",
+      "source": "apify-remote",
+      "vertical": "agent-infra",
+      "priorityScore": 78,
+      "storeUrl": "https://apify.com/trovevault/ufc-mma-fight-history",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/ufc-mma-fight-history",
+      "kitPath": "dist/kits/ufc-mma-fight-history",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "mcp-directories",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/AI_Agents",
+        "reddit:r/LangChain",
+        "reddit:r/LocalLLaMA",
+        "github-issues"
+      ]
+    },
+    {
+      "slug": "academic-conference-cfp-monitor",
+      "actorId": "trovevault/academic-conference-cfp-monitor",
+      "title": "Academic Conference CFP & Registration Monitor",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 75,
+      "storeUrl": "https://apify.com/trovevault/academic-conference-cfp-monitor",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/academic-conference-cfp-monitor",
+      "kitPath": "dist/kits/academic-conference-cfp-monitor",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "apple-music-itunes-charts-by-country",
+      "actorId": "trovevault/apple-music-itunes-charts-by-country",
+      "title": "Apple Music & iTunes Top Charts by Country",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 75,
+      "storeUrl": "https://apify.com/trovevault/apple-music-itunes-charts-by-country",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/apple-music-itunes-charts-by-country",
+      "kitPath": "dist/kits/apple-music-itunes-charts-by-country",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "bing-ads-library-scraper",
+      "actorId": "trovevault/bing-ads-library-scraper",
+      "title": "Microsoft Bing Ads Library Scraper",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 75,
+      "storeUrl": "https://apify.com/trovevault/bing-ads-library-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/bing-ads-library-scraper",
+      "kitPath": "dist/kits/bing-ads-library-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "casa-sapo-property-discovery-scraper",
+      "actorId": "trovevault/casa-sapo-property-discovery-scraper",
+      "title": "CASA SAPO Property Discovery Scraper",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 75,
+      "storeUrl": "https://apify.com/trovevault/casa-sapo-property-discovery-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/casa-sapo-property-discovery-scraper",
+      "kitPath": "dist/kits/casa-sapo-property-discovery-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "century21-portugal-property-scraper",
+      "actorId": "trovevault/century21-portugal-property-scraper",
+      "title": "Century 21 Portugal Property Scraper",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 75,
+      "storeUrl": "https://apify.com/trovevault/century21-portugal-property-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/century21-portugal-property-scraper",
+      "kitPath": "dist/kits/century21-portugal-property-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "competitor-intelligence-scraper---funnel-pricing-conversion",
+      "actorId": "trovevault/competitor-intelligence-scraper---funnel-pricing-conversion",
+      "title": "Competitor Intelligence Scraper – Funnel, Pricing & Conversion",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 75,
+      "storeUrl": "https://apify.com/trovevault/competitor-intelligence-scraper---funnel-pricing-conversion",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/competitor-intelligence-scraper---funnel-pricing-conversion",
+      "kitPath": "dist/kits/competitor-intelligence-scraper---funnel-pricing-conversion",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "cost-of-living-scraper",
+      "actorId": "trovevault/cost-of-living-scraper",
+      "title": "Cost of Living Scraper - Remote Work Score & Budget",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 75,
+      "storeUrl": "https://apify.com/trovevault/cost-of-living-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/cost-of-living-scraper",
+      "kitPath": "dist/kits/cost-of-living-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "cross-platform-music-chart-tracker",
+      "actorId": "trovevault/cross-platform-music-chart-tracker",
+      "title": "Cross-Platform Music Chart Tracker",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 75,
+      "storeUrl": "https://apify.com/trovevault/cross-platform-music-chart-tracker",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/cross-platform-music-chart-tracker",
+      "kitPath": "dist/kits/cross-platform-music-chart-tracker",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "deezer-charts-by-country",
+      "actorId": "trovevault/deezer-charts-by-country",
+      "title": "Deezer Top Charts by Country",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 75,
+      "storeUrl": "https://apify.com/trovevault/deezer-charts-by-country",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/deezer-charts-by-country",
+      "kitPath": "dist/kits/deezer-charts-by-country",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "era-portugal-property-scraper",
+      "actorId": "trovevault/era-portugal-property-scraper",
+      "title": "ERA Portugal Property Scraper",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 75,
+      "storeUrl": "https://apify.com/trovevault/era-portugal-property-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/era-portugal-property-scraper",
+      "kitPath": "dist/kits/era-portugal-property-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "event-sponsorship-finder",
+      "actorId": "trovevault/event-sponsorship-finder",
+      "title": "Event Sponsorship Opportunity Finder",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 75,
+      "storeUrl": "https://apify.com/trovevault/event-sponsorship-finder",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/event-sponsorship-finder",
+      "kitPath": "dist/kits/event-sponsorship-finder",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "federal-contracts-scraper",
+      "actorId": "trovevault/federal-contracts-scraper",
+      "title": "US Federal Contracts Scraper",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 75,
+      "storeUrl": "https://apify.com/trovevault/federal-contracts-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/federal-contracts-scraper",
+      "kitPath": "dist/kits/federal-contracts-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "finn-eiendom-property-discovery-scraper",
+      "actorId": "trovevault/finn-eiendom-property-discovery-scraper",
+      "title": "FINN Eiendom Property Discovery Scraper",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 75,
+      "storeUrl": "https://apify.com/trovevault/finn-eiendom-property-discovery-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/finn-eiendom-property-discovery-scraper",
+      "kitPath": "dist/kits/finn-eiendom-property-discovery-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "google-ads-transparency-scraper",
+      "actorId": "trovevault/google-ads-transparency-scraper",
+      "title": "Google Ads Transparency Scraper",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 75,
+      "storeUrl": "https://apify.com/trovevault/google-ads-transparency-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/google-ads-transparency-scraper",
+      "kitPath": "dist/kits/google-ads-transparency-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "imovirtual-property-discovery-scraper",
+      "actorId": "trovevault/imovirtual-property-discovery-scraper",
+      "title": "Imovirtual Property Discovery Scraper",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 75,
+      "storeUrl": "https://apify.com/trovevault/imovirtual-property-discovery-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/imovirtual-property-discovery-scraper",
+      "kitPath": "dist/kits/imovirtual-property-discovery-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "mobile-apps-reviews-downloads-data-scraper",
+      "actorId": "trovevault/mobile-apps-reviews-downloads-data-scraper",
+      "title": "Mobile Apps Reviews, Downloads and Data",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 75,
+      "storeUrl": "https://apify.com/trovevault/mobile-apps-reviews-downloads-data-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/mobile-apps-reviews-downloads-data-scraper",
+      "kitPath": "dist/kits/mobile-apps-reviews-downloads-data-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "olx-marketplace-listings-scraper",
+      "actorId": "trovevault/olx-marketplace-listings-scraper",
+      "title": "OLX Marketplace Listings Scraper",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 75,
+      "storeUrl": "https://apify.com/trovevault/olx-marketplace-listings-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/olx-marketplace-listings-scraper",
+      "kitPath": "dist/kits/olx-marketplace-listings-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "portugal-emergency-wait-times-tracker",
+      "actorId": "trovevault/portugal-emergency-wait-times-tracker",
+      "title": "Portugal SNS Emergency Wait Times Tracker",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 75,
+      "storeUrl": "https://apify.com/trovevault/portugal-emergency-wait-times-tracker",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/portugal-emergency-wait-times-tracker",
+      "kitPath": "dist/kits/portugal-emergency-wait-times-tracker",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "portugal-football-results-tables",
+      "actorId": "trovevault/portugal-football-results-tables",
+      "title": "Portugal Football Results & Tables",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 75,
+      "storeUrl": "https://apify.com/trovevault/portugal-football-results-tables",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/portugal-football-results-tables",
+      "kitPath": "dist/kits/portugal-football-results-tables",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "ranked-mba-emba-deadline-finder",
+      "actorId": "trovevault/ranked-mba-emba-deadline-finder",
+      "title": "Ranked MBA & EMBA Deadline Finder",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 75,
+      "storeUrl": "https://apify.com/trovevault/ranked-mba-emba-deadline-finder",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/ranked-mba-emba-deadline-finder",
+      "kitPath": "dist/kits/ranked-mba-emba-deadline-finder",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "redfin-property-discovery-scraper",
+      "actorId": "trovevault/redfin-property-discovery-scraper",
+      "title": "Redfin Property Discovery Scraper",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 75,
+      "storeUrl": "https://apify.com/trovevault/redfin-property-discovery-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/redfin-property-discovery-scraper",
+      "kitPath": "dist/kits/redfin-property-discovery-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "rightmove-property-discovery-scraper",
+      "actorId": "trovevault/rightmove-property-discovery-scraper",
+      "title": "Rightmove Property Discovery Scraper",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 75,
+      "storeUrl": "https://apify.com/trovevault/rightmove-property-discovery-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/rightmove-property-discovery-scraper",
+      "kitPath": "dist/kits/rightmove-property-discovery-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "royal-lepage-property-discovery-scraper",
+      "actorId": "trovevault/royal-lepage-property-discovery-scraper",
+      "title": "Royal LePage Property Discovery Scraper",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 75,
+      "storeUrl": "https://apify.com/trovevault/royal-lepage-property-discovery-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/royal-lepage-property-discovery-scraper",
+      "kitPath": "dist/kits/royal-lepage-property-discovery-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "seo-fields-scraper",
+      "actorId": "trovevault/seo-fields-scraper",
+      "title": "SEO Fields Scraper",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 75,
+      "storeUrl": "https://apify.com/trovevault/seo-fields-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/seo-fields-scraper",
+      "kitPath": "dist/kits/seo-fields-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "shazam-charts-by-country-city",
+      "actorId": "trovevault/shazam-charts-by-country-city",
+      "title": "Shazam Charts Scraper by Country, City & Genre",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 75,
+      "storeUrl": "https://apify.com/trovevault/shazam-charts-by-country-city",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/shazam-charts-by-country-city",
+      "kitPath": "dist/kits/shazam-charts-by-country-city",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "sustainable-travel-certification-tracker",
+      "actorId": "trovevault/sustainable-travel-certification-tracker",
+      "title": "Sustainable Travel Certification Tracker",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 75,
+      "storeUrl": "https://apify.com/trovevault/sustainable-travel-certification-tracker",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/sustainable-travel-certification-tracker",
+      "kitPath": "dist/kits/sustainable-travel-certification-tracker",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "competitor-battle-card-generator",
+      "actorId": "trovevault/competitor-battle-card-generator",
+      "title": "Competitor Battle Card Generator",
+      "source": "apify-remote",
+      "vertical": "sales-revops",
+      "priorityScore": 74,
+      "storeUrl": "https://apify.com/trovevault/competitor-battle-card-generator",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/competitor-battle-card-generator",
+      "kitPath": "dist/kits/competitor-battle-card-generator",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/salesops",
+        "reddit:r/coldemail",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "geo-ai-readiness-auditor",
+      "actorId": "trovevault/geo-ai-readiness-auditor",
+      "title": "GEO & AI-Readiness Auditor",
+      "source": "apify-remote",
+      "vertical": "regtech-compliance",
+      "priorityScore": 74,
+      "storeUrl": "https://apify.com/trovevault/geo-ai-readiness-auditor",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/geo-ai-readiness-auditor",
+      "kitPath": "dist/kits/geo-ai-readiness-auditor",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "huggingface-datasets",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/gdpr",
+        "reddit:r/SaaS",
+        "reddit:r/ecommerce"
+      ]
+    },
+    {
+      "slug": "global-corporate-ownership-resolver",
+      "actorId": "trovevault/global-corporate-ownership-resolver",
+      "title": "Global Corporate Ownership & UBO Graph Resolver",
+      "source": "apify-remote",
+      "vertical": "sales-revops",
+      "priorityScore": 74,
+      "storeUrl": "https://apify.com/trovevault/global-corporate-ownership-resolver",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/global-corporate-ownership-resolver",
+      "kitPath": "dist/kits/global-corporate-ownership-resolver",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/salesops",
+        "reddit:r/coldemail",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "mcp-tool-description-optimizer",
+      "actorId": "trovevault/mcp-tool-description-optimizer",
+      "title": "MCP Tool Description Optimizer",
+      "source": "apify-remote",
+      "vertical": "agent-infra",
+      "priorityScore": 74,
+      "storeUrl": "https://apify.com/trovevault/mcp-tool-description-optimizer",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/mcp-tool-description-optimizer",
+      "kitPath": "dist/kits/mcp-tool-description-optimizer",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "mcp-directories",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/AI_Agents",
+        "reddit:r/LangChain",
+        "reddit:r/LocalLLaMA",
+        "github-issues"
+      ]
+    },
+    {
+      "slug": "autoscout24-scraper",
+      "actorId": "trovevault/autoscout24-scraper",
+      "title": "AutoScout24 Scraper",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 71,
+      "storeUrl": "https://apify.com/trovevault/autoscout24-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/autoscout24-scraper",
+      "kitPath": "dist/kits/autoscout24-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "gumtree-product-scraper",
+      "actorId": "trovevault/gumtree-product-scraper",
+      "title": "Gumtree Product Scraper",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 71,
+      "storeUrl": "https://apify.com/trovevault/gumtree-product-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/gumtree-product-scraper",
+      "kitPath": "dist/kits/gumtree-product-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "kleinanzeigen-product-scraper",
+      "actorId": "trovevault/kleinanzeigen-product-scraper",
+      "title": "Kleinanzeigen Product Scraper",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 71,
+      "storeUrl": "https://apify.com/trovevault/kleinanzeigen-product-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/kleinanzeigen-product-scraper",
+      "kitPath": "dist/kits/kleinanzeigen-product-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "wallapop-product-scraper",
+      "actorId": "trovevault/wallapop-product-scraper",
+      "title": "Wallapop Product Scraper",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 71,
+      "storeUrl": "https://apify.com/trovevault/wallapop-product-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/wallapop-product-scraper",
+      "kitPath": "dist/kits/wallapop-product-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "chess-opponent-analyzer",
+      "actorId": "trovevault/chess-opponent-analyzer",
+      "title": "Chess Opponent Analyzer",
+      "source": "apify-remote",
+      "vertical": "data-etl",
+      "priorityScore": 70,
+      "storeUrl": "https://apify.com/trovevault/chess-opponent-analyzer",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/chess-opponent-analyzer",
+      "kitPath": "dist/kits/chess-opponent-analyzer",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/dataengineering",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "copa-america-results-tables",
+      "actorId": "trovevault/copa-america-results-tables",
+      "title": "Copa America Results & Tables",
+      "source": "apify-remote",
+      "vertical": "data-etl",
+      "priorityScore": 70,
+      "storeUrl": "https://apify.com/trovevault/copa-america-results-tables",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/copa-america-results-tables",
+      "kitPath": "dist/kits/copa-america-results-tables",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/dataengineering",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "domain-ownership-checker",
+      "actorId": "trovevault/domain-ownership-checker",
+      "title": "Domain Ownership Checker",
+      "source": "apify-remote",
+      "vertical": "data-etl",
+      "priorityScore": 70,
+      "storeUrl": "https://apify.com/trovevault/domain-ownership-checker",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/domain-ownership-checker",
+      "kitPath": "dist/kits/domain-ownership-checker",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/dataengineering",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "france-football-results-tables",
+      "actorId": "trovevault/france-football-results-tables",
+      "title": "France Football Results & Tables",
+      "source": "apify-remote",
+      "vertical": "data-etl",
+      "priorityScore": 70,
+      "storeUrl": "https://apify.com/trovevault/france-football-results-tables",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/france-football-results-tables",
+      "kitPath": "dist/kits/france-football-results-tables",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/dataengineering",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "freelancer-rate-calculator",
+      "actorId": "trovevault/freelancer-rate-calculator",
+      "title": "Freelancer Rate Calculator - Hourly, Daily & Retainer",
+      "source": "apify-remote",
+      "vertical": "data-etl",
+      "priorityScore": 70,
+      "storeUrl": "https://apify.com/trovevault/freelancer-rate-calculator",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/freelancer-rate-calculator",
+      "kitPath": "dist/kits/freelancer-rate-calculator",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/dataengineering",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "german-football-results-tables",
+      "actorId": "trovevault/german-football-results-tables",
+      "title": "German Football Results & Tables",
+      "source": "apify-remote",
+      "vertical": "data-etl",
+      "priorityScore": 70,
+      "storeUrl": "https://apify.com/trovevault/german-football-results-tables",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/german-football-results-tables",
+      "kitPath": "dist/kits/german-football-results-tables",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/dataengineering",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "giro-ditalia-stage-classification-tables",
+      "actorId": "trovevault/giro-ditalia-stage-classification-tables",
+      "title": "Giro d'Italia Stage & Classification Tables",
+      "source": "apify-remote",
+      "vertical": "data-etl",
+      "priorityScore": 70,
+      "storeUrl": "https://apify.com/trovevault/giro-ditalia-stage-classification-tables",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/giro-ditalia-stage-classification-tables",
+      "kitPath": "dist/kits/giro-ditalia-stage-classification-tables",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/dataengineering",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "gold-cup-results-tables",
+      "actorId": "trovevault/gold-cup-results-tables",
+      "title": "Gold Cup Results & Tables",
+      "source": "apify-remote",
+      "vertical": "data-etl",
+      "priorityScore": 70,
+      "storeUrl": "https://apify.com/trovevault/gold-cup-results-tables",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/gold-cup-results-tables",
+      "kitPath": "dist/kits/gold-cup-results-tables",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/dataengineering",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "italy-football-results-tables",
+      "actorId": "trovevault/italy-football-results-tables",
+      "title": "Italy Football Results & Tables",
+      "source": "apify-remote",
+      "vertical": "data-etl",
+      "priorityScore": 70,
+      "storeUrl": "https://apify.com/trovevault/italy-football-results-tables",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/italy-football-results-tables",
+      "kitPath": "dist/kits/italy-football-results-tables",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/dataengineering",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "netherlands-football-results-tables",
+      "actorId": "trovevault/netherlands-football-results-tables",
+      "title": "Netherlands Football Results & Tables",
+      "source": "apify-remote",
+      "vertical": "data-etl",
+      "priorityScore": 70,
+      "storeUrl": "https://apify.com/trovevault/netherlands-football-results-tables",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/netherlands-football-results-tables",
+      "kitPath": "dist/kits/netherlands-football-results-tables",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/dataengineering",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "professional-cycling-results-classifications",
+      "actorId": "trovevault/professional-cycling-results-classifications",
+      "title": "Professional Cycling Results & Classifications",
+      "source": "apify-remote",
+      "vertical": "data-etl",
+      "priorityScore": 70,
+      "storeUrl": "https://apify.com/trovevault/professional-cycling-results-classifications",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/professional-cycling-results-classifications",
+      "kitPath": "dist/kits/professional-cycling-results-classifications",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/dataengineering",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "spain-football-results-tables",
+      "actorId": "trovevault/spain-football-results-tables",
+      "title": "Spain Football Results & Tables",
+      "source": "apify-remote",
+      "vertical": "data-etl",
+      "priorityScore": 70,
+      "storeUrl": "https://apify.com/trovevault/spain-football-results-tables",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/spain-football-results-tables",
+      "kitPath": "dist/kits/spain-football-results-tables",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/dataengineering",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "turkey-football-results-tables",
+      "actorId": "trovevault/turkey-football-results-tables",
+      "title": "Turkey Football Results & Tables",
+      "source": "apify-remote",
+      "vertical": "data-etl",
+      "priorityScore": 70,
+      "storeUrl": "https://apify.com/trovevault/turkey-football-results-tables",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/turkey-football-results-tables",
+      "kitPath": "dist/kits/turkey-football-results-tables",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/dataengineering",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "uk-football-results-tables",
+      "actorId": "trovevault/uk-football-results-tables",
+      "title": "UK Football Results & Tables",
+      "source": "apify-remote",
+      "vertical": "data-etl",
+      "priorityScore": 70,
+      "storeUrl": "https://apify.com/trovevault/uk-football-results-tables",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/uk-football-results-tables",
+      "kitPath": "dist/kits/uk-football-results-tables",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/dataengineering",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "uk-salary-calculator",
+      "actorId": "trovevault/uk-salary-calculator",
+      "title": "UK Salary Calculator - PAYE Net Pay by Region",
+      "source": "apify-remote",
+      "vertical": "data-etl",
+      "priorityScore": 70,
+      "storeUrl": "https://apify.com/trovevault/uk-salary-calculator",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/uk-salary-calculator",
+      "kitPath": "dist/kits/uk-salary-calculator",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/dataengineering",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "vuelta-a-espana-stage-classification-tables",
+      "actorId": "trovevault/vuelta-a-espana-stage-classification-tables",
+      "title": "Vuelta a Espana Stage & Classification Tables",
+      "source": "apify-remote",
+      "vertical": "data-etl",
+      "priorityScore": 70,
+      "storeUrl": "https://apify.com/trovevault/vuelta-a-espana-stage-classification-tables",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/vuelta-a-espana-stage-classification-tables",
+      "kitPath": "dist/kits/vuelta-a-espana-stage-classification-tables",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/dataengineering",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "crm-hygiene-deduplication-engine",
+      "actorId": "trovevault/crm-hygiene-deduplication-engine",
+      "title": "CRM Hygiene & Deduplication Engine",
+      "source": "apify-remote",
+      "vertical": "sales-revops",
+      "priorityScore": 69,
+      "storeUrl": "https://apify.com/trovevault/crm-hygiene-deduplication-engine",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/crm-hygiene-deduplication-engine",
+      "kitPath": "dist/kits/crm-hygiene-deduplication-engine",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/salesops",
+        "reddit:r/coldemail",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "multi-llm-geo-citation-monitor",
+      "actorId": "trovevault/multi-llm-geo-citation-monitor",
+      "title": "Multi-LLM Brand Citation & Share-of-Voice Tracker (GEO Monitor)",
+      "source": "apify-remote",
+      "vertical": "agent-infra",
+      "priorityScore": 69,
+      "storeUrl": "https://apify.com/trovevault/multi-llm-geo-citation-monitor",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/multi-llm-geo-citation-monitor",
+      "kitPath": "dist/kits/multi-llm-geo-citation-monitor",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "mcp-directories",
+        "devto",
+        "hashnode"
+      ],
+      "communityChannels": [
+        "reddit:r/AI_Agents",
+        "reddit:r/LangChain",
+        "reddit:r/LocalLLaMA",
+        "github-issues"
+      ]
+    },
+    {
+      "slug": "sanctions-pep-kyb-screener",
+      "actorId": "trovevault/sanctions-pep-kyb-screener",
+      "title": "Sanctions, PEP & Adverse-Registry KYB Screener",
+      "source": "apify-remote",
+      "vertical": "sales-revops",
+      "priorityScore": 69,
+      "storeUrl": "https://apify.com/trovevault/sanctions-pep-kyb-screener",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/sanctions-pep-kyb-screener",
+      "kitPath": "dist/kits/sanctions-pep-kyb-screener",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/salesops",
+        "reddit:r/coldemail",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "unified-ats-job-board-aggregator",
+      "actorId": "trovevault/unified-ats-job-board-aggregator",
+      "title": "Unified ATS Job Board Aggregator",
+      "source": "apify-remote",
+      "vertical": "sales-revops",
+      "priorityScore": 69,
+      "storeUrl": "https://apify.com/trovevault/unified-ats-job-board-aggregator",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/unified-ats-job-board-aggregator",
+      "kitPath": "dist/kits/unified-ats-job-board-aggregator",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/salesops",
+        "reddit:r/coldemail",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "waterfall-b2b-lead-enricher",
+      "actorId": "trovevault/waterfall-b2b-lead-enricher",
+      "title": "Waterfall B2B Lead & Account Enricher",
+      "source": "apify-remote",
+      "vertical": "sales-revops",
+      "priorityScore": 69,
+      "storeUrl": "https://apify.com/trovevault/waterfall-b2b-lead-enricher",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/waterfall-b2b-lead-enricher",
+      "kitPath": "dist/kits/waterfall-b2b-lead-enricher",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/salesops",
+        "reddit:r/coldemail",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "bestbuy-product-scraper",
+      "actorId": "trovevault/bestbuy-product-scraper",
+      "title": "Best Buy Product Scraper",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 66,
+      "storeUrl": "https://apify.com/trovevault/bestbuy-product-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/bestbuy-product-scraper",
+      "kitPath": "dist/kits/bestbuy-product-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "encar-scraper",
+      "actorId": "trovevault/encar-scraper",
+      "title": "Encar Scraper",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 66,
+      "storeUrl": "https://apify.com/trovevault/encar-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/encar-scraper",
+      "kitPath": "dist/kits/encar-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "executive-pdf-report-generator",
+      "actorId": "trovevault/executive-pdf-report-generator",
+      "title": "Executive PDF & Branded Report Generator",
+      "source": "apify-remote",
+      "vertical": "data-etl",
+      "priorityScore": 66,
+      "storeUrl": "https://apify.com/trovevault/executive-pdf-report-generator",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/executive-pdf-report-generator",
+      "kitPath": "dist/kits/executive-pdf-report-generator",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "devto"
+      ],
+      "communityChannels": [
+        "reddit:r/dataengineering",
+        "reddit:r/n8n",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "idealo-product-scraper",
+      "actorId": "trovevault/idealo-product-scraper",
+      "title": "Idealo Product Scraper",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 66,
+      "storeUrl": "https://apify.com/trovevault/idealo-product-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/idealo-product-scraper",
+      "kitPath": "dist/kits/idealo-product-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "instacart-scraper",
+      "actorId": "trovevault/instacart-scraper",
+      "title": "Instacart Scraper",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 66,
+      "storeUrl": "https://apify.com/trovevault/instacart-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/instacart-scraper",
+      "kitPath": "dist/kits/instacart-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "marktplaats-product-scraper",
+      "actorId": "trovevault/marktplaats-product-scraper",
+      "title": "Marktplaats Product Scraper",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 66,
+      "storeUrl": "https://apify.com/trovevault/marktplaats-product-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/marktplaats-product-scraper",
+      "kitPath": "dist/kits/marktplaats-product-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "subito-product-scraper",
+      "actorId": "trovevault/subito-product-scraper",
+      "title": "Subito.it Product Scraper",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 66,
+      "storeUrl": "https://apify.com/trovevault/subito-product-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/subito-product-scraper",
+      "kitPath": "dist/kits/subito-product-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "swiggy-scraper",
+      "actorId": "trovevault/swiggy-scraper",
+      "title": "Swiggy Scraper",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 66,
+      "storeUrl": "https://apify.com/trovevault/swiggy-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/swiggy-scraper",
+      "kitPath": "dist/kits/swiggy-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "takealot-product-scraper",
+      "actorId": "trovevault/takealot-product-scraper",
+      "title": "Takealot Product Scraper",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 66,
+      "storeUrl": "https://apify.com/trovevault/takealot-product-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/takealot-product-scraper",
+      "kitPath": "dist/kits/takealot-product-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    },
+    {
+      "slug": "zomato-scraper",
+      "actorId": "trovevault/zomato-scraper",
+      "title": "Zomato Scraper",
+      "source": "apify-remote",
+      "vertical": "scrapers-intelligence",
+      "priorityScore": 66,
+      "storeUrl": "https://apify.com/trovevault/zomato-scraper",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/zomato-scraper",
+      "kitPath": "dist/kits/zomato-scraper",
+      "autoChannels": [
+        "llms-txt",
+        "github-skills",
+        "n8n-templates",
+        "huggingface-datasets"
+      ],
+      "communityChannels": [
+        "reddit:r/webscraping",
+        "reddit:r/ecommerce",
+        "n8n-forum"
+      ]
+    }
+  ]
+}

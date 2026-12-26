@@ -1,0 +1,1340 @@
+{
+  "generatedAt": "2026-12-26T09:11:51.174Z",
+  "provider": "TroveVault",
+  "hubUrl": "https://trovevault.github.io/hub/",
+  "totalServers": 148,
+  "servers": [
+    {
+      "id": "trovevault/academic-conference-cfp-monitor",
+      "slug": "academic-conference-cfp-monitor",
+      "name": "Academic Conference CFP & Registration Monitor",
+      "description": "Monitors conference names, CFP deadlines, registration dates, fees, and attendance mode from academic conference pages. Export data, run via API, schedule and monitor runs, or integrate with other tools.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/academic-conference-cfp-monitor",
+      "storeUrl": "https://apify.com/trovevault/academic-conference-cfp-monitor?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=academic-conference-cfp-monitor",
+      "docsUrl": "https://trovevault.github.io/hub/actors/academic-conference-cfp-monitor/"
+    },
+    {
+      "id": "trovevault/ad-pixel-id-extractor",
+      "slug": "ad-pixel-id-extractor",
+      "name": "Ad Pixel Id Extractor",
+      "description": "Extract advertising pixel IDs from any website. Get the actual pixel ID values for Facebook Pixel, TikTok Pixel, Google Ads, Google Analytics, GTM, LinkedIn, Pinterest, Snapchat, Twitter/X, Bing Ads, HotJar, Criteo, Klaviyo, Segment, Heap, and Mixpanel from a plain list of URLs.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/ad-pixel-id-extractor",
+      "storeUrl": "https://apify.com/trovevault/ad-pixel-id-extractor?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=ad-pixel-id-extractor",
+      "docsUrl": "https://trovevault.github.io/hub/actors/ad-pixel-id-extractor/"
+    },
+    {
+      "id": "trovevault/ai-commerce-agent-readiness-auditor",
+      "slug": "ai-commerce-agent-readiness-auditor",
+      "name": "AI Commerce Agent Readiness Auditor",
+      "description": "Audits e-commerce sites for AI-agent shopping readiness with machine access, product schema, search, cart, policy, task friction, and fixes.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/ai-commerce-agent-readiness-auditor",
+      "storeUrl": "https://apify.com/trovevault/ai-commerce-agent-readiness-auditor?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=ai-commerce-agent-readiness-auditor",
+      "docsUrl": "https://trovevault.github.io/hub/actors/ai-commerce-agent-readiness-auditor/"
+    },
+    {
+      "id": "trovevault/ai-serp-intent-extractor---search-intent-classifier",
+      "slug": "ai-serp-intent-extractor---search-intent-classifier",
+      "name": "SERP Intent Extractor - Search Intent Classifier",
+      "description": "Scrape Google SERPs and classify search intent as informational, transactional, commercial, navigational, local, or comparative, with intent confidence, funnel stage, content type recommendations, SERP features, and organic results.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/ai-serp-intent-extractor---search-intent-classifier",
+      "storeUrl": "https://apify.com/trovevault/ai-serp-intent-extractor---search-intent-classifier?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=ai-serp-intent-extractor---search-intent-classifier",
+      "docsUrl": "https://trovevault.github.io/hub/actors/ai-serp-intent-extractor---search-intent-classifier/"
+    },
+    {
+      "id": "trovevault/airline-reliability-complaint-benchmark",
+      "slug": "airline-reliability-complaint-benchmark",
+      "name": "Airline Reliability & Complaint Benchmark",
+      "description": "Rank U.S. airlines by on-time performance, cancellations, complaints, and mishandled baggage using the latest official DOT report.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/airline-reliability-complaint-benchmark",
+      "storeUrl": "https://apify.com/trovevault/airline-reliability-complaint-benchmark?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=airline-reliability-complaint-benchmark",
+      "docsUrl": "https://trovevault.github.io/hub/actors/airline-reliability-complaint-benchmark/"
+    },
+    {
+      "id": "trovevault/apify-store-readme-optimizer",
+      "slug": "apify-store-readme-optimizer",
+      "name": "Apify Store README Optimizer",
+      "description": "Fetches public Apify Store Actor READMEs and generates cleaner, review-ready optimization drafts with stronger structure, use cases, examples, troubleshooting, and API-safe snippets.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/apify-store-readme-optimizer",
+      "storeUrl": "https://apify.com/trovevault/apify-store-readme-optimizer?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=apify-store-readme-optimizer",
+      "docsUrl": "https://trovevault.github.io/hub/actors/apify-store-readme-optimizer/"
+    },
+    {
+      "id": "trovevault/apple-music-itunes-charts-by-country",
+      "slug": "apple-music-itunes-charts-by-country",
+      "name": "Apple Music & iTunes Top Charts by Country",
+      "description": "Export Apple Music Top 100 songs and albums and iTunes Store top songs, albums and music videos for 170+ countries, with genre filters, Apple IDs, release dates, artwork and rank movement between runs.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/apple-music-itunes-charts-by-country",
+      "storeUrl": "https://apify.com/trovevault/apple-music-itunes-charts-by-country?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=apple-music-itunes-charts-by-country",
+      "docsUrl": "https://trovevault.github.io/hub/actors/apple-music-itunes-charts-by-country/"
+    },
+    {
+      "id": "trovevault/artist-public-collection-finder",
+      "slug": "artist-public-collection-finder",
+      "name": "Artist Public Collection Finder",
+      "description": "Find public collection records for artists with normalized institutions, creation dates, catalog details, links, images, rights statements, and evidence tiers.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/artist-public-collection-finder",
+      "storeUrl": "https://apify.com/trovevault/artist-public-collection-finder?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=artist-public-collection-finder",
+      "docsUrl": "https://trovevault.github.io/hub/actors/artist-public-collection-finder/"
+    },
+    {
+      "id": "trovevault/auchan-portugal-prices",
+      "slug": "auchan-portugal-prices",
+      "name": "Auchan Portugal Prices Scraper",
+      "description": "Scrape current Auchan Portugal product prices, promotions, brands, package sizes, unit prices, images, and URLs.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/auchan-portugal-prices",
+      "storeUrl": "https://apify.com/trovevault/auchan-portugal-prices?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=auchan-portugal-prices",
+      "docsUrl": "https://trovevault.github.io/hub/actors/auchan-portugal-prices/"
+    },
+    {
+      "id": "trovevault/autoscout24-scraper",
+      "slug": "autoscout24-scraper",
+      "name": "AutoScout24 Scraper",
+      "description": "Extract AutoScout24 car and vehicle listings across European markets, including EUR prices, make, model, year, mileage, fuel type, transmission, power, location, and seller details.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/autoscout24-scraper",
+      "storeUrl": "https://apify.com/trovevault/autoscout24-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=autoscout24-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/autoscout24-scraper/"
+    },
+    {
+      "id": "trovevault/bestbuy-product-scraper",
+      "slug": "bestbuy-product-scraper",
+      "name": "Best Buy Product Scraper",
+      "description": "Extract Best Buy Canada product listings, regular and sale prices, promotions, customer ratings, SKUs, and images by keyword or direct URL.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/bestbuy-product-scraper",
+      "storeUrl": "https://apify.com/trovevault/bestbuy-product-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=bestbuy-product-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/bestbuy-product-scraper/"
+    },
+    {
+      "id": "trovevault/bigcommerce-products-scraper",
+      "slug": "bigcommerce-products-scraper",
+      "name": "BigCommerce Products Scraper",
+      "description": "Use this actor to extract public BigCommerce catalog data without building a custom integration. It uses public sitemaps and storefront HTML to normalize titles, prices, stock signals, SKUs, images, categories, and product URLs for price monitoring, competitor analysis, and market research.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/bigcommerce-products-scraper",
+      "storeUrl": "https://apify.com/trovevault/bigcommerce-products-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=bigcommerce-products-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/bigcommerce-products-scraper/"
+    },
+    {
+      "id": "trovevault/bing-ads-library-scraper",
+      "slug": "bing-ads-library-scraper",
+      "name": "Microsoft Bing Ads Library Scraper",
+      "description": "Extract public Microsoft and Bing ad creatives with advertiser IDs, titles, descriptions, landing pages, display URLs, and image assets.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/bing-ads-library-scraper",
+      "storeUrl": "https://apify.com/trovevault/bing-ads-library-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=bing-ads-library-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/bing-ads-library-scraper/"
+    },
+    {
+      "id": "trovevault/casa-sapo-property-discovery-scraper",
+      "slug": "casa-sapo-property-discovery-scraper",
+      "name": "CASA SAPO Property Discovery Scraper",
+      "description": "Discover public CASA SAPO property listings by location, operation, and property type. Extract prices, areas, rooms, seller labels, images, and listing URLs.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/casa-sapo-property-discovery-scraper",
+      "storeUrl": "https://apify.com/trovevault/casa-sapo-property-discovery-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=casa-sapo-property-discovery-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/casa-sapo-property-discovery-scraper/"
+    },
+    {
+      "id": "trovevault/century21-portugal-property-scraper",
+      "slug": "century21-portugal-property-scraper",
+      "name": "Century 21 Portugal Property Scraper",
+      "description": "Discover public Century 21 Portugal property listings by location, operation, and property type. Extract descriptions, prices, areas, rooms, features, images, agency names, and URLs.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/century21-portugal-property-scraper",
+      "storeUrl": "https://apify.com/trovevault/century21-portugal-property-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=century21-portugal-property-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/century21-portugal-property-scraper/"
+    },
+    {
+      "id": "trovevault/champions-league-results-tables",
+      "slug": "champions-league-results-tables",
+      "name": "Champions League Results & Tables",
+      "description": "Extracts UEFA Champions League fixtures, results, scores, clubs, league-phase standings, and knockout matches.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/champions-league-results-tables",
+      "storeUrl": "https://apify.com/trovevault/champions-league-results-tables?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=champions-league-results-tables",
+      "docsUrl": "https://trovevault.github.io/hub/actors/champions-league-results-tables/"
+    },
+    {
+      "id": "trovevault/chess-opponent-analyzer",
+      "slug": "chess-opponent-analyzer",
+      "name": "Chess Opponent Analyzer",
+      "description": "Analyzes a chess player's game history and opening repertoire from Lichess, Chess.com, or official tournaments. Extracts ECO statistics, opening trees, performance metrics, recent trends, and surprise detections. Export to PGN or JSON.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/chess-opponent-analyzer",
+      "storeUrl": "https://apify.com/trovevault/chess-opponent-analyzer?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=chess-opponent-analyzer",
+      "docsUrl": "https://trovevault.github.io/hub/actors/chess-opponent-analyzer/"
+    },
+    {
+      "id": "trovevault/chess-ratings-aggregator",
+      "slug": "chess-ratings-aggregator",
+      "name": "Chess Ratings Aggregator",
+      "description": "Aggregate chess player ratings from FIDE, Chess.com, Lichess, and optional 2700chess. Compare side-by-side ratings, age insights, gap to the top, countries, titles, and source usernames for top lists or single-player lookup. Export data, run via API, schedule runs, or integrate with tools.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/chess-ratings-aggregator",
+      "storeUrl": "https://apify.com/trovevault/chess-ratings-aggregator?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=chess-ratings-aggregator",
+      "docsUrl": "https://trovevault.github.io/hub/actors/chess-ratings-aggregator/"
+    },
+    {
+      "id": "trovevault/city-event-feed-scraper",
+      "slug": "city-event-feed-scraper",
+      "name": "City Event Feed Scraper",
+      "description": "Scrape upcoming events across any city simultaneously, no API key, no registration, no credit card. Returns event schedules, venue data, ticket price ranges, and demand signals in structured JSON ready to feed hotel revenue management systems, hospitality workflows, and transport planning tools.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/city-event-feed-scraper",
+      "storeUrl": "https://apify.com/trovevault/city-event-feed-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=city-event-feed-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/city-event-feed-scraper/"
+    },
+    {
+      "id": "trovevault/club-world-cup-results-tables",
+      "slug": "club-world-cup-results-tables",
+      "name": "Club World Cup Results & Tables",
+      "description": "Extracts Club World Cup fixtures, results, scores, clubs, stages, and tables for supported editions.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/club-world-cup-results-tables",
+      "storeUrl": "https://apify.com/trovevault/club-world-cup-results-tables?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=club-world-cup-results-tables",
+      "docsUrl": "https://trovevault.github.io/hub/actors/club-world-cup-results-tables/"
+    },
+    {
+      "id": "trovevault/competitor-ads-scraper",
+      "slug": "competitor-ads-scraper",
+      "name": "Competitor Ads Scraper",
+      "description": "Find competitor ads across Google, Meta, TikTok, LinkedIn, and Microsoft/Bing with normalized creative text, headlines, dates, landing pages, creative media URLs, formats, and ad links.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/competitor-ads-scraper",
+      "storeUrl": "https://apify.com/trovevault/competitor-ads-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=competitor-ads-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/competitor-ads-scraper/"
+    },
+    {
+      "id": "trovevault/competitor-battle-card-generator",
+      "slug": "competitor-battle-card-generator",
+      "name": "Competitor Battle Card Generator",
+      "description": "Generate structured, evidence-backed sales battle cards comparing any two companies. Extract public pricing, positioning, security, and ecosystem signals into JSON, Markdown, and neutral HTML. Export data, run via API, schedule and monitor runs, or integrate with other tools.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/competitor-battle-card-generator",
+      "storeUrl": "https://apify.com/trovevault/competitor-battle-card-generator?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=competitor-battle-card-generator",
+      "docsUrl": "https://trovevault.github.io/hub/actors/competitor-battle-card-generator/"
+    },
+    {
+      "id": "trovevault/competitor-intelligence-scraper---funnel-pricing-conversion",
+      "slug": "competitor-intelligence-scraper---funnel-pricing-conversion",
+      "name": "Competitor Intelligence Scraper – Funnel, Pricing & Conversion",
+      "description": "Scrape any competitor's public website and extract full conversion intelligence - sales funnel structure, lead magnets, CTAs at every stage, pricing model, upsells, cross-sells, social proof signals, and conversion tactics - all in one structured JSON report per competitor.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/competitor-intelligence-scraper---funnel-pricing-conversion",
+      "storeUrl": "https://apify.com/trovevault/competitor-intelligence-scraper---funnel-pricing-conversion?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=competitor-intelligence-scraper---funnel-pricing-conversion",
+      "docsUrl": "https://trovevault.github.io/hub/actors/competitor-intelligence-scraper---funnel-pricing-conversion/"
+    },
+    {
+      "id": "trovevault/conference-events-scout",
+      "slug": "conference-events-scout",
+      "name": "Conference Events Scout",
+      "description": "Discovers conferences and returns opportunityScore, icpMatch, recommendedEngagement, audienceFit, dates, locations, and websites. Export data, run via API, schedule runs, or integrate with tools.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/conference-events-scout",
+      "storeUrl": "https://apify.com/trovevault/conference-events-scout?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=conference-events-scout",
+      "docsUrl": "https://trovevault.github.io/hub/actors/conference-events-scout/"
+    },
+    {
+      "id": "trovevault/conference-league-results-tables",
+      "slug": "conference-league-results-tables",
+      "name": "Conference League Results & Tables",
+      "description": "Extracts UEFA Conference League fixtures, results, scores, clubs, league-phase standings, and knockout matches.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/conference-league-results-tables",
+      "storeUrl": "https://apify.com/trovevault/conference-league-results-tables?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=conference-league-results-tables",
+      "docsUrl": "https://trovevault.github.io/hub/actors/conference-league-results-tables/"
+    },
+    {
+      "id": "trovevault/continente-portugal-prices",
+      "slug": "continente-portugal-prices",
+      "name": "Continente Portugal Prices Scraper",
+      "description": "Scrape current Continente Portugal product prices, promotions, brands, package sizes, unit prices, images, and URLs.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/continente-portugal-prices",
+      "storeUrl": "https://apify.com/trovevault/continente-portugal-prices?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=continente-portugal-prices",
+      "docsUrl": "https://trovevault.github.io/hub/actors/continente-portugal-prices/"
+    },
+    {
+      "id": "trovevault/copa-america-results-tables",
+      "slug": "copa-america-results-tables",
+      "name": "Copa America Results & Tables",
+      "description": "Extracts Copa America fixtures, results, scores, teams, groups, venues, and tables for supported editions.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/copa-america-results-tables",
+      "storeUrl": "https://apify.com/trovevault/copa-america-results-tables?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=copa-america-results-tables",
+      "docsUrl": "https://trovevault.github.io/hub/actors/copa-america-results-tables/"
+    },
+    {
+      "id": "trovevault/copa-libertadores-results-tables",
+      "slug": "copa-libertadores-results-tables",
+      "name": "Copa Libertadores Results & Tables",
+      "description": "Extracts Copa Libertadores fixtures, results, scores, clubs, group-stage standings, and knockout matches.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/copa-libertadores-results-tables",
+      "storeUrl": "https://apify.com/trovevault/copa-libertadores-results-tables?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=copa-libertadores-results-tables",
+      "docsUrl": "https://trovevault.github.io/hub/actors/copa-libertadores-results-tables/"
+    },
+    {
+      "id": "trovevault/cost-of-living-scraper",
+      "slug": "cost-of-living-scraper",
+      "name": "Cost of Living Scraper - Remote Work Score & Budget",
+      "description": "Compare cost of living across cities worldwide with purchasing power calculations, salary stretch factors, and a Remote Work Score. Export data, run via API, schedule and monitor runs, or integrate with other tools.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/cost-of-living-scraper",
+      "storeUrl": "https://apify.com/trovevault/cost-of-living-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=cost-of-living-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/cost-of-living-scraper/"
+    },
+    {
+      "id": "trovevault/crm-account-research-agent",
+      "slug": "crm-account-research-agent",
+      "name": "CRM Account Research Agent",
+      "description": "Enriches CRM accounts with firmographics, signals, fit scores, evidence URLs, and account briefs. Export data, run via API, schedule and monitor runs, or integrate with other tools.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/crm-account-research-agent",
+      "storeUrl": "https://apify.com/trovevault/crm-account-research-agent?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=crm-account-research-agent",
+      "docsUrl": "https://trovevault.github.io/hub/actors/crm-account-research-agent/"
+    },
+    {
+      "id": "trovevault/crm-hygiene-deduplication-engine",
+      "slug": "crm-hygiene-deduplication-engine",
+      "name": "CRM Hygiene & Deduplication Engine",
+      "description": "Normalize legal company names, domains, E.164 phones, job seniority/department, and deduplicate CRM records into golden records.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/crm-hygiene-deduplication-engine",
+      "storeUrl": "https://apify.com/trovevault/crm-hygiene-deduplication-engine?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=crm-hygiene-deduplication-engine",
+      "docsUrl": "https://trovevault.github.io/hub/actors/crm-hygiene-deduplication-engine/"
+    },
+    {
+      "id": "trovevault/cross-border-landed-cost-engine",
+      "slug": "cross-border-landed-cost-engine",
+      "name": "Cross-Border Landed Cost & Marketplace Margin Engine",
+      "description": "Deterministic cross-border landed cost, customs duty, VAT/GST, de-minimis, and marketplace margin calculator for e-commerce SKUs.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/cross-border-landed-cost-engine",
+      "storeUrl": "https://apify.com/trovevault/cross-border-landed-cost-engine?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=cross-border-landed-cost-engine",
+      "docsUrl": "https://trovevault.github.io/hub/actors/cross-border-landed-cost-engine/"
+    },
+    {
+      "id": "trovevault/cross-platform-music-chart-tracker",
+      "slug": "cross-platform-music-chart-tracker",
+      "name": "Cross-Platform Music Chart Tracker",
+      "description": "Compare Spotify, Apple Music, Shazam and Deezer charts in one dataset: one row per song per country with its rank on each platform, a consensus rank, rank movement and signals such as songs Shazam picks up before streaming.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/cross-platform-music-chart-tracker",
+      "storeUrl": "https://apify.com/trovevault/cross-platform-music-chart-tracker?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=cross-platform-music-chart-tracker",
+      "docsUrl": "https://trovevault.github.io/hub/actors/cross-platform-music-chart-tracker/"
+    },
+    {
+      "id": "trovevault/deal-quality-scorer",
+      "slug": "deal-quality-scorer",
+      "name": "Product Price History & Deal Quality Scorer",
+      "description": "Track marketplaces and storefront product pages, build price history, detect fake discounts, and score whether deals are real, weak, or inflated.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/deal-quality-scorer",
+      "storeUrl": "https://apify.com/trovevault/deal-quality-scorer?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=deal-quality-scorer",
+      "docsUrl": "https://trovevault.github.io/hub/actors/deal-quality-scorer/"
+    },
+    {
+      "id": "trovevault/deezer-charts-by-country",
+      "slug": "deezer-charts-by-country",
+      "name": "Deezer Top Charts by Country",
+      "description": "Export the official Deezer Top 100 chart for 70+ countries and worldwide, with ISRC codes, Deezer track IDs, popularity scores, audio previews and rank movement between runs.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/deezer-charts-by-country",
+      "storeUrl": "https://apify.com/trovevault/deezer-charts-by-country?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=deezer-charts-by-country",
+      "docsUrl": "https://trovevault.github.io/hub/actors/deezer-charts-by-country/"
+    },
+    {
+      "id": "trovevault/domain-history-checker",
+      "slug": "domain-history-checker",
+      "name": "Domain History Checker",
+      "description": "Research the full history of any domain: how old it is, what content it used to host, whether it was ever used for malware or spam, and whether it has any blacklist flags. Essential for domain buyers, SEO professionals, and more who need to do due diligence before acquiring an expired domain.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/domain-history-checker",
+      "storeUrl": "https://apify.com/trovevault/domain-history-checker?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=domain-history-checker",
+      "docsUrl": "https://trovevault.github.io/hub/actors/domain-history-checker/"
+    },
+    {
+      "id": "trovevault/domain-ownership-checker",
+      "slug": "domain-ownership-checker",
+      "name": "Domain Ownership Checker",
+      "description": "Check registration dates, expiry, registrar, and availability status for any number of domains at once, without the one-at-a-time limitation of manual lookups. Uses RDAP (the modern replacement for WHOIS) to pull live data directly from domain registries. No API keys. No proxies. Results in seconds.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/domain-ownership-checker",
+      "storeUrl": "https://apify.com/trovevault/domain-ownership-checker?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=domain-ownership-checker",
+      "docsUrl": "https://trovevault.github.io/hub/actors/domain-ownership-checker/"
+    },
+    {
+      "id": "trovevault/domain-security-scanner",
+      "slug": "domain-security-scanner",
+      "name": "Domain Security Scanner",
+      "description": "Scan domains for malware, phishing, crypto scams, botnet C2, blacklist signals, HTTPS weaknesses, and reputation issues across multiple threat-intelligence sources. Returns verdicts, a security score, positive signals, and explicit source coverage. Optional API keys unlock account-only providers.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/domain-security-scanner",
+      "storeUrl": "https://apify.com/trovevault/domain-security-scanner?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=domain-security-scanner",
+      "docsUrl": "https://trovevault.github.io/hub/actors/domain-security-scanner/"
+    },
+    {
+      "id": "trovevault/e-commerce-store-data-enricher",
+      "slug": "e-commerce-store-data-enricher",
+      "name": "E-commerce Store Data Enricher",
+      "description": "Takes a list of e-commerce store domains and extracts comprehensive public data from each store, including merchant info, contact details, social media profiles, platform detection, and more.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/e-commerce-store-data-enricher",
+      "storeUrl": "https://apify.com/trovevault/e-commerce-store-data-enricher?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=e-commerce-store-data-enricher",
+      "docsUrl": "https://trovevault.github.io/hub/actors/e-commerce-store-data-enricher/"
+    },
+    {
+      "id": "trovevault/e-commerce-tech-stack-detector",
+      "slug": "e-commerce-tech-stack-detector",
+      "name": "E-Commerce Tech Stack Detector",
+      "description": "Instantly detect which e-commerce platform any online store is running and which apps and technologies are installed, all from a simple URL input. No API key required.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/e-commerce-tech-stack-detector",
+      "storeUrl": "https://apify.com/trovevault/e-commerce-tech-stack-detector?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=e-commerce-tech-stack-detector",
+      "docsUrl": "https://trovevault.github.io/hub/actors/e-commerce-tech-stack-detector/"
+    },
+    {
+      "id": "trovevault/ecommerce-checkout-pixel-monitor",
+      "slug": "ecommerce-checkout-pixel-monitor",
+      "name": "E-Commerce Checkout & Conversion Pixel Synthetic Monitor",
+      "description": "Synthetically test e-commerce product-to-checkout flows in Chromium, catching JS errors, broken buttons, and missing Meta/GA4/GTM/TikTok/Klaviyo pixels without placing orders.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/ecommerce-checkout-pixel-monitor",
+      "storeUrl": "https://apify.com/trovevault/ecommerce-checkout-pixel-monitor?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=ecommerce-checkout-pixel-monitor",
+      "docsUrl": "https://trovevault.github.io/hub/actors/ecommerce-checkout-pixel-monitor/"
+    },
+    {
+      "id": "trovevault/ecommerce-migration-risk-auditor",
+      "slug": "ecommerce-migration-risk-auditor",
+      "name": "E-Commerce Migration Risk Auditor",
+      "description": "Audits storefront URLs for migration complexity, source platform, visible integrations, replacement workstreams, discovery questions, and risk fields.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/ecommerce-migration-risk-auditor",
+      "storeUrl": "https://apify.com/trovevault/ecommerce-migration-risk-auditor?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=ecommerce-migration-risk-auditor",
+      "docsUrl": "https://trovevault.github.io/hub/actors/ecommerce-migration-risk-auditor/"
+    },
+    {
+      "id": "trovevault/ecommerce-theme-detector",
+      "slug": "ecommerce-theme-detector",
+      "name": "E-commerce Theme Detector",
+      "description": "Detect the active theme of any e-commerce store from its HTML. Works on Shopify, WooCommerce, WordPress, Magento, PrestaShop, Shopware, OpenCart, BigCommerce, Wix, and Squarespace. No API keys. No proxies. Bulk detection in seconds.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/ecommerce-theme-detector",
+      "storeUrl": "https://apify.com/trovevault/ecommerce-theme-detector?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=ecommerce-theme-detector",
+      "docsUrl": "https://trovevault.github.io/hub/actors/ecommerce-theme-detector/"
+    },
+    {
+      "id": "trovevault/email-domain-blacklist-checker",
+      "slug": "email-domain-blacklist-checker",
+      "name": "Email Domain Blacklist Checker",
+      "description": "Check any domain against 15 email blacklists (Spamhaus, SURBL, SpamCop, Barracuda and more) and validate SPF, DMARC and MX records. No API keys required. Export data, run via API, schedule and monitor runs, or integrate with other tools.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/email-domain-blacklist-checker",
+      "storeUrl": "https://apify.com/trovevault/email-domain-blacklist-checker?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=email-domain-blacklist-checker",
+      "docsUrl": "https://trovevault.github.io/hub/actors/email-domain-blacklist-checker/"
+    },
+    {
+      "id": "trovevault/email-list-hygiene",
+      "slug": "email-list-hygiene",
+      "name": "Email List Hygiene",
+      "description": "Validate and clean email lists before sending campaigns. Checks format validity, MX records, disposable domains, role-based addresses, and domain blacklists — with one record per email and full breakdown of every check performed.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/email-list-hygiene",
+      "storeUrl": "https://apify.com/trovevault/email-list-hygiene?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=email-list-hygiene",
+      "docsUrl": "https://trovevault.github.io/hub/actors/email-list-hygiene/"
+    },
+    {
+      "id": "trovevault/email-subject-line-evaluator",
+      "slug": "email-subject-line-evaluator",
+      "name": "Email Subject Line A/B Test Evaluator",
+      "description": "Compare and rank email subject lines by clarity, specificity, attention, mobile fit, trust, and context, then generate a controlled A/B test pair.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/email-subject-line-evaluator",
+      "storeUrl": "https://apify.com/trovevault/email-subject-line-evaluator?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=email-subject-line-evaluator",
+      "docsUrl": "https://trovevault.github.io/hub/actors/email-subject-line-evaluator/"
+    },
+    {
+      "id": "trovevault/encar-scraper",
+      "slug": "encar-scraper",
+      "name": "Encar Scraper",
+      "description": "Extract Encar.com Korean used car listings, KRW prices, make, model, badge, year, mileage, fuel type, location, and images by keyword or direct URL.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/encar-scraper",
+      "storeUrl": "https://apify.com/trovevault/encar-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=encar-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/encar-scraper/"
+    },
+    {
+      "id": "trovevault/era-portugal-property-scraper",
+      "slug": "era-portugal-property-scraper",
+      "name": "ERA Portugal Property Scraper",
+      "description": "Discover public ERA Portugal property listings by location, operation, and property type. Extract prices, areas, rooms, features, images, and URLs.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/era-portugal-property-scraper",
+      "storeUrl": "https://apify.com/trovevault/era-portugal-property-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=era-portugal-property-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/era-portugal-property-scraper/"
+    },
+    {
+      "id": "trovevault/eu-salary-calculator",
+      "slug": "eu-salary-calculator",
+      "name": "EU Salary Calculator - Net Pay Across All 27 EU Countries",
+      "description": "Calculate your net salary after income tax and social security across all 27 EU member states. Compare take-home pay for job offers, relocation decisions, and cross-border salary negotiations. Free movement means your €70,000 offer in Amsterdam pays very differently than in Lisbon.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/eu-salary-calculator",
+      "storeUrl": "https://apify.com/trovevault/eu-salary-calculator?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=eu-salary-calculator",
+      "docsUrl": "https://trovevault.github.io/hub/actors/eu-salary-calculator/"
+    },
+    {
+      "id": "trovevault/eu-withdrawal-button-auditor",
+      "slug": "eu-withdrawal-button-auditor",
+      "name": "EU Withdrawal Button Compliance Auditor",
+      "description": "Audits websites for observable EU withdrawal-button risk signals, including withdrawal function visibility, confirmation flow, acknowledgement signals, friction, findings, and evidence.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/eu-withdrawal-button-auditor",
+      "storeUrl": "https://apify.com/trovevault/eu-withdrawal-button-auditor?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=eu-withdrawal-button-auditor",
+      "docsUrl": "https://trovevault.github.io/hub/actors/eu-withdrawal-button-auditor/"
+    },
+    {
+      "id": "trovevault/europa-league-results-tables",
+      "slug": "europa-league-results-tables",
+      "name": "Europa League Results & Tables",
+      "description": "Extracts UEFA Europa League fixtures, results, scores, clubs, league-phase standings, and knockout matches.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/europa-league-results-tables",
+      "storeUrl": "https://apify.com/trovevault/europa-league-results-tables?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=europa-league-results-tables",
+      "docsUrl": "https://trovevault.github.io/hub/actors/europa-league-results-tables/"
+    },
+    {
+      "id": "trovevault/eurovision-results-scoreboards",
+      "slug": "eurovision-results-scoreboards",
+      "name": "Eurovision Results & Scoreboards",
+      "description": "Extract Eurovision Song Contest rankings, running order, total points, jury points, public points, and optional country-by-country vote details.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/eurovision-results-scoreboards",
+      "storeUrl": "https://apify.com/trovevault/eurovision-results-scoreboards?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=eurovision-results-scoreboards",
+      "docsUrl": "https://trovevault.github.io/hub/actors/eurovision-results-scoreboards/"
+    },
+    {
+      "id": "trovevault/event-sponsorship-finder",
+      "slug": "event-sponsorship-finder",
+      "name": "Event Sponsorship Opportunity Finder",
+      "description": "Find local tech and startup events and rank sponsorship opportunities by audience fit, sponsorability, timing, evidence, and recommended next action.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/event-sponsorship-finder",
+      "storeUrl": "https://apify.com/trovevault/event-sponsorship-finder?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=event-sponsorship-finder",
+      "docsUrl": "https://trovevault.github.io/hub/actors/event-sponsorship-finder/"
+    },
+    {
+      "id": "trovevault/executive-pdf-report-generator",
+      "slug": "executive-pdf-report-generator",
+      "name": "Executive PDF & Branded Report Generator",
+      "description": "Generate print-ready branded PDF reports, audit scorecards, sales proposals, and invoices from JSON or Markdown with inline SVG charts.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/executive-pdf-report-generator",
+      "storeUrl": "https://apify.com/trovevault/executive-pdf-report-generator?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=executive-pdf-report-generator",
+      "docsUrl": "https://trovevault.github.io/hub/actors/executive-pdf-report-generator/"
+    },
+    {
+      "id": "trovevault/f1-race-history",
+      "slug": "f1-race-history",
+      "name": "Formula 1 Race History: Driver & Team Results",
+      "description": "Get the Grand Prix history of any Formula 1 driver or team: date, race, circuit, grid, finishing position, points, laps and status. Built for AI agents, bettors and analysts.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/f1-race-history",
+      "storeUrl": "https://apify.com/trovevault/f1-race-history?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=f1-race-history",
+      "docsUrl": "https://trovevault.github.io/hub/actors/f1-race-history/"
+    },
+    {
+      "id": "trovevault/federal-contracts-scraper",
+      "slug": "federal-contracts-scraper",
+      "name": "US Federal Contracts Scraper",
+      "description": "Search US federal contract awards by keyword, agency, recipient, NAICS code, and date. Export award values, recipients, agencies, and performance details.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/federal-contracts-scraper",
+      "storeUrl": "https://apify.com/trovevault/federal-contracts-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=federal-contracts-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/federal-contracts-scraper/"
+    },
+    {
+      "id": "trovevault/finn-eiendom-property-discovery-scraper",
+      "slug": "finn-eiendom-property-discovery-scraper",
+      "name": "FINN Eiendom Property Discovery Scraper",
+      "description": "Discover public FINN Eiendom property listings by location, sale or rent, and property type. Extract prices, descriptions, areas, rooms, images, agents, and URLs.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/finn-eiendom-property-discovery-scraper",
+      "storeUrl": "https://apify.com/trovevault/finn-eiendom-property-discovery-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=finn-eiendom-property-discovery-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/finn-eiendom-property-discovery-scraper/"
+    },
+    {
+      "id": "trovevault/france-football-results-tables",
+      "slug": "france-football-results-tables",
+      "name": "France Football Results & Tables",
+      "description": "Extracts France football matches, scores, standings, teams, points, and rounds. Export data, run via API, schedule and monitor runs, or integrate with other tools.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/france-football-results-tables",
+      "storeUrl": "https://apify.com/trovevault/france-football-results-tables?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=france-football-results-tables",
+      "docsUrl": "https://trovevault.github.io/hub/actors/france-football-results-tables/"
+    },
+    {
+      "id": "trovevault/freelancer-rate-calculator",
+      "slug": "freelancer-rate-calculator",
+      "name": "Freelancer Rate Calculator - Hourly, Daily & Retainer",
+      "description": "The only freelancer rate calculator that shows what you actually need to charge to hit your net income goal - after taxes, overhead, and non-billable time. Returns 5 billing models: hourly, daily, weekly, monthly retainer, and project minimum.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/freelancer-rate-calculator",
+      "storeUrl": "https://apify.com/trovevault/freelancer-rate-calculator?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=freelancer-rate-calculator",
+      "docsUrl": "https://trovevault.github.io/hub/actors/freelancer-rate-calculator/"
+    },
+    {
+      "id": "trovevault/geo-ai-readiness-auditor",
+      "slug": "geo-ai-readiness-auditor",
+      "name": "GEO & AI-Readiness Auditor",
+      "description": "Audit any domain for Generative Engine Optimization (GEO): llms.txt, AI crawler robots.txt rules, Schema.org JSON-LD, and JS-off readability.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/geo-ai-readiness-auditor",
+      "storeUrl": "https://apify.com/trovevault/geo-ai-readiness-auditor?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=geo-ai-readiness-auditor",
+      "docsUrl": "https://trovevault.github.io/hub/actors/geo-ai-readiness-auditor/"
+    },
+    {
+      "id": "trovevault/german-football-results-tables",
+      "slug": "german-football-results-tables",
+      "name": "German Football Results & Tables",
+      "description": "Extracts German football matches, scores, scorers, standings, teams, points, and rounds. Export data, run via API, schedule and monitor runs, or integrate with other tools.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/german-football-results-tables",
+      "storeUrl": "https://apify.com/trovevault/german-football-results-tables?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=german-football-results-tables",
+      "docsUrl": "https://trovevault.github.io/hub/actors/german-football-results-tables/"
+    },
+    {
+      "id": "trovevault/giro-ditalia-stage-classification-tables",
+      "slug": "giro-ditalia-stage-classification-tables",
+      "name": "Giro d'Italia Stage & Classification Tables",
+      "description": "Returns Giro d'Italia stage results and stage-by-stage GC, points, mountains, young rider, and team standings.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/giro-ditalia-stage-classification-tables",
+      "storeUrl": "https://apify.com/trovevault/giro-ditalia-stage-classification-tables?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=giro-ditalia-stage-classification-tables",
+      "docsUrl": "https://trovevault.github.io/hub/actors/giro-ditalia-stage-classification-tables/"
+    },
+    {
+      "id": "trovevault/github-emerging-repositories-radar",
+      "slug": "github-emerging-repositories-radar",
+      "name": "GitHub Emerging Repositories Radar",
+      "description": "Find and prioritize public GitHub repositories using topic fit, adoption, activity, maintenance, license, and momentum signals.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/github-emerging-repositories-radar",
+      "storeUrl": "https://apify.com/trovevault/github-emerging-repositories-radar?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=github-emerging-repositories-radar",
+      "docsUrl": "https://trovevault.github.io/hub/actors/github-emerging-repositories-radar/"
+    },
+    {
+      "id": "trovevault/global-corporate-ownership-resolver",
+      "slug": "global-corporate-ownership-resolver",
+      "name": "Global Corporate Ownership & UBO Graph Resolver",
+      "description": "Resolve LEI records, legal status, direct/ultimate parents, and subsidiaries from the official GLEIF registry with zero-charge on miss.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/global-corporate-ownership-resolver",
+      "storeUrl": "https://apify.com/trovevault/global-corporate-ownership-resolver?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=global-corporate-ownership-resolver",
+      "docsUrl": "https://trovevault.github.io/hub/actors/global-corporate-ownership-resolver/"
+    },
+    {
+      "id": "trovevault/gold-cup-results-tables",
+      "slug": "gold-cup-results-tables",
+      "name": "Gold Cup Results & Tables",
+      "description": "Extracts CONCACAF Gold Cup fixtures, results, scores, teams, groups, and tables for supported editions.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/gold-cup-results-tables",
+      "storeUrl": "https://apify.com/trovevault/gold-cup-results-tables?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=gold-cup-results-tables",
+      "docsUrl": "https://trovevault.github.io/hub/actors/gold-cup-results-tables/"
+    },
+    {
+      "id": "trovevault/golf-tournament-history",
+      "slug": "golf-tournament-history",
+      "name": "Golf Tournament History: PGA, LPGA, DP World & LIV Results",
+      "description": "Get the tournament history of any professional golfer: date, tournament, tour, finishing position, score to par, total strokes, round scores and made or missed cut. Built for AI agents, bettors and analysts.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/golf-tournament-history",
+      "storeUrl": "https://apify.com/trovevault/golf-tournament-history?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=golf-tournament-history",
+      "docsUrl": "https://trovevault.github.io/hub/actors/golf-tournament-history/"
+    },
+    {
+      "id": "trovevault/google-ads-transparency-scraper",
+      "slug": "google-ads-transparency-scraper",
+      "name": "Google Ads Transparency Scraper",
+      "description": "Extract public Google advertiser creatives with advertiser IDs, creative IDs, first and last shown dates, formats, preview assets, and available ad text.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/google-ads-transparency-scraper",
+      "storeUrl": "https://apify.com/trovevault/google-ads-transparency-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=google-ads-transparency-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/google-ads-transparency-scraper/"
+    },
+    {
+      "id": "trovevault/gumtree-product-scraper",
+      "slug": "gumtree-product-scraper",
+      "name": "Gumtree Product Scraper",
+      "description": "Extract Gumtree UK classifieds listings, GBP prices, descriptions, locations, and images by keyword or direct URL. Export structured datasets to JSON, CSV, Excel, or API.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/gumtree-product-scraper",
+      "storeUrl": "https://apify.com/trovevault/gumtree-product-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=gumtree-product-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/gumtree-product-scraper/"
+    },
+    {
+      "id": "trovevault/hotel-stay-price-comparison",
+      "slug": "hotel-stay-price-comparison",
+      "name": "Hotel & Stay Price Comparison",
+      "description": "Compares bookable hotels and stays with totalStayPrice, pricePerNight, amenities, rating, reviewCount, and bookingUrl.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/hotel-stay-price-comparison",
+      "storeUrl": "https://apify.com/trovevault/hotel-stay-price-comparison?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=hotel-stay-price-comparison",
+      "docsUrl": "https://trovevault.github.io/hub/actors/hotel-stay-price-comparison/"
+    },
+    {
+      "id": "trovevault/idealo-product-scraper",
+      "slug": "idealo-product-scraper",
+      "name": "Idealo Product Scraper",
+      "description": "Extract Idealo product listings, prices, offer counts, brands, categories, ratings, and images across 6 European Idealo marketplaces by keyword or direct URL.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/idealo-product-scraper",
+      "storeUrl": "https://apify.com/trovevault/idealo-product-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=idealo-product-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/idealo-product-scraper/"
+    },
+    {
+      "id": "trovevault/imovirtual-property-discovery-scraper",
+      "slug": "imovirtual-property-discovery-scraper",
+      "name": "Imovirtual Property Discovery Scraper",
+      "description": "Discover public Imovirtual property listings by location, operation, and property type. Extract prices, areas, rooms, seller labels, images, and listing URLs.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/imovirtual-property-discovery-scraper",
+      "storeUrl": "https://apify.com/trovevault/imovirtual-property-discovery-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=imovirtual-property-discovery-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/imovirtual-property-discovery-scraper/"
+    },
+    {
+      "id": "trovevault/influencer-pricing-calculator",
+      "slug": "influencer-pricing-calculator",
+      "name": "Influencer Pricing Calculator - Rates by Platform",
+      "description": "Estimate influencer rates per post, story, reel, video, and more across Instagram, YouTube, TikTok, Twitter/X, LinkedIn, Facebook, Pinterest, and Twitch. Based on 2026 industry-standard formulas. No scraping, no API keys, instant results.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/influencer-pricing-calculator",
+      "storeUrl": "https://apify.com/trovevault/influencer-pricing-calculator?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=influencer-pricing-calculator",
+      "docsUrl": "https://trovevault.github.io/hub/actors/influencer-pricing-calculator/"
+    },
+    {
+      "id": "trovevault/instacart-scraper",
+      "slug": "instacart-scraper",
+      "name": "Instacart Scraper",
+      "description": "Extract Instacart.com grocery product listings, USD prices, sizes, brands, retailer names, and images by keyword or direct URL.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/instacart-scraper",
+      "storeUrl": "https://apify.com/trovevault/instacart-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=instacart-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/instacart-scraper/"
+    },
+    {
+      "id": "trovevault/italy-football-results-tables",
+      "slug": "italy-football-results-tables",
+      "name": "Italy Football Results & Tables",
+      "description": "Extracts Italy football matches, scores, standings, teams, points, and rounds. Export data, run via API, schedule and monitor runs, or integrate with other tools.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/italy-football-results-tables",
+      "storeUrl": "https://apify.com/trovevault/italy-football-results-tables?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=italy-football-results-tables",
+      "docsUrl": "https://trovevault.github.io/hub/actors/italy-football-results-tables/"
+    },
+    {
+      "id": "trovevault/jd-bias-compliance-risk-auditor",
+      "slug": "jd-bias-compliance-risk-auditor",
+      "name": "Job Description Bias And Risk Auditor",
+      "description": "Audits job descriptions for bias, pay transparency, location clarity, legal-risk signals, rewrites, and evidence. Export data, run via API, schedule and monitor runs, or integrate with other tools.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/jd-bias-compliance-risk-auditor",
+      "storeUrl": "https://apify.com/trovevault/jd-bias-compliance-risk-auditor?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=jd-bias-compliance-risk-auditor",
+      "docsUrl": "https://trovevault.github.io/hub/actors/jd-bias-compliance-risk-auditor/"
+    },
+    {
+      "id": "trovevault/job-posting-age-anomaly-detector",
+      "slug": "job-posting-age-anomaly-detector",
+      "name": "Job Posting Age Anomaly Detector",
+      "description": "Find job postings that have stayed open unusually long in a city and function area. Returns posting age, anomaly flag, hard-to-fill signal, salary when available, and job URL.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/job-posting-age-anomaly-detector",
+      "storeUrl": "https://apify.com/trovevault/job-posting-age-anomaly-detector?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=job-posting-age-anomaly-detector",
+      "docsUrl": "https://trovevault.github.io/hub/actors/job-posting-age-anomaly-detector/"
+    },
+    {
+      "id": "trovevault/keyword-opportunity-finder",
+      "slug": "keyword-opportunity-finder",
+      "name": "Keyword Opportunity Finder",
+      "description": "Find high-potential product and content opportunities from real Google search questions. The Keyword Opportunity Finder scrapes People Also Ask questions for any keyword, measures keyword difficulty via search counts, checks the Apify Store for existing actor coverage, and scores each question.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/keyword-opportunity-finder",
+      "storeUrl": "https://apify.com/trovevault/keyword-opportunity-finder?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=keyword-opportunity-finder",
+      "docsUrl": "https://trovevault.github.io/hub/actors/keyword-opportunity-finder/"
+    },
+    {
+      "id": "trovevault/kkami-products-scraper",
+      "slug": "kkami-products-scraper",
+      "name": "KKAMI Product Scraper",
+      "description": "Scrape product data from kkami.nl like title, SKU, images, categories, availability, breadcrumbs, and more. Supports category and brand pages for bulk scraping. Optional login for price data.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/kkami-products-scraper",
+      "storeUrl": "https://apify.com/trovevault/kkami-products-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=kkami-products-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/kkami-products-scraper/"
+    },
+    {
+      "id": "trovevault/kleinanzeigen-product-scraper",
+      "slug": "kleinanzeigen-product-scraper",
+      "name": "Kleinanzeigen Product Scraper",
+      "description": "Extract Kleinanzeigen.de classifieds listings, EUR prices, VB negotiable flags, shipping badges, locations, images, and seller info by keyword or direct URL. Export data, run via API, schedule and monitor runs, or integrate with other tools.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/kleinanzeigen-product-scraper",
+      "storeUrl": "https://apify.com/trovevault/kleinanzeigen-product-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=kleinanzeigen-product-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/kleinanzeigen-product-scraper/"
+    },
+    {
+      "id": "trovevault/luma-attendee-profile-exporter",
+      "slug": "luma-attendee-profile-exporter",
+      "name": "Luma Attendee Profile Exporter",
+      "description": "Exports enriched Luma event attendee rows with registration answers, social profile links, company, job title, and follow-up segments.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/luma-attendee-profile-exporter",
+      "storeUrl": "https://apify.com/trovevault/luma-attendee-profile-exporter?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=luma-attendee-profile-exporter",
+      "docsUrl": "https://trovevault.github.io/hub/actors/luma-attendee-profile-exporter/"
+    },
+    {
+      "id": "trovevault/marketplace-fee-calculator",
+      "slug": "marketplace-fee-calculator",
+      "name": "Marketplace Fee & Profit Calculator",
+      "description": "Calculates Amazon, eBay, and Etsy seller fees, fulfillment costs, net profit, margin, breakeven price, and pricing recommendations for marketplace products.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/marketplace-fee-calculator",
+      "storeUrl": "https://apify.com/trovevault/marketplace-fee-calculator?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=marketplace-fee-calculator",
+      "docsUrl": "https://trovevault.github.io/hub/actors/marketplace-fee-calculator/"
+    },
+    {
+      "id": "trovevault/marktplaats-product-scraper",
+      "slug": "marktplaats-product-scraper",
+      "name": "Marktplaats Product Scraper",
+      "description": "Extract Marktplaats.nl product listings, EUR prices, descriptions, cities, seller verification, attributes, and images by keyword or direct URL. Export data to JSON, CSV, or Excel, or run via API.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/marktplaats-product-scraper",
+      "storeUrl": "https://apify.com/trovevault/marktplaats-product-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=marktplaats-product-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/marktplaats-product-scraper/"
+    },
+    {
+      "id": "trovevault/mcp-server-risk-auditor",
+      "slug": "mcp-server-risk-auditor",
+      "name": "MCP Server Risk Auditor",
+      "description": "Audits MCP server manifests for tool, permission, credential, prompt-injection, exfiltration, and execution risks. Export data, run via API, schedule and monitor runs, or integrate with other tools.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/mcp-server-risk-auditor",
+      "storeUrl": "https://apify.com/trovevault/mcp-server-risk-auditor?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=mcp-server-risk-auditor",
+      "docsUrl": "https://trovevault.github.io/hub/actors/mcp-server-risk-auditor/"
+    },
+    {
+      "id": "trovevault/mcp-tool-description-optimizer",
+      "slug": "mcp-tool-description-optimizer",
+      "name": "MCP Tool Description Optimizer",
+      "description": "Optimizes MCP tool descriptions and input schemas with scores, risks, rewrites, and warnings. Export data, run via API, schedule and monitor runs, or integrate with other tools.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/mcp-tool-description-optimizer",
+      "storeUrl": "https://apify.com/trovevault/mcp-tool-description-optimizer?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=mcp-tool-description-optimizer",
+      "docsUrl": "https://trovevault.github.io/hub/actors/mcp-tool-description-optimizer/"
+    },
+    {
+      "id": "trovevault/michelin-restaurant-finder",
+      "slug": "michelin-restaurant-finder",
+      "name": "Michelin Restaurant Finder",
+      "description": "Extract structured data from the Michelin Guide, including restaurant name, Michelin distinction, cuisine type, price range, and location for any of 54 major cities worldwide. No API key required.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/michelin-restaurant-finder",
+      "storeUrl": "https://apify.com/trovevault/michelin-restaurant-finder?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=michelin-restaurant-finder",
+      "docsUrl": "https://trovevault.github.io/hub/actors/michelin-restaurant-finder/"
+    },
+    {
+      "id": "trovevault/mlb-game-log",
+      "slug": "mlb-game-log",
+      "name": "MLB Game Log: Player & Team Match History",
+      "description": "Get MLB game logs for any baseball player or team: date, opponent, home or away, result, score and per-game stats for hitters and pitchers. Built for AI agents, bettors and analysts.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/mlb-game-log",
+      "storeUrl": "https://apify.com/trovevault/mlb-game-log?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=mlb-game-log",
+      "docsUrl": "https://trovevault.github.io/hub/actors/mlb-game-log/"
+    },
+    {
+      "id": "trovevault/mobile-apps-reviews-downloads-data-scraper",
+      "slug": "mobile-apps-reviews-downloads-data-scraper",
+      "name": "Mobile Apps Reviews, Downloads and Data",
+      "description": "Extracts mobile app reviews, ratings, installs, metadata, versions, sentiment, themes, and competitor signals. Export data, run via API, schedule and monitor runs, or integrate with other tools.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/mobile-apps-reviews-downloads-data-scraper",
+      "storeUrl": "https://apify.com/trovevault/mobile-apps-reviews-downloads-data-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=mobile-apps-reviews-downloads-data-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/mobile-apps-reviews-downloads-data-scraper/"
+    },
+    {
+      "id": "trovevault/motogp-race-history",
+      "slug": "motogp-race-history",
+      "name": "MotoGP Race History: Rider Results incl. Sprints",
+      "description": "Get the race history of any MotoGP, Moto2 or Moto3 rider: date, Grand Prix, circuit, race or sprint, finishing position, points, laps, gap and team. Built for AI agents, bettors and analysts.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/motogp-race-history",
+      "storeUrl": "https://apify.com/trovevault/motogp-race-history?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=motogp-race-history",
+      "docsUrl": "https://trovevault.github.io/hub/actors/motogp-race-history/"
+    },
+    {
+      "id": "trovevault/movie-box-office-tracker",
+      "slug": "movie-box-office-tracker",
+      "name": "Movie Box Office Tracker",
+      "description": "Track domestic weekend and weekly box office rankings, or look up full career performance data for any film like budget, opening weekend, domestic and worldwide gross, and ROI, sourced directly from Box Office Mojo. No API keys. No proxies. Results in seconds.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/movie-box-office-tracker",
+      "storeUrl": "https://apify.com/trovevault/movie-box-office-tracker?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=movie-box-office-tracker",
+      "docsUrl": "https://trovevault.github.io/hub/actors/movie-box-office-tracker/"
+    },
+    {
+      "id": "trovevault/multi-llm-geo-citation-monitor",
+      "slug": "multi-llm-geo-citation-monitor",
+      "name": "Multi-LLM Brand Citation & Share-of-Voice Tracker (GEO Monitor)",
+      "description": "Track brand mentions, domain citations, and competitor Share-of-Voice across OpenAI, Gemini, and Perplexity using BYOK API keys.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/multi-llm-geo-citation-monitor",
+      "storeUrl": "https://apify.com/trovevault/multi-llm-geo-citation-monitor?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=multi-llm-geo-citation-monitor",
+      "docsUrl": "https://trovevault.github.io/hub/actors/multi-llm-geo-citation-monitor/"
+    },
+    {
+      "id": "trovevault/nba-game-log",
+      "slug": "nba-game-log",
+      "name": "NBA Game Log: Player & Team Match History",
+      "description": "Get NBA game logs for any player or team: date, opponent, home or away, result, score and per-game box score stats such as points, rebounds and assists. Built for AI agents and analysts.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/nba-game-log",
+      "storeUrl": "https://apify.com/trovevault/nba-game-log?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=nba-game-log",
+      "docsUrl": "https://trovevault.github.io/hub/actors/nba-game-log/"
+    },
+    {
+      "id": "trovevault/netherlands-football-results-tables",
+      "slug": "netherlands-football-results-tables",
+      "name": "Netherlands Football Results & Tables",
+      "description": "Extracts Netherlands football matches, scores, standings, teams, points, and rounds. Export data, run via API, schedule and monitor runs, or integrate with other tools.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/netherlands-football-results-tables",
+      "storeUrl": "https://apify.com/trovevault/netherlands-football-results-tables?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=netherlands-football-results-tables",
+      "docsUrl": "https://trovevault.github.io/hub/actors/netherlands-football-results-tables/"
+    },
+    {
+      "id": "trovevault/nfl-game-log",
+      "slug": "nfl-game-log",
+      "name": "NFL Game Log: Player & Team Match History",
+      "description": "Get NFL game logs for any player or team: date, opponent, home or away, result, score and per-game stats such as passing, rushing and receiving yards. Built for AI agents and analysts.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/nfl-game-log",
+      "storeUrl": "https://apify.com/trovevault/nfl-game-log?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=nfl-game-log",
+      "docsUrl": "https://trovevault.github.io/hub/actors/nfl-game-log/"
+    },
+    {
+      "id": "trovevault/nhl-game-log",
+      "slug": "nhl-game-log",
+      "name": "NHL Game Log: Player & Team Match History",
+      "description": "Get NHL game logs for any hockey player or team: date, opponent, home or away, result, score and per-game stats such as goals, assists, shots and time on ice. Built for AI agents, bettors and analysts.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/nhl-game-log",
+      "storeUrl": "https://apify.com/trovevault/nhl-game-log?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=nhl-game-log",
+      "docsUrl": "https://trovevault.github.io/hub/actors/nhl-game-log/"
+    },
+    {
+      "id": "trovevault/olx-marketplace-listings-scraper",
+      "slug": "olx-marketplace-listings-scraper",
+      "name": "OLX Marketplace Listings Scraper",
+      "description": "Search public OLX listings by keyword across 11 country marketplaces. Extract titles, prices, locations, sellers, clean descriptions, attributes, images, and listing URLs.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/olx-marketplace-listings-scraper",
+      "storeUrl": "https://apify.com/trovevault/olx-marketplace-listings-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=olx-marketplace-listings-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/olx-marketplace-listings-scraper/"
+    },
+    {
+      "id": "trovevault/olx-portugal-property-scraper",
+      "slug": "olx-portugal-property-scraper",
+      "name": "OLX Portugal Property Scraper",
+      "description": "Discover public OLX Portugal property listings by location, operation, and property type. Extract prices, areas, rooms, features, images, and URLs.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/olx-portugal-property-scraper",
+      "storeUrl": "https://apify.com/trovevault/olx-portugal-property-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=olx-portugal-property-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/olx-portugal-property-scraper/"
+    },
+    {
+      "id": "trovevault/olympic-medal-event-results-tables",
+      "slug": "olympic-medal-event-results-tables",
+      "name": "Olympic Medal & Event Results Tables",
+      "description": "Returns Olympic medal tables, event podiums, sport medal tables, and country event medal breakdowns.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/olympic-medal-event-results-tables",
+      "storeUrl": "https://apify.com/trovevault/olympic-medal-event-results-tables?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=olympic-medal-event-results-tables",
+      "docsUrl": "https://trovevault.github.io/hub/actors/olympic-medal-event-results-tables/"
+    },
+    {
+      "id": "trovevault/online-course-finder-comparator",
+      "slug": "online-course-finder-comparator",
+      "name": "Online Course Finder & Comparator",
+      "description": "Find and compare online courses for a learner goal using public Coursera search pages and Skillshare class sitemap discovery. Produces ranked shortlist rows with buyingDecision, goalFitScore, valueForMoneyScore, confidenceTier, missingData and redFlags.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/online-course-finder-comparator",
+      "storeUrl": "https://apify.com/trovevault/online-course-finder-comparator?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=online-course-finder-comparator",
+      "docsUrl": "https://trovevault.github.io/hub/actors/online-course-finder-comparator/"
+    },
+    {
+      "id": "trovevault/pingo-doce-portugal-prices",
+      "slug": "pingo-doce-portugal-prices",
+      "name": "Pingo Doce Portugal Prices Scraper",
+      "description": "Scrape current Pingo Doce Portugal product prices, promotions, brands, package sizes, unit prices, images, and URLs.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/pingo-doce-portugal-prices",
+      "storeUrl": "https://apify.com/trovevault/pingo-doce-portugal-prices?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=pingo-doce-portugal-prices",
+      "docsUrl": "https://trovevault.github.io/hub/actors/pingo-doce-portugal-prices/"
+    },
+    {
+      "id": "trovevault/pokemon-card-price-analyzer",
+      "slug": "pokemon-card-price-analyzer",
+      "name": "Pokémon Card Price Analyzer",
+      "description": "Search current ungraded Pokémon card prices by name or set, with optional collector-number, variant, and asking-price filters.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/pokemon-card-price-analyzer",
+      "storeUrl": "https://apify.com/trovevault/pokemon-card-price-analyzer?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=pokemon-card-price-analyzer",
+      "docsUrl": "https://trovevault.github.io/hub/actors/pokemon-card-price-analyzer/"
+    },
+    {
+      "id": "trovevault/portugal-emergency-wait-times-tracker",
+      "slug": "portugal-emergency-wait-times-tracker",
+      "name": "Portugal SNS Emergency Wait Times Tracker",
+      "description": "Track SNS hospital emergency wait times in Portugal by district. Export normalized service waits, load levels, and patient-access guidance for dashboards or alerts.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/portugal-emergency-wait-times-tracker",
+      "storeUrl": "https://apify.com/trovevault/portugal-emergency-wait-times-tracker?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=portugal-emergency-wait-times-tracker",
+      "docsUrl": "https://trovevault.github.io/hub/actors/portugal-emergency-wait-times-tracker/"
+    },
+    {
+      "id": "trovevault/portugal-football-results-tables",
+      "slug": "portugal-football-results-tables",
+      "name": "Portugal Football Results & Tables",
+      "description": "Extracts Portugal football matches, scores, standings, teams, points, and rounds. Export data, run via API, schedule and monitor runs, or integrate with other tools.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/portugal-football-results-tables",
+      "storeUrl": "https://apify.com/trovevault/portugal-football-results-tables?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=portugal-football-results-tables",
+      "docsUrl": "https://trovevault.github.io/hub/actors/portugal-football-results-tables/"
+    },
+    {
+      "id": "trovevault/portugal-supermarket-prices",
+      "slug": "portugal-supermarket-prices",
+      "name": "Portugal Supermarket Prices Scraper",
+      "description": "Scrape current product and promotional prices from Continente, Auchan, and Pingo Doce in one normalized dataset.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/portugal-supermarket-prices",
+      "storeUrl": "https://apify.com/trovevault/portugal-supermarket-prices?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=portugal-supermarket-prices",
+      "docsUrl": "https://trovevault.github.io/hub/actors/portugal-supermarket-prices/"
+    },
+    {
+      "id": "trovevault/prestashop-products-scraper",
+      "slug": "prestashop-products-scraper",
+      "name": "PrestaShop Products Scraper",
+      "description": "Use this actor to collect public PrestaShop catalog data without a webservice key. It discovers product pages through sitemaps and storefront HTML, then normalizes titles, prices, stock signals, SKUs, images, categories, or product URLs for price monitoring, competitor analysis, and market research.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/prestashop-products-scraper",
+      "storeUrl": "https://apify.com/trovevault/prestashop-products-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=prestashop-products-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/prestashop-products-scraper/"
+    },
+    {
+      "id": "trovevault/product-scam-risk-checker",
+      "slug": "product-scam-risk-checker",
+      "name": "Product Scam Risk Checker",
+      "description": "Checks store URLs for verdict, riskScore, storeMaturityScore, paymentSafetyStatus, and redFlagDensity. Export data, run via API, schedule and monitor runs, or integrate with other tools.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/product-scam-risk-checker",
+      "storeUrl": "https://apify.com/trovevault/product-scam-risk-checker?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=product-scam-risk-checker",
+      "docsUrl": "https://trovevault.github.io/hub/actors/product-scam-risk-checker/"
+    },
+    {
+      "id": "trovevault/professional-cycling-results-classifications",
+      "slug": "professional-cycling-results-classifications",
+      "name": "Professional Cycling Results & Classifications",
+      "description": "Returns cycling race winners, stage results, GC, points, mountains, youth, and team classifications. Export data, run via API, schedule and monitor runs, or integrate with other tools.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/professional-cycling-results-classifications",
+      "storeUrl": "https://apify.com/trovevault/professional-cycling-results-classifications?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=professional-cycling-results-classifications",
+      "docsUrl": "https://trovevault.github.io/hub/actors/professional-cycling-results-classifications/"
+    },
+    {
+      "id": "trovevault/quarterly-earnings-monitor",
+      "slug": "quarterly-earnings-monitor",
+      "name": "Quarterly Earnings Monitor",
+      "description": "Track quarterly revenue, EPS, margin, cash flow, and trend signals for public company tickers.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/quarterly-earnings-monitor",
+      "storeUrl": "https://apify.com/trovevault/quarterly-earnings-monitor?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=quarterly-earnings-monitor",
+      "docsUrl": "https://trovevault.github.io/hub/actors/quarterly-earnings-monitor/"
+    },
+    {
+      "id": "trovevault/ranked-mba-emba-deadline-finder",
+      "slug": "ranked-mba-emba-deadline-finder",
+      "name": "Ranked MBA & EMBA Deadline Finder",
+      "description": "Finds current MBA and EMBA application deadlines from official business school pages. Filter by region, country, and program type for applicant and admissions consulting workflows.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/ranked-mba-emba-deadline-finder",
+      "storeUrl": "https://apify.com/trovevault/ranked-mba-emba-deadline-finder?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=ranked-mba-emba-deadline-finder",
+      "docsUrl": "https://trovevault.github.io/hub/actors/ranked-mba-emba-deadline-finder/"
+    },
+    {
+      "id": "trovevault/redfin-property-discovery-scraper",
+      "slug": "redfin-property-discovery-scraper",
+      "name": "Redfin Property Discovery Scraper",
+      "description": "Discover public Redfin sale listings by location and property type. Extract descriptions, prices, areas, rooms, features, images, brokers, and URLs.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/redfin-property-discovery-scraper",
+      "storeUrl": "https://apify.com/trovevault/redfin-property-discovery-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=redfin-property-discovery-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/redfin-property-discovery-scraper/"
+    },
+    {
+      "id": "trovevault/remax-portugal-property-scraper",
+      "slug": "remax-portugal-property-scraper",
+      "name": "RE/MAX Portugal Property Scraper",
+      "description": "Discover public RE/MAX Portugal property listings by location, operation, and property type. Extract prices, areas, rooms, features, images, and URLs.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/remax-portugal-property-scraper",
+      "storeUrl": "https://apify.com/trovevault/remax-portugal-property-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=remax-portugal-property-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/remax-portugal-property-scraper/"
+    },
+    {
+      "id": "trovevault/remote-work-hub-market-analyzer",
+      "slug": "remote-work-hub-market-analyzer",
+      "name": "Remote Work Hub Market Analyzer",
+      "description": "Compare cities for remote work and coworking market opportunity with opportunityScore, benchmark deltas, internetQualityScore, and recommendedAction.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/remote-work-hub-market-analyzer",
+      "storeUrl": "https://apify.com/trovevault/remote-work-hub-market-analyzer?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=remote-work-hub-market-analyzer",
+      "docsUrl": "https://trovevault.github.io/hub/actors/remote-work-hub-market-analyzer/"
+    },
+    {
+      "id": "trovevault/rightmove-property-discovery-scraper",
+      "slug": "rightmove-property-discovery-scraper",
+      "name": "Rightmove Property Discovery Scraper",
+      "description": "Discover public Rightmove property listings by location, sale or rent, and property type. Extract prices, descriptions, areas, rooms, images, agents, and URLs.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/rightmove-property-discovery-scraper",
+      "storeUrl": "https://apify.com/trovevault/rightmove-property-discovery-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=rightmove-property-discovery-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/rightmove-property-discovery-scraper/"
+    },
+    {
+      "id": "trovevault/royal-lepage-property-discovery-scraper",
+      "slug": "royal-lepage-property-discovery-scraper",
+      "name": "Royal LePage Property Discovery Scraper",
+      "description": "Discover public Royal LePage listings by location, sale or rent, and property type. Extract prices, descriptions, rooms, images, agents, and URLs.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/royal-lepage-property-discovery-scraper",
+      "storeUrl": "https://apify.com/trovevault/royal-lepage-property-discovery-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=royal-lepage-property-discovery-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/royal-lepage-property-discovery-scraper/"
+    },
+    {
+      "id": "trovevault/rumble-creator-video-signal-monitor",
+      "slug": "rumble-creator-video-signal-monitor",
+      "name": "Rumble Creator & Video Signal Monitor",
+      "description": "Monitors Rumble creators, videos, views, followers, rankings, and momentum signals. Export data, run via API, schedule runs, or integrate with other tools.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/rumble-creator-video-signal-monitor",
+      "storeUrl": "https://apify.com/trovevault/rumble-creator-video-signal-monitor?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=rumble-creator-video-signal-monitor",
+      "docsUrl": "https://trovevault.github.io/hub/actors/rumble-creator-video-signal-monitor/"
+    },
+    {
+      "id": "trovevault/ryanair-fare-finder",
+      "slug": "ryanair-fare-finder",
+      "name": "Ryanair Fare Finder",
+      "description": "Find Ryanair fares by city, flexible dates, total price, route airports, booking link, and monthly fare deal signal.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/ryanair-fare-finder",
+      "storeUrl": "https://apify.com/trovevault/ryanair-fare-finder?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=ryanair-fare-finder",
+      "docsUrl": "https://trovevault.github.io/hub/actors/ryanair-fare-finder/"
+    },
+    {
+      "id": "trovevault/sanctions-pep-kyb-screener",
+      "slug": "sanctions-pep-kyb-screener",
+      "name": "Sanctions, PEP & Adverse-Registry KYB Screener",
+      "description": "Screen companies and individuals against official US Treasury OFAC SDN, OFAC Consolidated, and UN Security Council lists with fuzzy match scoring.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/sanctions-pep-kyb-screener",
+      "storeUrl": "https://apify.com/trovevault/sanctions-pep-kyb-screener?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=sanctions-pep-kyb-screener",
+      "docsUrl": "https://trovevault.github.io/hub/actors/sanctions-pep-kyb-screener/"
+    },
+    {
+      "id": "trovevault/seo-fields-scraper",
+      "slug": "seo-fields-scraper",
+      "name": "SEO Fields Scraper",
+      "description": "Extracts website SEO metadata with titles, descriptions, canonicals, robots tags, headings, Open Graph fields, and audit issues. Export data, run via API, schedule and monitor runs, or integrate with other tools.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/seo-fields-scraper",
+      "storeUrl": "https://apify.com/trovevault/seo-fields-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=seo-fields-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/seo-fields-scraper/"
+    },
+    {
+      "id": "trovevault/shazam-charts-by-country-city",
+      "slug": "shazam-charts-by-country-city",
+      "name": "Shazam Charts Scraper by Country, City & Genre",
+      "description": "Export Shazam Top 200 charts for 70 countries and the world, Top 50 charts for 175 cities and genre charts, with rank movement, new entries and peak positions to spot songs people discover before streaming charts.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/shazam-charts-by-country-city",
+      "storeUrl": "https://apify.com/trovevault/shazam-charts-by-country-city?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=shazam-charts-by-country-city",
+      "docsUrl": "https://trovevault.github.io/hub/actors/shazam-charts-by-country-city/"
+    },
+    {
+      "id": "trovevault/shopify-products-scraper",
+      "slug": "shopify-products-scraper",
+      "name": "Shopify Products Scraper",
+      "description": "Scrape full catalogues from specific Shopify stores or search across millions of Shopify stores globally by keyword with no API keys or proxies. Extract prices, real inventory counts when public, variant IDs, SKUs, barcodes/GTINs, options, weights, images, SEO, and metafields.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/shopify-products-scraper",
+      "storeUrl": "https://apify.com/trovevault/shopify-products-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=shopify-products-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/shopify-products-scraper/"
+    },
+    {
+      "id": "trovevault/shopify-seo-performance-auditor",
+      "slug": "shopify-seo-performance-auditor",
+      "name": "Shopify SEO & Performance Auditor",
+      "description": "Audits public Shopify stores for prioritized technical SEO, canonical, duplicate-content, structured-data, image, Lighthouse, and third-party bloat findings.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/shopify-seo-performance-auditor",
+      "storeUrl": "https://apify.com/trovevault/shopify-seo-performance-auditor?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=shopify-seo-performance-auditor",
+      "docsUrl": "https://trovevault.github.io/hub/actors/shopify-seo-performance-auditor/"
+    },
+    {
+      "id": "trovevault/shopware-products-scraper",
+      "slug": "shopware-products-scraper",
+      "name": "Shopware Products Scraper",
+      "description": "Use this actor to collect public Shopware catalog data from storefront pages. It discovers product pages through product sitemaps and storefront HTML, normalizes titles, prices, stock signals, SKUs, images, categories, and product URLs for price monitoring, competitor analysis, and market research.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/shopware-products-scraper",
+      "storeUrl": "https://apify.com/trovevault/shopware-products-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=shopware-products-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/shopware-products-scraper/"
+    },
+    {
+      "id": "trovevault/soccer-match-history",
+      "slug": "soccer-match-history",
+      "name": "Football (Soccer) Match History: Player & Team Results",
+      "description": "Get football (soccer) match history for any player or club: date, competition, opponent, home or away, result, score and per-match player stats such as goals, assists and shots. Built for AI agents and analysts.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/soccer-match-history",
+      "storeUrl": "https://apify.com/trovevault/soccer-match-history?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=soccer-match-history",
+      "docsUrl": "https://trovevault.github.io/hub/actors/soccer-match-history/"
+    },
+    {
+      "id": "trovevault/spain-football-results-tables",
+      "slug": "spain-football-results-tables",
+      "name": "Spain Football Results & Tables",
+      "description": "Extracts Spain football matches, scores, standings, teams, points, and rounds. Export data, run via API, schedule and monitor runs, or integrate with other tools.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/spain-football-results-tables",
+      "storeUrl": "https://apify.com/trovevault/spain-football-results-tables?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=spain-football-results-tables",
+      "docsUrl": "https://trovevault.github.io/hub/actors/spain-football-results-tables/"
+    },
+    {
+      "id": "trovevault/spotify-daily-top-200-charts-by-country",
+      "slug": "spotify-daily-top-200-charts-by-country",
+      "name": "Spotify Top 200 Charts Scraper",
+      "description": "Export Spotify Daily & Weekly Top 200 chart rows across 70+ countries with ranks, movement, daily/weekly/total streams, new-entry flags, and optional track metadata enrichment.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/spotify-daily-top-200-charts-by-country",
+      "storeUrl": "https://apify.com/trovevault/spotify-daily-top-200-charts-by-country?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=spotify-daily-top-200-charts-by-country",
+      "docsUrl": "https://trovevault.github.io/hub/actors/spotify-daily-top-200-charts-by-country/"
+    },
+    {
+      "id": "trovevault/spotify-new-music-friday-by-country",
+      "slug": "spotify-new-music-friday-by-country",
+      "name": "Spotify New Music Friday by Country",
+      "description": "Export the latest tracks from supported Spotify New Music Friday playlist pages with position, track, artist, album, release date, and Spotify URL.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/spotify-new-music-friday-by-country",
+      "storeUrl": "https://apify.com/trovevault/spotify-new-music-friday-by-country?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=spotify-new-music-friday-by-country",
+      "docsUrl": "https://trovevault.github.io/hub/actors/spotify-new-music-friday-by-country/"
+    },
+    {
+      "id": "trovevault/startup-funding-rounds-tracker",
+      "slug": "startup-funding-rounds-tracker",
+      "name": "Fundraising Scraper: Startup Funding Rounds Tracker",
+      "description": "Track recent startup funding rounds. Export company names, announcement dates, funding amounts, round stages, investors, categories, and regions.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/startup-funding-rounds-tracker",
+      "storeUrl": "https://apify.com/trovevault/startup-funding-rounds-tracker?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=startup-funding-rounds-tracker",
+      "docsUrl": "https://trovevault.github.io/hub/actors/startup-funding-rounds-tracker/"
+    },
+    {
+      "id": "trovevault/steam-game-price-tracker",
+      "slug": "steam-game-price-tracker",
+      "name": "Steam Game Price Tracker",
+      "description": "Scrape current Steam prices, active sale discounts, user review scores, Metacritic scores, and game metadata for any list of games. Accepts game titles or numeric Steam App IDs. Use it to monitor Steam sales, build game deal alerts, benchmark pricing across regions, or enrich a game catalog.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/steam-game-price-tracker",
+      "storeUrl": "https://apify.com/trovevault/steam-game-price-tracker?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=steam-game-price-tracker",
+      "docsUrl": "https://trovevault.github.io/hub/actors/steam-game-price-tracker/"
+    },
+    {
+      "id": "trovevault/subito-product-scraper",
+      "slug": "subito-product-scraper",
+      "name": "Subito.it Product Scraper",
+      "description": "Extract Subito.it product listings, EUR prices, images, Italian regions, TuttoSubito shipping flags, and seller details by keyword or direct URL. Export data, run via API, schedule and monitor runs, or integrate with other tools.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/subito-product-scraper",
+      "storeUrl": "https://apify.com/trovevault/subito-product-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=subito-product-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/subito-product-scraper/"
+    },
+    {
+      "id": "trovevault/sustainable-travel-certification-tracker",
+      "slug": "sustainable-travel-certification-tracker",
+      "name": "Sustainable Travel Certification Tracker",
+      "description": "Extracts sustainable travel certifications, properties, locations, business types, statuses, and official listing URLs. Export data, run via API, schedule and monitor runs, or integrate with other tools.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/sustainable-travel-certification-tracker",
+      "storeUrl": "https://apify.com/trovevault/sustainable-travel-certification-tracker?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=sustainable-travel-certification-tracker",
+      "docsUrl": "https://trovevault.github.io/hub/actors/sustainable-travel-certification-tracker/"
+    },
+    {
+      "id": "trovevault/swiggy-scraper",
+      "slug": "swiggy-scraper",
+      "name": "Swiggy Scraper",
+      "description": "Extract Swiggy restaurant listings, cuisines, INR cost for two, ratings, delivery times, locality, and images across Indian cities by keyword or direct URL.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/swiggy-scraper",
+      "storeUrl": "https://apify.com/trovevault/swiggy-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=swiggy-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/swiggy-scraper/"
+    },
+    {
+      "id": "trovevault/takealot-product-scraper",
+      "slug": "takealot-product-scraper",
+      "name": "Takealot Product Scraper",
+      "description": "Extract Takealot.com products, ZAR prices, original prices, brands, star ratings, review counts, stock availability, and images by keyword or direct URL. Export to JSON, CSV, Excel, or API.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/takealot-product-scraper",
+      "storeUrl": "https://apify.com/trovevault/takealot-product-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=takealot-product-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/takealot-product-scraper/"
+    },
+    {
+      "id": "trovevault/tennis-match-history",
+      "slug": "tennis-match-history",
+      "name": "Tennis Match History: ATP & WTA Player Results",
+      "description": "Get the match history of any ATP or WTA tennis player: date, tournament, round, opponent, seeds, result and set-by-set score with tiebreaks. Built for AI agents, bettors and analysts.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/tennis-match-history",
+      "storeUrl": "https://apify.com/trovevault/tennis-match-history?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=tennis-match-history",
+      "docsUrl": "https://trovevault.github.io/hub/actors/tennis-match-history/"
+    },
+    {
+      "id": "trovevault/tour-de-france-stage-classification-tables",
+      "slug": "tour-de-france-stage-classification-tables",
+      "name": "Tour de France Stage & Classification Tables",
+      "description": "Returns Tour de France stage results and stage-by-stage GC, points, mountains, young rider, and team standings.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/tour-de-france-stage-classification-tables",
+      "storeUrl": "https://apify.com/trovevault/tour-de-france-stage-classification-tables?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=tour-de-france-stage-classification-tables",
+      "docsUrl": "https://trovevault.github.io/hub/actors/tour-de-france-stage-classification-tables/"
+    },
+    {
+      "id": "trovevault/turkey-football-results-tables",
+      "slug": "turkey-football-results-tables",
+      "name": "Turkey Football Results & Tables",
+      "description": "Extracts Turkey football matches, scores, standings, teams, points, and rounds. Export data, run via API, schedule and monitor runs, or integrate with other tools.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/turkey-football-results-tables",
+      "storeUrl": "https://apify.com/trovevault/turkey-football-results-tables?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=turkey-football-results-tables",
+      "docsUrl": "https://trovevault.github.io/hub/actors/turkey-football-results-tables/"
+    },
+    {
+      "id": "trovevault/uefa-euro-results-tables",
+      "slug": "uefa-euro-results-tables",
+      "name": "UEFA Euro Results & Tables",
+      "description": "Extracts UEFA European Championship fixtures, results, scores, teams, groups, venues, and tables.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/uefa-euro-results-tables",
+      "storeUrl": "https://apify.com/trovevault/uefa-euro-results-tables?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=uefa-euro-results-tables",
+      "docsUrl": "https://trovevault.github.io/hub/actors/uefa-euro-results-tables/"
+    },
+    {
+      "id": "trovevault/ufc-mma-fight-history",
+      "slug": "ufc-mma-fight-history",
+      "name": "UFC & MMA Fight History: Fighter Records & Results",
+      "description": "Get the fight history of any UFC or MMA fighter: date, event, opponent, weight class, result, method, round and time. Built for AI agents, bettors and analysts.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/ufc-mma-fight-history",
+      "storeUrl": "https://apify.com/trovevault/ufc-mma-fight-history?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=ufc-mma-fight-history",
+      "docsUrl": "https://trovevault.github.io/hub/actors/ufc-mma-fight-history/"
+    },
+    {
+      "id": "trovevault/uk-football-results-tables",
+      "slug": "uk-football-results-tables",
+      "name": "UK Football Results & Tables",
+      "description": "Extracts UK football matches, scores, standings, teams, points, and rounds. Export data, run via API, schedule and monitor runs, or integrate with other tools.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/uk-football-results-tables",
+      "storeUrl": "https://apify.com/trovevault/uk-football-results-tables?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=uk-football-results-tables",
+      "docsUrl": "https://trovevault.github.io/hub/actors/uk-football-results-tables/"
+    },
+    {
+      "id": "trovevault/uk-salary-calculator",
+      "slug": "uk-salary-calculator",
+      "name": "UK Salary Calculator - PAYE Net Pay by Region",
+      "description": "Calculate your UK net take-home pay with full PAYE breakdown: income tax by region (England/Wales/NI or Scotland), National Insurance, and optional student loan deductions. Uses 2025/26 tax year figures from HMRC.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/uk-salary-calculator",
+      "storeUrl": "https://apify.com/trovevault/uk-salary-calculator?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=uk-salary-calculator",
+      "docsUrl": "https://trovevault.github.io/hub/actors/uk-salary-calculator/"
+    },
+    {
+      "id": "trovevault/unified-ats-job-board-aggregator",
+      "slug": "unified-ats-job-board-aggregator",
+      "name": "Unified ATS Job Board Aggregator",
+      "description": "Query public JSON job boards across Greenhouse, Lever, Ashby, SmartRecruiters, and Workable and return normalized job listings.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/unified-ats-job-board-aggregator",
+      "storeUrl": "https://apify.com/trovevault/unified-ats-job-board-aggregator?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=unified-ats-job-board-aggregator",
+      "docsUrl": "https://trovevault.github.io/hub/actors/unified-ats-job-board-aggregator/"
+    },
+    {
+      "id": "trovevault/us-ca-salary-calculator",
+      "slug": "us-ca-salary-calculator",
+      "name": "US & Canada Salary Calculator - State & Provincial Net Pay",
+      "description": "Calculate your net take-home pay in the United States or Canada. Includes federal income tax, state/provincial tax for all 50 US states and all Canadian provinces, FICA (Social Security & Medicare), CPP/QPP, EI/QPIP, and self-employment tax. Based on 2026 IRS and CRA rates.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/us-ca-salary-calculator",
+      "storeUrl": "https://apify.com/trovevault/us-ca-salary-calculator?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=us-ca-salary-calculator",
+      "docsUrl": "https://trovevault.github.io/hub/actors/us-ca-salary-calculator/"
+    },
+    {
+      "id": "trovevault/us-ev-charger-area-monitor",
+      "slug": "us-ev-charger-area-monitor",
+      "name": "US EV Charger Area Monitor",
+      "description": "Monitors US EV charging stations by state, city, ZIP, network, pricing, connectors, and status. Export data, run via API, schedule and monitor runs, or integrate with other tools.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/us-ev-charger-area-monitor",
+      "storeUrl": "https://apify.com/trovevault/us-ev-charger-area-monitor?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=us-ev-charger-area-monitor",
+      "docsUrl": "https://trovevault.github.io/hub/actors/us-ev-charger-area-monitor/"
+    },
+    {
+      "id": "trovevault/vinted-scraper-monitor",
+      "slug": "vinted-scraper-monitor",
+      "name": "Vinted Scraper & New Listing Monitor",
+      "description": "Monitor multiple Vinted searches across countries and return only listings discovered since the previous successful run.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/vinted-scraper-monitor",
+      "storeUrl": "https://apify.com/trovevault/vinted-scraper-monitor?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=vinted-scraper-monitor",
+      "docsUrl": "https://trovevault.github.io/hub/actors/vinted-scraper-monitor/"
+    },
+    {
+      "id": "trovevault/vuelta-a-espana-stage-classification-tables",
+      "slug": "vuelta-a-espana-stage-classification-tables",
+      "name": "Vuelta a Espana Stage & Classification Tables",
+      "description": "Returns Vuelta a Espana stage results and stage-by-stage GC, points, mountains, young rider, and team standings.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/vuelta-a-espana-stage-classification-tables",
+      "storeUrl": "https://apify.com/trovevault/vuelta-a-espana-stage-classification-tables?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=vuelta-a-espana-stage-classification-tables",
+      "docsUrl": "https://trovevault.github.io/hub/actors/vuelta-a-espana-stage-classification-tables/"
+    },
+    {
+      "id": "trovevault/wallapop-product-scraper",
+      "slug": "wallapop-product-scraper",
+      "name": "Wallapop Product Scraper",
+      "description": "Extract Wallapop listings, prices, coordinates, shipping flags, images, and seller info across Spain, Italy, Portugal, UK, and France by keyword or direct URL. Export data, run via API, schedule and monitor runs, or integrate with other tools.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/wallapop-product-scraper",
+      "storeUrl": "https://apify.com/trovevault/wallapop-product-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=wallapop-product-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/wallapop-product-scraper/"
+    },
+    {
+      "id": "trovevault/waterfall-b2b-lead-enricher",
+      "slug": "waterfall-b2b-lead-enricher",
+      "name": "Waterfall B2B Lead & Account Enricher",
+      "description": "Deterministic B2B lead and company enrichment waterfall using DNS/MX, website tech stack, public ATS hiring boards, and GLEIF LEI with zero-charge on miss.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/waterfall-b2b-lead-enricher",
+      "storeUrl": "https://apify.com/trovevault/waterfall-b2b-lead-enricher?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=waterfall-b2b-lead-enricher",
+      "docsUrl": "https://trovevault.github.io/hub/actors/waterfall-b2b-lead-enricher/"
+    },
+    {
+      "id": "trovevault/woocommerce-products-scraper",
+      "slug": "woocommerce-products-scraper",
+      "name": "WooCommerce Products Scraper",
+      "description": "Scrape products from WooCommerce stores, category URLs, or product URLs without login or API keys. Extract prices, sale prices, images, ratings, stock status, variations, categories, and tags.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/woocommerce-products-scraper",
+      "storeUrl": "https://apify.com/trovevault/woocommerce-products-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=woocommerce-products-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/woocommerce-products-scraper/"
+    },
+    {
+      "id": "trovevault/world-cup-results-tables",
+      "slug": "world-cup-results-tables",
+      "name": "World Cup Results & Tables",
+      "description": "Extracts World Cup fixtures, results, scores, teams, groups, venues, and tables. Export data, run via API, schedule and monitor runs, or integrate with other tools.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/world-cup-results-tables",
+      "storeUrl": "https://apify.com/trovevault/world-cup-results-tables?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=world-cup-results-tables",
+      "docsUrl": "https://trovevault.github.io/hub/actors/world-cup-results-tables/"
+    },
+    {
+      "id": "trovevault/zomato-scraper",
+      "slug": "zomato-scraper",
+      "name": "Zomato Scraper",
+      "description": "Extract Zomato restaurant listings, INR cost for two, ratings, review counts, cuisines, locality, and images across Indian cities by keyword or direct URL.",
+      "mcpUrl": "https://mcp.apify.com/?actors=trovevault/zomato-scraper",
+      "storeUrl": "https://apify.com/trovevault/zomato-scraper?utm_source=mcp-directory&utm_medium=directory&utm_campaign=trovevault-growth-engine&utm_content=zomato-scraper",
+      "docsUrl": "https://trovevault.github.io/hub/actors/zomato-scraper/"
+    }
+  ]
+}
