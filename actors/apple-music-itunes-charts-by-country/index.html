@@ -1,56 +1,103 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Apple Music &amp; iTunes Top Charts by Country — TroveVault Apify Actor</title>
-  <meta name="description" content="Export Apple Music Top 100 songs and albums and iTunes Store top songs, albums and music videos for 170+ countries, with genre filters, Apple IDs, release dates" />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/apple-music-itunes-charts-by-country/" />
-  <meta property="og:title" content="Apple Music &amp; iTunes Top Charts by Country" />
-  <meta property="og:description" content="Export Apple Music Top 100 songs and albums and iTunes Store top songs, albums and music videos for 170+ countries, with genre filters, Apple IDs, release dates" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/apple-music-itunes-charts-by-country/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Apple Music & iTunes Top Charts by Country","applicationCategory":"Specialized Scrapers & Market Intelligence","operatingSystem":"Cloud / Apify","description":"Export Apple Music Top 100 songs and albums and iTunes Store top songs, albums and music videos for 170+ countries, with genre filters, Apple IDs, release dates, artwork and rank movement between runs.","url":"https://apify.com/trovevault/apple-music-itunes-charts-by-country?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=apple-music-itunes-charts-by-country","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Get Apple Music and iTunes top charts by country | TroveVault</title>
+<meta name="description" content="Export Apple Music Top 100 songs and albums and iTunes Store top songs, albums and music videos for 170+ countries, with genre filters, Apple IDs, release..." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/apple-music-itunes-charts-by-country/" />
+<meta property="og:title" content="Get Apple Music and iTunes top charts by country" />
+<meta property="og:description" content="Export Apple Music Top 100 songs and albums and iTunes Store top songs, albums and music videos for 170+ countries, with genre filters, Apple IDs, release..." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/apple-music-itunes-charts-by-country/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Apple Music & iTunes Top Charts by Country","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Export Apple Music Top 100 songs and albums and iTunes Store top songs, albums and music videos for 170+ countries, with genre filters, Apple IDs, release dates, artwork and rank movement between runs.","url":"https://trovevault.github.io/hub/actors/apple-music-itunes-charts-by-country/","sameAs":"https://apify.com/trovevault/apple-music-itunes-charts-by-country","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Apple Music & iTunes Top Charts by Country","item":"https://trovevault.github.io/hub/actors/apple-music-itunes-charts-by-country/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Specialized Scrapers &amp; Market Intelligence</div>
-  <div class="card">
-    <div>
-      <span class="badge">scrapers-intelligence</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Apple Music &amp; iTunes Top Charts by Country</h1>
-    <p>Export Apple Music Top 100 songs and albums and iTunes Store top songs, albums and music videos for 170+ countries, with genre filters, Apple IDs, release dates, artwork and rank movement between runs.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/apple-music-itunes-charts-by-country</code></p>
-    <a class="cta" href="https://apify.com/trovevault/apple-music-itunes-charts-by-country?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=apple-music-itunes-charts-by-country" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-apple-music-itunes-charts-by-country": {
-      "url": "https://mcp.apify.com/?actors=trovevault/apple-music-itunes-charts-by-country"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~apple-music-itunes-charts-by-country/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Specialized Scrapers &amp; Market Intelligence</nav>
+<main>
+<section class="card">
+<h1>Get Apple Music and iTunes top charts by country</h1>
+<p>Export Apple Music Top 100 songs and albums and iTunes Store top songs, albums and music videos for 170+ countries, with genre filters, Apple IDs, release dates, artwork and rank movement between runs.</p>
+<p>Apple Music &amp; iTunes Top Charts by Country runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/apple-music-itunes-charts-by-country?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=apple-music-itunes-charts-by-country" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Choose music customers like</h3>
+<p>You own a clothing store. You play the same radio all day. Match the genre people play now.</p>
+<h3>Plan a class around one artist</h3>
+<p>You teach dance classes. Students want music they know. Pick someone with many hits now.</p>
+<h3>Please guests from many countries</h3>
+<p>You play music at weddings. Each family knows different songs. Play the songs they share.</p>
+<h3>Choose an artist with fans everywhere</h3>
+<p>You translate song lyrics for fans. You can only follow a few. Pick the one on the most charts.</p>
+<h3>Learn what people pay for</h3>
+<p>You sell vinyl records. Streaming charts show free listening. Look at what buyers choose.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Which genres are most popular on Apple Music in the US?</li>
+<li>Which artist has the most songs in the US Apple Music chart?</li>
+<li>Which songs are on Apple Music charts in the most countries?</li>
+<li>Which artist has the most chart spots in 8 countries?</li>
+<li>What genres do people buy most on iTunes in the US?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Rank</td><td><code>rank</code></td></tr>
+<tr><td>Song</td><td><code>track</code></td></tr>
+<tr><td>Artist</td><td><code>artist</code></td></tr>
+<tr><td>Genre</td><td><code>genre</code></td></tr>
+<tr><td>Released</td><td><code>releaseDate</code></td></tr>
+<tr><td>Chart</td><td><code>chart</code></td></tr>
+<tr><td>Country</td><td><code>market</code></td></tr>
+<tr><td>Link</td><td><code>appleUrl</code></td></tr>
+<tr><td>Album</td><td><code>album</code></td></tr>
+<tr><td>Change</td><td><code>change</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Follow country songs on the US chart <span class="muted">(every week)</span></li>
+<li>Follow an artist on Apple Music <span class="muted">(every day)</span></li>
+<li>Get the top 10 of every country <span class="muted">(every week)</span></li>
+<li>Follow the chart in Japan <span class="muted">(every week)</span></li>
+<li>Get the rock songs people buy <span class="muted">(every week)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+<li>Song: $1.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~apple-music-itunes-charts-by-country/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -58,38 +105,37 @@
     &quot;United States&quot;
   ]
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>markets</code> <span class="badge">required</span></td>
-        <td>array</td>
-        <td>Apple storefronts to export. Apple publishes charts per country, so there is no global chart. Choose All markets to fetch every storefront. Examples: United States and United Kingdom, or Portugal, Brazil and Angola. Default: United States.</td>
-      </tr>
-<tr>
-        <td><code>chart</code></td>
-        <td>string</td>
-        <td>Which Apple chart to export for each market. Apple Music charts rank streaming plays (Top 100); iTunes charts rank paid downloads (up to 200 positions). Example: Apple Music Top Songs for streaming, iTunes Top Songs for purchases. Default: Apple Music Top Songs.</td>
-      </tr>
-<tr>
-        <td><code>genres</code></td>
-        <td>array</td>
-        <td>Optional genre filters for iTunes charts. Each selected genre adds one genre chart per market; Apple Music charts ignore this field. Examples: Country and Rock for the United States, K-Pop for South Korea and Japan. Default: empty, which exports the all-genre chart.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>Optional Apify dataset that receives a copy of every chart row in addition to the run&#39;s default dataset. What it does: appends this run&#39;s rows to an existing dataset, so scheduled daily runs accumulate in one place. Format: pick a dataset from your account, or pass its 17-character ID (letters and digits) through the API. Examples: a dataset named music-charts-daily, or aBcD1234efGh5678i. Default: empty, which writes only to the run&#39;s default dataset.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Optional parent Apify run ID written into every output row as the runId field. What it does: stamps each row with an upstream run identifier so results trace back through a pipeline. Format: a 17-character Apify run ID (letters and digits), found in the run URL or run detail. Examples: aBcD1234efGh5678i, or leave empty to skip. Default: empty, which leaves runId unset on output rows.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>markets</code> <span class="badge">required</span></td><td>array</td><td>Apple storefronts to export. Apple publishes charts per country, so there is no global chart. Choose All markets to fetch every storefront. Examples: United States and United Kingdom, or Portugal, Brazil and Angola. Default: United States.</td></tr>
+<tr><td><code>chart</code></td><td>string</td><td>Which Apple chart to export for each market. Apple Music charts rank streaming plays (Top 100); iTunes charts rank paid downloads (up to 200 positions). Example: Apple Music Top Songs for streaming, iTunes Top Songs for purchases.</td></tr>
+<tr><td><code>genres</code></td><td>array</td><td>Optional genre filters for iTunes charts. Each selected genre adds one genre chart per market; Apple Music charts ignore this field. Examples: Country and Rock for the United States, K-Pop for South Korea and Japan.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/apple-music-itunes-charts-by-country</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/scrapers-intelligence/apple-music-itunes-charts-by-country" rel="noopener">Get Apple Music and iTunes top charts by country with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/scrapers-intelligence/apple-music-itunes-charts-by-country" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/apple-music-itunes-charts-by-country" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../deezer-charts-by-country/">Get Deezer top charts by country</a></li>
+<li><a href="../shazam-charts-by-country-city/">Get Shazam charts by country, city, and genre</a></li>
+<li><a href="../spotify-daily-top-200-charts-by-country/">Get Spotify Top 200 charts by country</a></li>
+<li><a href="../spotify-new-music-friday-by-country/">Get Spotify New Music Friday tracks by country</a></li>
+<li><a href="../cross-platform-music-chart-tracker/">Compare music charts across streaming platforms</a></li>
+<li><a href="../autoscout24-scraper/">Scrape AutoScout24 car listings and prices</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

@@ -1,56 +1,105 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Sustainable Travel Certification Tracker — TroveVault Apify Actor</title>
-  <meta name="description" content="Extracts sustainable travel certifications, properties, locations, business types, statuses, and official listing URLs. Export data, run via API, schedule and m" />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/sustainable-travel-certification-tracker/" />
-  <meta property="og:title" content="Sustainable Travel Certification Tracker" />
-  <meta property="og:description" content="Extracts sustainable travel certifications, properties, locations, business types, statuses, and official listing URLs. Export data, run via API, schedule and m" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/sustainable-travel-certification-tracker/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sustainable Travel Certification Tracker","applicationCategory":"Specialized Scrapers & Market Intelligence","operatingSystem":"Cloud / Apify","description":"Extracts sustainable travel certifications, properties, locations, business types, statuses, and official listing URLs. Export data, run via API, schedule and monitor runs, or integrate with other tools.","url":"https://apify.com/trovevault/sustainable-travel-certification-tracker?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=sustainable-travel-certification-tracker","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Find hotels with sustainable travel certifications | TroveVault</title>
+<meta name="description" content="Extracts sustainable travel certifications, properties, locations, business types, statuses, and official listing URLs." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/sustainable-travel-certification-tracker/" />
+<meta property="og:title" content="Find hotels with sustainable travel certifications" />
+<meta property="og:description" content="Extracts sustainable travel certifications, properties, locations, business types, statuses, and official listing URLs." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/sustainable-travel-certification-tracker/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sustainable Travel Certification Tracker","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Extracts sustainable travel certifications, properties, locations, business types, statuses, and official listing URLs. Export data, run via API, schedule and monitor runs, or integrate with other tools.","url":"https://trovevault.github.io/hub/actors/sustainable-travel-certification-tracker/","sameAs":"https://apify.com/trovevault/sustainable-travel-certification-tracker","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Sustainable Travel Certification Tracker","item":"https://trovevault.github.io/hub/actors/sustainable-travel-certification-tracker/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Specialized Scrapers &amp; Market Intelligence</div>
-  <div class="card">
-    <div>
-      <span class="badge">scrapers-intelligence</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Sustainable Travel Certification Tracker</h1>
-    <p>Extracts sustainable travel certifications, properties, locations, business types, statuses, and official listing URLs. Export data, run via API, schedule and monitor runs, or integrate with other tools.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/sustainable-travel-certification-tracker</code></p>
-    <a class="cta" href="https://apify.com/trovevault/sustainable-travel-certification-tracker?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=sustainable-travel-certification-tracker" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-sustainable-travel-certification-tracker": {
-      "url": "https://mcp.apify.com/?actors=trovevault/sustainable-travel-certification-tracker"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~sustainable-travel-certification-tracker/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Specialized Scrapers &amp; Market Intelligence</nav>
+<main>
+<section class="card">
+<h1>Find hotels with sustainable travel certifications</h1>
+<p>Extracts sustainable travel certifications, properties, locations, business types, statuses, and official listing URLs. Export data, run via API, schedule and monitor runs, or integrate with other tools.</p>
+<p>Sustainable Travel Certification Tracker runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/sustainable-travel-certification-tracker?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=sustainable-travel-certification-tracker" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Book a hotel with a real label</h3>
+<p>You’re planning a greener vacation. Every hotel says it’s eco-friendly. Choose from certified hotels only.</p>
+<h3>Pick a hotel group with proof</h3>
+<p>You book trips for a company. You need certificates for the report. Start with the group at the top.</p>
+<h3>Offer trips with certified hotels</h3>
+<p>You run a small travel agency. You can’t check every country by hand. Start where the choice is bigger.</p>
+<h3>Stay in a certified hotel each night</h3>
+<p>You’re going island hopping. Hotel sites don’t compare islands. Start the trip on the top island.</p>
+<h3>Find a venue with a green label</h3>
+<p>You plan weddings abroad. Couples ask, and you have no list. Call the hotels on the list.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Which hotels in Portugal have a sustainability certificate?</li>
+<li>Which hotel groups in Portugal have several certified hotels?</li>
+<li>Compare Travelife hotels in Portugal and Italy.</li>
+<li>Which island in the Azores has the most certified hotels?</li>
+<li>Find certified hotels in Portugal outside the Azores.</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Hotel</td><td><code>propertyName</code></td></tr>
+<tr><td>Label</td><td><code>certification</code></td></tr>
+<tr><td>Status</td><td><code>certificationStatus</code></td></tr>
+<tr><td>Island or city</td><td><code>city</code></td></tr>
+<tr><td>Region</td><td><code>region</code></td></tr>
+<tr><td>Country</td><td><code>country</code></td></tr>
+<tr><td>Website</td><td><code>website</code></td></tr>
+<tr><td>Proof</td><td><code>certificationPageUrl</code></td></tr>
+<tr><td>Type</td><td><code>businessType</code></td></tr>
+<tr><td>Address</td><td><code>address</code></td></tr>
+<tr><td>Checked</td><td><code>lastCheckedAt</code></td></tr>
+<tr><td>Run ID</td><td><code>runId</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Find certified hotels in the Azores <span class="muted">(every week)</span></li>
+<li>Collect certificates for a travel report <span class="muted">(every month)</span></li>
+<li>Hear about certified hotels in Italy <span class="muted">(every week)</span></li>
+<li>Watch one island for certified hotels <span class="muted">(every week)</span></li>
+<li>Get certified hotels in Lisbon <span class="muted">(every week)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+<li>Hotel: $1.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~sustainable-travel-certification-tracker/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -63,43 +112,38 @@
   ],
   &quot;maxResults&quot;: 5
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>locations</code> <span class="badge">required</span></td>
-        <td>array</td>
-        <td>Countries or destinations to search for certified sustainable travel businesses. The actor matches these values against official certification directories and returns certified properties in matching places. Use country names such as `Portugal`, `Spain`, or `Costa Rica` for the most reliable results. Add multiple locations to compare certified supply across markets. More locations create more directory requests and may take longer.</td>
-      </tr>
-<tr>
-        <td><code>certifications</code></td>
-        <td>array</td>
-        <td>Sustainability certification programs to include. The actor searches official or program-owned directories for selected certifications and normalizes matching listings into one dataset. Use `Green Key` for broad tourism establishments and `Travelife` for certified accommodation providers. `EarthCheck` is accepted for compatibility, but public directory access may require a downloadable gated list, so it can be reported as unavailable in the run summary.</td>
-      </tr>
-<tr>
-        <td><code>maxResults</code></td>
-        <td>integer</td>
-        <td>Maximum number of certified business rows to return across all selected locations and certifications. The actor stops adding rows once this limit is reached, while still writing a run summary with source diagnostics. Use 5 to 20 for quick tests, 50 to 200 for market research, and higher values for larger destination inventories. Higher values give broader coverage but take longer.</td>
-      </tr>
-<tr>
-        <td><code>proxyConfiguration</code></td>
-        <td>object</td>
-        <td>Proxy settings for public certification directory requests. The actor uses normal HTTP requests first and soft-fails blocked sources into the run summary. Enable Apify Proxy only if a certification directory returns HTTP 403, 429, CAPTCHA, or regional blocking. Leave it disabled for normal runs to keep costs lower.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>ID of an existing Apify dataset to append results to, in addition to the default run dataset. Use this for scheduled sustainable travel certification monitoring pipelines that combine multiple runs into one long-term dataset. Leave blank to write only to the default run dataset.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>ID of an existing Apify actor run to associate results with. The actor copies this value into each dataset row so external workflows can connect certified travel inventory to an upstream job, client account, or monitoring batch. Leave blank for standalone runs.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>locations</code> <span class="badge">required</span></td><td>array</td><td>Countries or destinations to search for certified sustainable travel businesses. The actor matches these values against official certification directories and returns certified properties in matching places.</td></tr>
+<tr><td><code>certifications</code></td><td>array</td><td>Sustainability certification programs to include. The actor searches official or program-owned directories for selected certifications and normalizes matching listings into one dataset.</td></tr>
+<tr><td><code>maxResults</code></td><td>integer</td><td>Maximum number of certified business rows to return across all selected locations and certifications. The actor stops adding rows once this limit is reached, while still writing a run summary with source diagnostics.</td></tr>
+<tr><td><code>proxyConfiguration</code></td><td>object</td><td>Proxy settings for public certification directory requests. The actor uses normal HTTP requests first and soft-fails blocked sources into the run summary.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/sustainable-travel-certification-tracker</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/scrapers-intelligence/sustainable-travel-certification-tracker" rel="noopener">Find hotels with sustainable travel certifications with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/scrapers-intelligence/sustainable-travel-certification-tracker" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/sustainable-travel-certification-tracker" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../cross-platform-music-chart-tracker/">Compare music charts across streaming platforms</a></li>
+<li><a href="../movie-box-office-tracker/">Track movie box office revenue</a></li>
+<li><a href="../portugal-emergency-wait-times-tracker/">Get hospital emergency wait times in Portugal</a></li>
+<li><a href="../startup-funding-rounds-tracker/">Track startup funding rounds</a></li>
+<li><a href="../steam-game-price-tracker/">Track Steam game prices and discounts</a></li>
+<li><a href="../swiggy-scraper/">Scrape Swiggy restaurants and ratings in India</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

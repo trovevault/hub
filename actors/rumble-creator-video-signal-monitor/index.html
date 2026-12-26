@@ -1,56 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Rumble Creator &amp; Video Signal Monitor — TroveVault Apify Actor</title>
-  <meta name="description" content="Monitors Rumble creators, videos, views, followers, rankings, and momentum signals. Export data, run via API, schedule runs, or integrate with other tools." />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/rumble-creator-video-signal-monitor/" />
-  <meta property="og:title" content="Rumble Creator &amp; Video Signal Monitor" />
-  <meta property="og:description" content="Monitors Rumble creators, videos, views, followers, rankings, and momentum signals. Export data, run via API, schedule runs, or integrate with other tools." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/rumble-creator-video-signal-monitor/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Rumble Creator & Video Signal Monitor","applicationCategory":"Sales Ops & Revenue Intelligence","operatingSystem":"Cloud / Apify","description":"Monitors Rumble creators, videos, views, followers, rankings, and momentum signals. Export data, run via API, schedule runs, or integrate with other tools.","url":"https://apify.com/trovevault/rumble-creator-video-signal-monitor?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=rumble-creator-video-signal-monitor","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Track Rumble creators and videos | TroveVault</title>
+<meta name="description" content="Monitors Rumble creators, videos, views, followers, rankings, and momentum signals. Export data, run via API, schedule runs, or integrate with other tools." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/rumble-creator-video-signal-monitor/" />
+<meta property="og:title" content="Track Rumble creators and videos" />
+<meta property="og:description" content="Monitors Rumble creators, videos, views, followers, rankings, and momentum signals. Export data, run via API, schedule runs, or integrate with other tools." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/rumble-creator-video-signal-monitor/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Rumble Creator & Video Signal Monitor","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Monitors Rumble creators, videos, views, followers, rankings, and momentum signals. Export data, run via API, schedule runs, or integrate with other tools.","url":"https://trovevault.github.io/hub/actors/rumble-creator-video-signal-monitor/","sameAs":"https://apify.com/trovevault/rumble-creator-video-signal-monitor","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Rumble Creator & Video Signal Monitor","item":"https://trovevault.github.io/hub/actors/rumble-creator-video-signal-monitor/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Sales Ops &amp; Revenue Intelligence</div>
-  <div class="card">
-    <div>
-      <span class="badge">sales-revops</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Rumble Creator &amp; Video Signal Monitor</h1>
-    <p>Monitors Rumble creators, videos, views, followers, rankings, and momentum signals. Export data, run via API, schedule runs, or integrate with other tools.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/rumble-creator-video-signal-monitor</code></p>
-    <a class="cta" href="https://apify.com/trovevault/rumble-creator-video-signal-monitor?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=rumble-creator-video-signal-monitor" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-rumble-creator-video-signal-monitor": {
-      "url": "https://mcp.apify.com/?actors=trovevault/rumble-creator-video-signal-monitor"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~rumble-creator-video-signal-monitor/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Sales Ops &amp; Revenue Intelligence</nav>
+<main>
+<section class="card">
+<h1>Track Rumble creators and videos</h1>
+<p>Monitors Rumble creators, videos, views, followers, rankings, and momentum signals. Export data, run via API, schedule runs, or integrate with other tools.</p>
+<p>Rumble Creator &amp; Video Signal Monitor runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/rumble-creator-video-signal-monitor?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=rumble-creator-video-signal-monitor" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Find a topic people like</h3>
+<p>You make woodworking videos. You film first and hope later. Film your take on the top topic.</p>
+<h3>Choose the right length</h3>
+<p>You edit videos for clients. Everyone has a different opinion. Test a length that works for others.</p>
+<h3>Find videos worth watching first</h3>
+<p>You sell tools to woodworkers. There’s no time to watch them all. Watch the top ones, then decide.</p>
+<h3>Judge a video in ten seconds</h3>
+<p>You’re new to video marketing. Views don’t tell you the whole story. Look at all four scores.</p>
+<h3>Decide what to update</h3>
+<p>You have an old video channel. You don’t know if old topics still work. Remake the topic at the top.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Which woodworking videos get the most views on Rumble?</li>
+<li>How long are the most watched woodworking videos?</li>
+<li>Which woodworking videos have the best engagement?</li>
+<li>How good is this woodworking video for our topic?</li>
+<li>Which woodworking videos on Rumble still have momentum?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Video</td><td><code>videoTitle</code></td></tr>
+<tr><td>Views</td><td><code>views</code></td></tr>
+<tr><td>Length</td><td><code>durationText</code></td></tr>
+<tr><td>Published</td><td><code>publishedText</code></td></tr>
+<tr><td>Comments</td><td><code>commentCount</code></td></tr>
+<tr><td>Search</td><td><code>query</code></td></tr>
+<tr><td>Engagement</td><td><code>engagementScore</code></td></tr>
+<tr><td>Relevance</td><td><code>influencerRelevanceScore</code></td></tr>
+<tr><td>Momentum</td><td><code>momentumScore</code></td></tr>
+<tr><td>Recency</td><td><code>recencyScore</code></td></tr>
+<tr><td>Followers</td><td><code>followers</code></td></tr>
+<tr><td>Type</td><td><code>entityType</code></td></tr>
+<tr><td>Rank</td><td><code>rank</code></td></tr>
+<tr><td>Channel</td><td><code>channelName</code></td></tr>
+<tr><td>Verified</td><td><code>verified</code></td></tr>
+<tr><td>Description</td><td><code>videoDescription</code></td></tr>
+<tr><td>Published At</td><td><code>publishedAtApprox</code></td></tr>
+<tr><td>Matched Terms</td><td><code>matchedTerms</code></td></tr>
+<tr><td>Warnings</td><td><code>warnings</code></td></tr>
+<tr><td>Channel URL</td><td><code>channelUrl</code></td></tr>
+<tr><td>Video URL</td><td><code>videoUrl</code></td></tr>
+<tr><td>Evidence</td><td><code>sourcePageUrl</code></td></tr>
+<tr><td>Scraped At</td><td><code>scrapedAt</code></td></tr>
+<tr><td>Run ID</td><td><code>runId</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Get videos that match your topic <span class="muted">(every day)</span></li>
+<li>Follow videos with tips and tricks <span class="muted">(every day)</span></li>
+<li>Find videos people comment on <span class="muted">(every day)</span></li>
+<li>Find videos made for beginners <span class="muted">(every day)</span></li>
+<li>Discover smaller channels in your topic <span class="muted">(every day)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+<li>Channel or Video: $10.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~rumble-creator-video-signal-monitor/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -60,48 +121,39 @@
   &quot;lookbackDays&quot;: 14,
   &quot;maxResults&quot;: 1
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>channelUrls</code></td>
-        <td>array</td>
-        <td>Rumble channel URLs to inspect. Use this when you already know the creators or publishers you want to monitor. Some channel pages may require stronger proxy settings than search pages.</td>
-      </tr>
-<tr>
-        <td><code>queries</code></td>
-        <td>array</td>
-        <td>Keywords, creator names, brand terms, or topics to search on Rumble. Use this for influencer discovery, brand monitoring, or emerging-topic tracking.</td>
-      </tr>
-<tr>
-        <td><code>lookbackDays</code></td>
-        <td>integer</td>
-        <td>Number of recent days to treat as current activity when scoring video momentum. Older public videos may still be returned, but they receive lower recency scores.</td>
-      </tr>
-<tr>
-        <td><code>maxResults</code></td>
-        <td>integer</td>
-        <td>Maximum enriched video or search-result rows to return per channel or query. The actor may inspect extra candidates and suppress blocked detail pages so the final dataset stays clean.</td>
-      </tr>
-<tr>
-        <td><code>proxyConfiguration</code></td>
-        <td>object</td>
-        <td>Proxy settings for Rumble page requests. Residential Apify Proxy is recommended for cloud runs because Rumble may return HTTP 403 to datacenter traffic.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>ID of an existing Apify dataset to append results to, in addition to the default run dataset. Use this for long-lived creator monitoring tables.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>External run, campaign, or workflow ID to copy into each dataset row for downstream pipeline matching.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>channelUrls</code></td><td>array</td><td>Rumble channel URLs to inspect. Use this when you already know the creators or publishers you want to monitor. Some channel pages may require stronger proxy settings than search pages.</td></tr>
+<tr><td><code>queries</code></td><td>array</td><td>Keywords, creator names, brand terms, or topics to search on Rumble. Use this for influencer discovery, brand monitoring, or emerging-topic tracking.</td></tr>
+<tr><td><code>lookbackDays</code></td><td>integer</td><td>Number of recent days to treat as current activity when scoring video momentum. Older public videos may still be returned, but they receive lower recency scores.</td></tr>
+<tr><td><code>maxResults</code></td><td>integer</td><td>Maximum enriched video or search-result rows to return per channel or query. The actor may inspect extra candidates and suppress blocked detail pages so the final dataset stays clean.</td></tr>
+<tr><td><code>proxyConfiguration</code></td><td>object</td><td>Proxy settings for Rumble page requests. Residential Apify Proxy is recommended for cloud runs because Rumble may return HTTP 403 to datacenter traffic.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/rumble-creator-video-signal-monitor</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/sales-revops/rumble-creator-video-signal-monitor" rel="noopener">Track Rumble creators and videos with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/sales-revops/rumble-creator-video-signal-monitor" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/rumble-creator-video-signal-monitor" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../us-ev-charger-area-monitor/">Find EV charging stations in any US area</a></li>
+<li><a href="../vinted-scraper-monitor/">Scrape Vinted listings and find new items</a></li>
+<li><a href="../academic-conference-cfp-monitor/">Track academic conference deadlines and calls for papers</a></li>
+<li><a href="../ecommerce-checkout-pixel-monitor/">Check that checkout and conversion pixels work</a></li>
+<li><a href="../multi-llm-geo-citation-monitor/">Track brand mentions in ChatGPT and other AI answers</a></li>
+<li><a href="../quarterly-earnings-monitor/">Track quarterly earnings reports</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

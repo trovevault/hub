@@ -1,56 +1,114 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Chess Opponent Analyzer — TroveVault Apify Actor</title>
-  <meta name="description" content="Analyzes a chess player&#39;s game history and opening repertoire from Lichess, Chess.com, or official tournaments. Extracts ECO statistics, opening trees, performa" />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/chess-opponent-analyzer/" />
-  <meta property="og:title" content="Chess Opponent Analyzer" />
-  <meta property="og:description" content="Analyzes a chess player&#39;s game history and opening repertoire from Lichess, Chess.com, or official tournaments. Extracts ECO statistics, opening trees, performa" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/chess-opponent-analyzer/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Chess Opponent Analyzer","applicationCategory":"Data Validation & Stateless ETL","operatingSystem":"Cloud / Apify","description":"Analyzes a chess player's game history and opening repertoire from Lichess, Chess.com, or official tournaments. Extracts ECO statistics, opening trees, performance metrics, recent trends, and surprise detections. Export to PGN or JSON.","url":"https://apify.com/trovevault/chess-opponent-analyzer?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=chess-opponent-analyzer","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Analyze a chess opponent&#39;s games and openings | TroveVault</title>
+<meta name="description" content="Analyzes a chess player&#39;s game history and opening repertoire from Lichess, Chess.com, or official tournaments." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/chess-opponent-analyzer/" />
+<meta property="og:title" content="Analyze a chess opponent&#39;s games and openings" />
+<meta property="og:description" content="Analyzes a chess player&#39;s game history and opening repertoire from Lichess, Chess.com, or official tournaments." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/chess-opponent-analyzer/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Chess Opponent Analyzer","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Analyzes a chess player's game history and opening repertoire from Lichess, Chess.com, or official tournaments. Extracts ECO statistics, opening trees, performance metrics, recent trends, and surprise detections. Export to PGN or JSON.","url":"https://trovevault.github.io/hub/actors/chess-opponent-analyzer/","sameAs":"https://apify.com/trovevault/chess-opponent-analyzer","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Chess Opponent Analyzer","item":"https://trovevault.github.io/hub/actors/chess-opponent-analyzer/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Data Validation &amp; Stateless ETL</div>
-  <div class="card">
-    <div>
-      <span class="badge">data-etl</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Chess Opponent Analyzer</h1>
-    <p>Analyzes a chess player&#39;s game history and opening repertoire from Lichess, Chess.com, or official tournaments. Extracts ECO statistics, opening trees, performance metrics, recent trends, and surprise detections. Export to PGN or JSON.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/chess-opponent-analyzer</code></p>
-    <a class="cta" href="https://apify.com/trovevault/chess-opponent-analyzer?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=chess-opponent-analyzer" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-chess-opponent-analyzer": {
-      "url": "https://mcp.apify.com/?actors=trovevault/chess-opponent-analyzer"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~chess-opponent-analyzer/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Data Validation &amp; Stateless ETL</nav>
+<main>
+<section class="card">
+<h1>Analyze a chess opponent&#39;s games and openings</h1>
+<p>Analyzes a chess player&#39;s game history and opening repertoire from Lichess, Chess.com, or official tournaments. Extracts ECO statistics, opening trees, performance metrics, recent trends, and surprise detections. Export to PGN or JSON.</p>
+<p>Chess Opponent Analyzer runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/chess-opponent-analyzer?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=chess-opponent-analyzer" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Prepare for your next opponent</h3>
+<p>You play in chess tournaments. Hundreds of games, one by one. Study the first moves they really play.</p>
+<h3>Pick a defense for your student</h3>
+<p>You’re a chess coach. Books list hundreds of defenses. Start from what a champion plays.</p>
+<h3>Find an opening worth a video</h3>
+<p>You make chess videos. Everyone covers the same five. Show one that wins real games.</p>
+<h3>Pick grandmasters to invite</h3>
+<p>You organize online tournaments. Fans want players who are active. Invite those who play and win online.</p>
+<h3>Learn one reply, and learn it well</h3>
+<p>You’re learning chess. Too many openings to memorize. Learn one move first.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>What does DrNykterstein play on move one with White?</li>
+<li>How does DrNykterstein answer 1. e4?</li>
+<li>Which openings give DrNykterstein the most wins with White?</li>
+<li>Compare the last 300 Lichess games of these grandmasters.</li>
+<li>What does alireza2003 play against 1. d4?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Account</td><td><code>player</code></td></tr>
+<tr><td>Games read</td><td><code>gamesAnalyzed</code></td></tr>
+<tr><td>Games with White</td><td><code>white.games</code></td></tr>
+<tr><td>Started 1. e4</td><td><code>white.firstMoves.e4.games</code></td></tr>
+<tr><td>Started 1. d4</td><td><code>white.firstMoves.d4.games</code></td></tr>
+<tr><td>Started 1. Nf3</td><td><code>white.firstMoves.Nf3.games</code></td></tr>
+<tr><td>Games with Black</td><td><code>black.games</code></td></tr>
+<tr><td>Sicilian</td><td><code>black.firstMoves.vs1e4.c5.games</code></td></tr>
+<tr><td>Caro-Kann</td><td><code>black.firstMoves.vs1e4.c6.games</code></td></tr>
+<tr><td>King’s pawn</td><td><code>black.firstMoves.vs1e4.e5.games</code></td></tr>
+<tr><td>Modern</td><td><code>black.firstMoves.vs1e4.g6.games</code></td></tr>
+<tr><td>Wins</td><td><code>summary.wins</code></td></tr>
+<tr><td>Draws</td><td><code>summary.draws</code></td></tr>
+<tr><td>Wins with White</td><td><code>white.summary.wins</code></td></tr>
+<tr><td>Wins with Black</td><td><code>black.summary.wins</code></td></tr>
+<tr><td>Bullet games</td><td><code>performanceByTimeControl.bullet.games</code></td></tr>
+<tr><td>Blitz games</td><td><code>performanceByTimeControl.blitz.games</code></td></tr>
+<tr><td>1. d4 Nf6</td><td><code>black.firstMoves.vs1d4.Nf6.games</code></td></tr>
+<tr><td>1. d4 g6</td><td><code>black.firstMoves.vs1d4.g6.games</code></td></tr>
+<tr><td>1. d4 d5</td><td><code>black.firstMoves.vs1d4.d5.games</code></td></tr>
+<tr><td>Analyzed At</td><td><code>scrapedAt</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Check how often a player opens with 1. d4 <span class="muted">(every week)</span></li>
+<li>See if an opponent plays the Sicilian <span class="muted">(every week)</span></li>
+<li>Get a fresh report on a player every week <span class="muted">(every week)</span></li>
+<li>Follow how many games a player wins online <span class="muted">(every week)</span></li>
+<li>Check a player’s favorite reply to 1. d4 <span class="muted">(every week)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Opening: $5.00 per 1,000</li>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~chess-opponent-analyzer/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -58,73 +116,47 @@
   &quot;dateFrom&quot;: &quot;&quot;,
   &quot;dateTo&quot;: &quot;&quot;
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>lichessUsername</code></td>
-        <td>string</td>
-        <td>The Lichess username of the player to analyze. The actor fetches all available rated games for this player and builds a full opening repertoire analysis. Example: &#39;DrNykterstein&#39; (Magnus Carlsen) or &#39;nihalsarin&#39; (Nihal Sarin). Case-insensitive. Required when platform is &#39;lichess&#39; or &#39;all&#39;.</td>
-      </tr>
-<tr>
-        <td><code>chesscomUsername</code></td>
-        <td>string</td>
-        <td>The Chess.com username of the player to analyze. The actor fetches games from the Chess.com public API. Example: &#39;MagnusCarlsen&#39; or &#39;Hikaru&#39;. Required when platform is &#39;chesscom&#39; or &#39;all&#39;. Chess.com usernames are case-insensitive.</td>
-      </tr>
-<tr>
-        <td><code>platform</code></td>
-        <td>string</td>
-        <td>Which platform(s) to fetch games from. &#39;lichess&#39; uses the free Lichess API (no token required). &#39;chesscom&#39; uses the public Chess.com API. &#39;all&#39; fetches from both and merges results. Recommendation: start with &#39;lichess&#39; -- it has the best API and includes many official events.</td>
-      </tr>
-<tr>
-        <td><code>dateFrom</code></td>
-        <td>string</td>
-        <td>Start of the date range to fetch games from, in ISO format (YYYY-MM-DD). Example: &#39;2024-01-01&#39;. Leave empty to fetch from the beginning of the player&#39;s history. Combine with dateTo to focus on a specific tournament preparation window, e.g. last 6 months.</td>
-      </tr>
-<tr>
-        <td><code>dateTo</code></td>
-        <td>string</td>
-        <td>End of the date range to fetch games from, in ISO format (YYYY-MM-DD). Example: &#39;2024-12-31&#39;. Leave empty to fetch up to today. Useful for studying a player&#39;s form before a specific event.</td>
-      </tr>
-<tr>
-        <td><code>timeControls</code></td>
-        <td>array</td>
-        <td>Which time controls to include. Select multiple to compare repertoire differences across speeds. Recommendation: use &#39;classical&#39; or &#39;rapid&#39; for serious tournament preparation -- blitz/bullet repertoires often differ significantly from classical play.</td>
-      </tr>
-<tr>
-        <td><code>rated</code></td>
-        <td>string</td>
-        <td>Whether to include rated games, casual games, or both. Recommendation: use &#39;rated&#39; -- rated games reflect a player&#39;s real preparation and effort. Casual games may include experiments or intentional losses.</td>
-      </tr>
-<tr>
-        <td><code>color</code></td>
-        <td>string</td>
-        <td>Whether to analyze games where the target player had white, black, or both colors. Use &#39;both&#39; for a full repertoire overview. Use &#39;white&#39; or &#39;black&#39; to study a specific color in depth -- e.g. to answer &#39;what does he play against 1.e4?&#39;</td>
-      </tr>
-<tr>
-        <td><code>minOpponentRating</code></td>
-        <td>integer</td>
-        <td>Only include games where the opponent&#39;s rating is at or above this value. Example: 2400 filters out games vs club players and focuses on elite-level games. Set to 0 to include all games. For professional preparation, 2300-2500 is a reasonable threshold.</td>
-      </tr>
-<tr>
-        <td><code>maxGames</code></td>
-        <td>integer</td>
-        <td>Maximum number of games to fetch and analyze. Higher values give more statistically significant opening frequencies but take longer and cost more. Recommendation: 200-500 for most players. Use 1000+ only for players with very large game libraries or rare openings.</td>
-      </tr>
-<tr>
-        <td><code>openingTreeDepth</code></td>
-        <td>integer</td>
-        <td>How many half-moves (plies) to include in the opening tree. 12 plies = 6 full moves, which covers most opening theory. Higher values reveal deeper preparation but produce larger output. Recommendation: 12 for general study, 20-24 for specific line preparation.</td>
-      </tr>
-<tr>
-        <td><code>exportPgn</code></td>
-        <td>boolean</td>
-        <td>If enabled, saves all fetched games as a single PGN file to the actor&#39;s key-value store. The download URL is included in the output as &#39;pgnExport&#39;. Use this to load games directly into Chessbase, Stockfish, or any PGN viewer for deep analysis.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>lichessUsername</code></td><td>string</td><td>The Lichess username of the player to analyze. The actor fetches all available rated games for this player and builds a full opening repertoire analysis. Example: &#39;DrNykterstein&#39; (Magnus Carlsen) or &#39;nihalsarin&#39; (Nihal Sarin). Case-insensitive.</td></tr>
+<tr><td><code>chesscomUsername</code></td><td>string</td><td>The Chess.com username of the player to analyze. The actor fetches games from the Chess.com public API. Example: &#39;MagnusCarlsen&#39; or &#39;Hikaru&#39;. Required when platform is &#39;chesscom&#39; or &#39;all&#39;. Chess.com usernames are case-insensitive.</td></tr>
+<tr><td><code>platform</code></td><td>string</td><td>Which platform(s) to fetch games from. &#39;lichess&#39; uses the free Lichess API (no token required). &#39;chesscom&#39; uses the public Chess.com API. &#39;all&#39; fetches from both and merges results.</td></tr>
+<tr><td><code>dateFrom</code></td><td>string</td><td>Start of the date range to fetch games from, in ISO format (YYYY-MM-DD). Example: &#39;2024-01-01&#39;. Leave empty to fetch from the beginning of the player&#39;s history. Combine with dateTo to focus on a specific tournament preparation window, e.g. last 6 months.</td></tr>
+<tr><td><code>dateTo</code></td><td>string</td><td>End of the date range to fetch games from, in ISO format (YYYY-MM-DD). Example: &#39;2024-12-31&#39;. Leave empty to fetch up to today. Useful for studying a player&#39;s form before a specific event.</td></tr>
+<tr><td><code>timeControls</code></td><td>array</td><td>Which time controls to include. Select multiple to compare repertoire differences across speeds. Recommendation: use &#39;classical&#39; or &#39;rapid&#39; for serious tournament preparation -- blitz/bullet repertoires often differ significantly from classical play.</td></tr>
+<tr><td><code>rated</code></td><td>string</td><td>Whether to include rated games, casual games, or both. Recommendation: use &#39;rated&#39; -- rated games reflect a player&#39;s real preparation and effort. Casual games may include experiments or intentional losses.</td></tr>
+<tr><td><code>color</code></td><td>string</td><td>Whether to analyze games where the target player had white, black, or both colors. Use &#39;both&#39; for a full repertoire overview. Use &#39;white&#39; or &#39;black&#39; to study a specific color in depth -- e.g. to answer &#39;what does he play against 1.e4?&#39;</td></tr>
+<tr><td><code>minOpponentRating</code></td><td>integer</td><td>Only include games where the opponent&#39;s rating is at or above this value. Example: 2400 filters out games vs club players and focuses on elite-level games. Set to 0 to include all games. For professional preparation, 2300-2500 is a reasonable threshold.</td></tr>
+<tr><td><code>maxGames</code></td><td>integer</td><td>Maximum number of games to fetch and analyze. Higher values give more statistically significant opening frequencies but take longer and cost more. Recommendation: 200-500 for most players.</td></tr>
+<tr><td><code>openingTreeDepth</code></td><td>integer</td><td>How many half-moves (plies) to include in the opening tree. 12 plies = 6 full moves, which covers most opening theory. Higher values reveal deeper preparation but produce larger output. Recommendation: 12 for general study, 20-24 for specific line preparation.</td></tr>
+<tr><td><code>exportPgn</code></td><td>boolean</td><td>If enabled, saves all fetched games as a single PGN file to the actor&#39;s key-value store. The download URL is included in the output as &#39;pgnExport&#39;. Use this to load games directly into Chessbase, Stockfish, or any PGN viewer for deep analysis.</td></tr>
+<tr><td><code>lichessApiToken</code></td><td>string</td><td>Optional Lichess personal API token. Without a token, Lichess allows ~20 requests/second. With a token, rate limits are higher and you can access private game data. Generate a token at lichess.org/account/oauth/token. Scopes needed: none for public games.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/chess-opponent-analyzer</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/data-etl/chess-opponent-analyzer" rel="noopener">Analyze a chess opponent&#39;s games and openings with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/data-etl/chess-opponent-analyzer" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/chess-opponent-analyzer" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../chess-ratings-aggregator/">Compare chess player ratings across platforms</a></li>
+<li><a href="../pokemon-card-price-analyzer/">Check Pokémon card prices</a></li>
+<li><a href="../remote-work-hub-market-analyzer/">Compare cities for remote work and coworking</a></li>
+<li><a href="../club-world-cup-results-tables/">Get Club World Cup results and tables</a></li>
+<li><a href="../copa-america-results-tables/">Get Copa America results and tables</a></li>
+<li><a href="../copa-libertadores-results-tables/">Get Copa Libertadores results and tables</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

@@ -1,83 +1,139 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Job Description Bias And Risk Auditor — TroveVault Apify Actor</title>
-  <meta name="description" content="Audits job descriptions for bias, pay transparency, location clarity, legal-risk signals, rewrites, and evidence. Export data, run via API, schedule and monitor" />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/jd-bias-compliance-risk-auditor/" />
-  <meta property="og:title" content="Job Description Bias And Risk Auditor" />
-  <meta property="og:description" content="Audits job descriptions for bias, pay transparency, location clarity, legal-risk signals, rewrites, and evidence. Export data, run via API, schedule and monitor" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/jd-bias-compliance-risk-auditor/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Job Description Bias And Risk Auditor","applicationCategory":"RegTech, Legal & EU Compliance","operatingSystem":"Cloud / Apify","description":"Audits job descriptions for bias, pay transparency, location clarity, legal-risk signals, rewrites, and evidence. Export data, run via API, schedule and monitor runs, or integrate with other tools.","url":"https://apify.com/trovevault/jd-bias-compliance-risk-auditor?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=jd-bias-compliance-risk-auditor","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Check job descriptions for biased language | TroveVault</title>
+<meta name="description" content="Audits job descriptions for bias, pay transparency, location clarity, legal-risk signals, rewrites, and evidence." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/jd-bias-compliance-risk-auditor/" />
+<meta property="og:title" content="Check job descriptions for biased language" />
+<meta property="og:description" content="Audits job descriptions for bias, pay transparency, location clarity, legal-risk signals, rewrites, and evidence." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/jd-bias-compliance-risk-auditor/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Job Description Bias And Risk Auditor","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Audits job descriptions for bias, pay transparency, location clarity, legal-risk signals, rewrites, and evidence. Export data, run via API, schedule and monitor runs, or integrate with other tools.","url":"https://trovevault.github.io/hub/actors/jd-bias-compliance-risk-auditor/","sameAs":"https://apify.com/trovevault/jd-bias-compliance-risk-auditor","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Job Description Bias And Risk Auditor","item":"https://trovevault.github.io/hub/actors/jd-bias-compliance-risk-auditor/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / RegTech, Legal &amp; EU Compliance</div>
-  <div class="card">
-    <div>
-      <span class="badge">regtech-compliance</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Job Description Bias And Risk Auditor</h1>
-    <p>Audits job descriptions for bias, pay transparency, location clarity, legal-risk signals, rewrites, and evidence. Export data, run via API, schedule and monitor runs, or integrate with other tools.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/jd-bias-compliance-risk-auditor</code></p>
-    <a class="cta" href="https://apify.com/trovevault/jd-bias-compliance-risk-auditor?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=jd-bias-compliance-risk-auditor" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-jd-bias-compliance-risk-auditor": {
-      "url": "https://mcp.apify.com/?actors=trovevault/jd-bias-compliance-risk-auditor"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~jd-bias-compliance-risk-auditor/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / RegTech, Legal &amp; EU Compliance</nav>
+<main>
+<section class="card">
+<h1>Check job descriptions for biased language</h1>
+<p>Audits job descriptions for bias, pay transparency, location clarity, legal-risk signals, rewrites, and evidence. Export data, run via API, schedule and monitor runs, or integrate with other tools.</p>
+<p>Job Description Bias And Risk Auditor runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/jd-bias-compliance-risk-auditor?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=jd-bias-compliance-risk-auditor" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Write an ad people want to answer</h3>
+<p>You hire for a small team. You reuse the ad from five years ago. Fix the wording, then publish.</p>
+<h3>Reach more good candidates</h3>
+<p>You write job ads all day. You don’t see your own habits. Swap the words, keep the job.</p>
+<h3>Get fewer emails about basics</h3>
+<p>You answer questions from candidates. Everyone asks the same three things. Put the answers in the ad.</p>
+<h3>Know what to fix, and in what order</h3>
+<p>You run a restaurant and hire yourself. You’re a cook, not a recruiter. Do the tips from top to bottom.</p>
+<h3>Read the right draft first</h3>
+<p>You review job ads for a big company. Fifteen drafts, one afternoon. Start with the highest score.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Check these job ads, and suggest better wording.</li>
+<li>Which phrases in these job ads could put people off?</li>
+<li>What’s missing from these job ads?</li>
+<li>Give me a short to-do list for each job ad.</li>
+<li>Which of these job ads should I review first?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Job ad</td><td><code>jobTitle</code></td></tr>
+<tr><td>Review score</td><td><code>overallRiskScore</code></td></tr>
+<tr><td>First tip</td><td><code>recommendedActions.0</code></td></tr>
+<tr><td>Second tip</td><td><code>recommendedActions.1</code></td></tr>
+<tr><td>Finding</td><td><code>clarityFindings.0.issue</code></td></tr>
+<tr><td>Checked on</td><td><code>checkedAt</code></td></tr>
+<tr><td>Finding</td><td><code>biasFindings.0.issue</code></td></tr>
+<tr><td>Second finding</td><td><code>biasFindings.1.issue</code></td></tr>
+<tr><td>Another one</td><td><code>clarityFindings.1.issue</code></td></tr>
+<tr><td>Tip 3</td><td><code>recommendedActions.2</code></td></tr>
+<tr><td>Risk</td><td><code>riskLevel</code></td></tr>
+<tr><td>Actions</td><td><code>recommendedActions</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Check draft job ads before they go out <span class="muted">(every day)</span></li>
+<li>Catch wording that puts people off <span class="muted">(every day)</span></li>
+<li>Find ads with an unclear location <span class="muted">(every day)</span></li>
+<li>Send a to-do list for each draft ad <span class="muted">(every day)</span></li>
+<li>Send ads with a high score to a person <span class="muted">(every day)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+<li>Job description: $2.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~jd-bias-compliance-risk-auditor/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
   &quot;jobDescription&quot;: &quot;Senior Growth Rockstar\n\nWe are looking for a young and energetic digital native to join our fast-paced team in London. The ideal candidate is a native English speaker who can work long hours under pressure, travel at short notice, and thrive in a work-hard-play-hard culture. Must have 10+ years of SaaS experience and be able to lift office equipment when needed. Competitive salary. Remote friendly.&quot;
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>jobDescription</code> <span class="badge">required</span></td>
-        <td>string</td>
-        <td>Paste the full public or draft job description, including title, location, compensation, requirements, responsibilities, and benefits when available. The actor returns findings, evidence, and rewrite suggestions for this JD.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>ID of an existing Apify dataset to append audit results to, in addition to the default run dataset. Use this for recurring recruiting, job-board, or HR review pipelines. Leave blank to write only to the default run dataset.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>ID of an upstream audit, client job, or scheduled workflow to associate with results. The actor copies this value into output rows so external systems can connect findings to their own pipeline. Leave blank for standalone runs.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>jobDescription</code> <span class="badge">required</span></td><td>string</td><td>Paste the full public or draft job description, including title, location, compensation, requirements, responsibilities, and benefits when available. The actor returns findings, evidence, and rewrite suggestions for this JD.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/jd-bias-compliance-risk-auditor</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/regtech-compliance/jd-bias-compliance-risk-auditor" rel="noopener">Check job descriptions for biased language with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/regtech-compliance/jd-bias-compliance-risk-auditor" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/jd-bias-compliance-risk-auditor" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../mcp-server-risk-auditor/">Audit MCP servers for security risks</a></li>
+<li><a href="../ecommerce-migration-risk-auditor/">Audit an online store before a platform migration</a></li>
+<li><a href="../ai-commerce-agent-readiness-auditor/">Check if an online store is ready for AI shopping agents</a></li>
+<li><a href="../eu-withdrawal-button-auditor/">Check online stores for the EU withdrawal button</a></li>
+<li><a href="../geo-ai-readiness-auditor/">Audit a website for AI search visibility</a></li>
+<li><a href="../product-scam-risk-checker/">Check if an online store is a scam</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

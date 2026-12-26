@@ -1,56 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Product Price History &amp; Deal Quality Scorer — TroveVault Apify Actor</title>
-  <meta name="description" content="Track marketplaces and storefront product pages, build price history, detect fake discounts, and score whether deals are real, weak, or inflated." />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/deal-quality-scorer/" />
-  <meta property="og:title" content="Product Price History &amp; Deal Quality Scorer" />
-  <meta property="og:description" content="Track marketplaces and storefront product pages, build price history, detect fake discounts, and score whether deals are real, weak, or inflated." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/deal-quality-scorer/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Product Price History & Deal Quality Scorer","applicationCategory":"E-Commerce Ops, Catalog & Margin","operatingSystem":"Cloud / Apify","description":"Track marketplaces and storefront product pages, build price history, detect fake discounts, and score whether deals are real, weak, or inflated.","url":"https://apify.com/trovevault/deal-quality-scorer?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=deal-quality-scorer","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Check product price history and score deals | TroveVault</title>
+<meta name="description" content="Track marketplaces and storefront product pages, build price history, detect fake discounts, and score whether deals are real, weak, or inflated." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/deal-quality-scorer/" />
+<meta property="og:title" content="Check product price history and score deals" />
+<meta property="og:description" content="Track marketplaces and storefront product pages, build price history, detect fake discounts, and score whether deals are real, weak, or inflated." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/deal-quality-scorer/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Product Price History & Deal Quality Scorer","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Track marketplaces and storefront product pages, build price history, detect fake discounts, and score whether deals are real, weak, or inflated.","url":"https://trovevault.github.io/hub/actors/deal-quality-scorer/","sameAs":"https://apify.com/trovevault/deal-quality-scorer","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Product Price History & Deal Quality Scorer","item":"https://trovevault.github.io/hub/actors/deal-quality-scorer/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / E-Commerce Ops, Catalog &amp; Margin</div>
-  <div class="card">
-    <div>
-      <span class="badge">ecommerce-ops</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Product Price History &amp; Deal Quality Scorer</h1>
-    <p>Track marketplaces and storefront product pages, build price history, detect fake discounts, and score whether deals are real, weak, or inflated.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/deal-quality-scorer</code></p>
-    <a class="cta" href="https://apify.com/trovevault/deal-quality-scorer?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=deal-quality-scorer" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-deal-quality-scorer": {
-      "url": "https://mcp.apify.com/?actors=trovevault/deal-quality-scorer"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~deal-quality-scorer/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / E-Commerce Ops, Catalog &amp; Margin</nav>
+<main>
+<section class="card">
+<h1>Check product price history and score deals</h1>
+<p>Track marketplaces and storefront product pages, build price history, detect fake discounts, and score whether deals are real, weak, or inflated.</p>
+<p>Product Price History &amp; Deal Quality Scorer runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/deal-quality-scorer?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=deal-quality-scorer" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Show the markdown for each one</h3>
+<p>You collect gift ideas for a blog. You do the math on your phone. Paste the links, get the percent.</p>
+<h3>Think in dollars, not in percent</h3>
+<p>You plan the family budget. A big percent can be a small amount. Look at dollars first.</p>
+<h3>Buy it at a good moment</h3>
+<p>You want a new jacket. You only see today’s price. Start a history, then decide.</p>
+<h3>Know when a price is a good one</h3>
+<p>You buy supplies for an office. You have nothing to compare it to. Start saving prices today.</p>
+<h3>Decide what to mark down</h3>
+<p>You run a small online store. You follow your gut feeling. Look at what other stores do.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>How big are the markdowns on these 12 products?</li>
+<li>How many dollars off are these products?</li>
+<li>What does this product cost, and what is its list price?</li>
+<li>Are these 12 products a good deal today?</li>
+<li>Which types of products on this list show a list price?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Product</td><td><code>title</code></td></tr>
+<tr><td>Markdown</td><td><code>discountVsClaimedPrice</code></td></tr>
+<tr><td>Price now</td><td><code>currentPrice</code></td></tr>
+<tr><td>List price</td><td><code>claimedReferencePrice</code></td></tr>
+<tr><td>Type</td><td><code>productType</code></td></tr>
+<tr><td>Difference</td><td><code>claimedSavingsAmount</code></td></tr>
+<tr><td>In stock</td><td><code>available</code></td></tr>
+<tr><td>Platform</td><td><code>platform</code></td></tr>
+<tr><td>Past prices saved</td><td><code>historyPointCount</code></td></tr>
+<tr><td>History window, days</td><td><code>historyWindowDays</code></td></tr>
+<tr><td>Input Label</td><td><code>inputLabel</code></td></tr>
+<tr><td>Product URL</td><td><code>productUrl</code></td></tr>
+<tr><td>Method</td><td><code>extractionMethod</code></td></tr>
+<tr><td>Price Source</td><td><code>priceSourceQuality</code></td></tr>
+<tr><td>Currency</td><td><code>currency</code></td></tr>
+<tr><td>Observed Savings</td><td><code>observedSavingsAmount</code></td></tr>
+<tr><td>Discount vs Typical</td><td><code>discountVsTypicalPrice</code></td></tr>
+<tr><td>History Maturity</td><td><code>historyMaturity</code></td></tr>
+<tr><td>Deal Score</td><td><code>dealQualityScore</code></td></tr>
+<tr><td>Deal Label</td><td><code>dealLabel</code></td></tr>
+<tr><td>Ref Integrity</td><td><code>referenceIntegrity</code></td></tr>
+<tr><td>Price Position</td><td><code>pricePosition</code></td></tr>
+<tr><td>Confidence</td><td><code>confidence</code></td></tr>
+<tr><td>Alert Worthy</td><td><code>alertWorthy</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Hear about markdowns of 30% or more <span class="muted">(every day)</span></li>
+<li>Get products with ten dollars off or more <span class="muted">(every day)</span></li>
+<li>Follow the clothes on your list <span class="muted">(every day)</span></li>
+<li>List products with no markdown today <span class="muted">(every week)</span></li>
+<li>Follow the accessories on your list <span class="muted">(every week)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+<li>Product: $2.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~deal-quality-scorer/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -63,73 +124,49 @@
     }
   ]
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>productUrls</code></td>
-        <td>array</td>
-        <td>One or more product page URLs to score. Use real product-detail-page URLs, not category or search pages. The actor supports major marketplaces, common storefront platforms, and generic product pages through structured data, platform-specific extractors, visible prices, and optional CSS selectors.</td>
-      </tr>
-<tr>
-        <td><code>historyDatasetName</code></td>
-        <td>string</td>
-        <td>Name of the shared dataset that stores price observations across runs. Keep the same value over time to turn one-off checks into a reusable price-history product.</td>
-      </tr>
-<tr>
-        <td><code>historyDatasetId</code></td>
-        <td>string</td>
-        <td>Existing dataset ID to use instead of the named history dataset. Best when another workflow already owns the history dataset for a client, category, or long-running monitor.</td>
-      </tr>
-<tr>
-        <td><code>historyLookbackDays</code></td>
-        <td>integer</td>
-        <td>Number of days of stored observations to use when scoring each deal. Use 90 for campaign monitoring or 365 for stronger fake-markup detection.</td>
-      </tr>
-<tr>
-        <td><code>minimumHistoryPoints</code></td>
-        <td>integer</td>
-        <td>Minimum number of prior observations before the actor treats a score as mature instead of provisional. Lower values make the actor faster to trust, but less conservative.</td>
-      </tr>
-<tr>
-        <td><code>dedupeWindowHours</code></td>
-        <td>integer</td>
-        <td>If the latest saved observation for a product has the same current price and claimed reference price within this many hours, the actor skips writing a duplicate history row. This keeps the history dataset clean and cheap.</td>
-      </tr>
-<tr>
-        <td><code>persistObservation</code></td>
-        <td>boolean</td>
-        <td>When enabled, each successful extraction is appended to the history dataset so future runs become smarter. Leave this on unless you only want a one-off QA run.</td>
-      </tr>
-<tr>
-        <td><code>includeHistorySnapshot</code></td>
-        <td>boolean</td>
-        <td>Include a compact array of recent observations in each output row. Useful for QA, dashboards, audit trails, and downstream interfaces.</td>
-      </tr>
-<tr>
-        <td><code>maxHistoryEntriesInOutput</code></td>
-        <td>integer</td>
-        <td>Maximum number of recent observations to include in the historySnapshot array when snapshots are enabled. Lower values keep outputs lighter.</td>
-      </tr>
-<tr>
-        <td><code>platformHint</code></td>
-        <td>string</td>
-        <td>Force a platform if you already know the storefront type. Leave this on auto for mixed or unknown URLs so the actor can choose the cheapest working path.</td>
-      </tr>
-<tr>
-        <td><code>enableHtmlFallback</code></td>
-        <td>boolean</td>
-        <td>If enabled, the actor falls back to HTML extraction using JSON-LD, meta tags, common price selectors, and optional custom selectors when platform-specific endpoints are unavailable.</td>
-      </tr>
-<tr>
-        <td><code>titleSelector</code></td>
-        <td>string</td>
-        <td>Optional CSS selector for product title extraction on generic or custom storefronts. You can provide multiple selectors separated by commas or new lines.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>productUrls</code></td><td>array</td><td>One or more product page URLs to score. Use real product-detail-page URLs, not category or search pages. The actor supports major marketplaces, common storefront platforms, and generic product pages through structured data, platform-specific extractors,...</td></tr>
+<tr><td><code>historyDatasetName</code></td><td>string</td><td>Name of the shared dataset that stores price observations across runs. Keep the same value over time to turn one-off checks into a reusable price-history product.</td></tr>
+<tr><td><code>historyDatasetId</code></td><td>string</td><td>Existing dataset ID to use instead of the named history dataset. Best when another workflow already owns the history dataset for a client, category, or long-running monitor.</td></tr>
+<tr><td><code>historyLookbackDays</code></td><td>integer</td><td>Number of days of stored observations to use when scoring each deal. Use 90 for campaign monitoring or 365 for stronger fake-markup detection.</td></tr>
+<tr><td><code>minimumHistoryPoints</code></td><td>integer</td><td>Minimum number of prior observations before the actor treats a score as mature instead of provisional. Lower values make the actor faster to trust, but less conservative.</td></tr>
+<tr><td><code>dedupeWindowHours</code></td><td>integer</td><td>If the latest saved observation for a product has the same current price and claimed reference price within this many hours, the actor skips writing a duplicate history row. This keeps the history dataset clean and cheap.</td></tr>
+<tr><td><code>persistObservation</code></td><td>boolean</td><td>When enabled, each successful extraction is appended to the history dataset so future runs become smarter. Leave this on unless you only want a one-off QA run.</td></tr>
+<tr><td><code>includeHistorySnapshot</code></td><td>boolean</td><td>Include a compact array of recent observations in each output row. Useful for QA, dashboards, audit trails, and downstream interfaces.</td></tr>
+<tr><td><code>maxHistoryEntriesInOutput</code></td><td>integer</td><td>Maximum number of recent observations to include in the historySnapshot array when snapshots are enabled. Lower values keep outputs lighter.</td></tr>
+<tr><td><code>platformHint</code></td><td>string</td><td>Force a platform if you already know the storefront type. Leave this on auto for mixed or unknown URLs so the actor can choose the cheapest working path.</td></tr>
+<tr><td><code>enableHtmlFallback</code></td><td>boolean</td><td>If enabled, the actor falls back to HTML extraction using JSON-LD, meta tags, common price selectors, and optional custom selectors when platform-specific endpoints are unavailable.</td></tr>
+<tr><td><code>titleSelector</code></td><td>string</td><td>Optional CSS selector for product title extraction on generic or custom storefronts. You can provide multiple selectors separated by commas or new lines.</td></tr>
+<tr><td><code>currentPriceSelector</code></td><td>string</td><td>Optional CSS selector for the current live price. Use this when a custom storefront shows the price in HTML but not in JSON-LD or common classes.</td></tr>
+<tr><td><code>regularPriceSelector</code></td><td>string</td><td>Optional CSS selector for the original, compare-at, list, or regular price. Use this to strengthen fake-markup detection on non-standard storefronts.</td></tr>
+<tr><td><code>currencySelector</code></td><td>string</td><td>Optional CSS selector for currency codes or symbols on custom storefronts when the actor cannot infer currency cleanly.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/deal-quality-scorer</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/ecommerce-ops/deal-quality-scorer" rel="noopener">Check product price history and score deals with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/ecommerce-ops/deal-quality-scorer" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/deal-quality-scorer" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../e-commerce-store-data-enricher/">Enrich a list of online stores with company data</a></li>
+<li><a href="../e-commerce-tech-stack-detector/">Detect the tech stack of online stores</a></li>
+<li><a href="../ecommerce-checkout-pixel-monitor/">Check that checkout and conversion pixels work</a></li>
+<li><a href="../ecommerce-migration-risk-auditor/">Audit an online store before a platform migration</a></li>
+<li><a href="../ecommerce-theme-detector/">Detect the theme of Shopify and other online stores</a></li>
+<li><a href="../hotel-stay-price-comparison/">Compare hotel prices for a stay</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

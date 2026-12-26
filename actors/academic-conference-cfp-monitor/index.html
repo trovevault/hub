@@ -1,56 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Academic Conference CFP &amp; Registration Monitor — TroveVault Apify Actor</title>
-  <meta name="description" content="Monitors conference names, CFP deadlines, registration dates, fees, and attendance mode from academic conference pages. Export data, run via API, schedule and m" />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/academic-conference-cfp-monitor/" />
-  <meta property="og:title" content="Academic Conference CFP &amp; Registration Monitor" />
-  <meta property="og:description" content="Monitors conference names, CFP deadlines, registration dates, fees, and attendance mode from academic conference pages. Export data, run via API, schedule and m" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/academic-conference-cfp-monitor/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Academic Conference CFP & Registration Monitor","applicationCategory":"Specialized Scrapers & Market Intelligence","operatingSystem":"Cloud / Apify","description":"Monitors conference names, CFP deadlines, registration dates, fees, and attendance mode from academic conference pages. Export data, run via API, schedule and monitor runs, or integrate with other tools.","url":"https://apify.com/trovevault/academic-conference-cfp-monitor?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=academic-conference-cfp-monitor","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Track academic conference deadlines and calls for papers | TroveVault</title>
+<meta name="description" content="Monitors conference names, CFP deadlines, registration dates, fees, and attendance mode from academic conference pages." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/academic-conference-cfp-monitor/" />
+<meta property="og:title" content="Track academic conference deadlines and calls for papers" />
+<meta property="og:description" content="Monitors conference names, CFP deadlines, registration dates, fees, and attendance mode from academic conference pages." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/academic-conference-cfp-monitor/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Academic Conference CFP & Registration Monitor","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Monitors conference names, CFP deadlines, registration dates, fees, and attendance mode from academic conference pages. Export data, run via API, schedule and monitor runs, or integrate with other tools.","url":"https://trovevault.github.io/hub/actors/academic-conference-cfp-monitor/","sameAs":"https://apify.com/trovevault/academic-conference-cfp-monitor","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Academic Conference CFP & Registration Monitor","item":"https://trovevault.github.io/hub/actors/academic-conference-cfp-monitor/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Specialized Scrapers &amp; Market Intelligence</div>
-  <div class="card">
-    <div>
-      <span class="badge">scrapers-intelligence</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Academic Conference CFP &amp; Registration Monitor</h1>
-    <p>Monitors conference names, CFP deadlines, registration dates, fees, and attendance mode from academic conference pages. Export data, run via API, schedule and monitor runs, or integrate with other tools.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/academic-conference-cfp-monitor</code></p>
-    <a class="cta" href="https://apify.com/trovevault/academic-conference-cfp-monitor?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=academic-conference-cfp-monitor" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-academic-conference-cfp-monitor": {
-      "url": "https://mcp.apify.com/?actors=trovevault/academic-conference-cfp-monitor"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~academic-conference-cfp-monitor/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Specialized Scrapers &amp; Market Intelligence</nav>
+<main>
+<section class="card">
+<h1>Track academic conference deadlines and calls for papers</h1>
+<p>Monitors conference names, CFP deadlines, registration dates, fees, and attendance mode from academic conference pages. Export data, run via API, schedule and monitor runs, or integrate with other tools.</p>
+<p>Academic Conference CFP &amp; Registration Monitor runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/academic-conference-cfp-monitor?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=academic-conference-cfp-monitor" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Find a track that fits your paper</h3>
+<p>You’re a PhD student. Every track has its own page and dates. Pick a track, then read its call.</p>
+<h3>Plan the travel budget</h3>
+<p>You run a university lab. Places and dates sit on different sites. Budget the trips early.</p>
+<h3>Spread the review work</h3>
+<p>You supervise PhD students. Deadlines land on the same day. Set your own dates before the rush.</p>
+<h3>Keep one shared calendar</h3>
+<p>You organize a research group. Dates are spread over many pages. Put every date in the calendar.</p>
+<h3>Know when an answer will come</h3>
+<p>You’re finishing a thesis. You wait for weeks without a date. Choose calls that fit your timeline.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Which computer science conferences have the most open tracks listed?</li>
+<li>Which cities host the next computer science conferences?</li>
+<li>On which days are most computer science papers due?</li>
+<li>Which dates should I track for upcoming conferences?</li>
+<li>Which conference tracks say when reviewers will answer?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Conference</td><td><code>conferenceName</code></td></tr>
+<tr><td>Track</td><td><code>trackName</code></td></tr>
+<tr><td>Papers due</td><td><code>submissionDeadline</code></td></tr>
+<tr><td>City</td><td><code>city</code></td></tr>
+<tr><td>Country</td><td><code>country</code></td></tr>
+<tr><td>Starts</td><td><code>conferenceStartDate</code></td></tr>
+<tr><td>Attendance</td><td><code>attendanceMode</code></td></tr>
+<tr><td>Ends</td><td><code>conferenceEndDate</code></td></tr>
+<tr><td>Abstract due</td><td><code>abstractDeadline</code></td></tr>
+<tr><td>Answer by</td><td><code>notificationDate</code></td></tr>
+<tr><td>Final version</td><td><code>cameraReadyDate</code></td></tr>
+<tr><td>Registration open</td><td><code>registrationOpen</code></td></tr>
+<tr><td>Entity Type</td><td><code>entityType</code></td></tr>
+<tr><td>Parent Conference</td><td><code>parentConferenceName</code></td></tr>
+<tr><td>Registration</td><td><code>registrationDeadline</code></td></tr>
+<tr><td>Registration Page</td><td><code>registrationPageAvailable</code></td></tr>
+<tr><td>Early Bird</td><td><code>earlyBirdDeadline</code></td></tr>
+<tr><td>Early Fee</td><td><code>earlyBirdFee</code></td></tr>
+<tr><td>Regular Fee</td><td><code>regularFee</code></td></tr>
+<tr><td>Late Fee</td><td><code>lateFee</code></td></tr>
+<tr><td>Fee Scope</td><td><code>feeScope</code></td></tr>
+<tr><td>Currency</td><td><code>currency</code></td></tr>
+<tr><td>Official</td><td><code>officialUrl</code></td></tr>
+<tr><td>Source URL</td><td><code>url</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Get a weekly list of workshop calls <span class="muted">(every week)</span></li>
+<li>List the conferences in one country <span class="muted">(every week)</span></li>
+<li>Find calls with a separate abstract deadline <span class="muted">(every day)</span></li>
+<li>Know when reviewers will answer <span class="muted">(every week)</span></li>
+<li>See when registration opens <span class="muted">(every day)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+<li>Conference: $1.50 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~academic-conference-cfp-monitor/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -58,73 +119,48 @@
     &quot;curated-upcoming-deadlines&quot;
   ]
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>sourceBundles</code></td>
-        <td>array</td>
-        <td>Recommended built-in conference source bundles maintained by the actor. Use these first if you want the actor itself to discover conferences. `curated-upcoming-deadlines` favors higher-signal upcoming deadline pages. `broad-discovery` adds WikiCFP for wider but noisier coverage.</td>
-      </tr>
-<tr>
-        <td><code>sourcePresets</code></td>
-        <td>array</td>
-        <td>Advanced override for individual source presets. Most users should use `sourceBundles` instead. Use this only when you want to force a specific built-in source such as Researchr, OpenResearch, or WikiCFP.</td>
-      </tr>
-<tr>
-        <td><code>startUrls</code></td>
-        <td>array</td>
-        <td>Advanced custom URLs to inspect in addition to built-in bundles. Use this when you want to target a specific conference page, CFP page, or registration page that is not already covered by the actor&#39;s built-in sources.</td>
-      </tr>
-<tr>
-        <td><code>followConferenceLinks</code></td>
-        <td>boolean</td>
-        <td>When enabled, the actor follows links from listing pages to conference detail pages and tries to enrich each row with additional dates, links, and registration fields. This improves coverage on Researchr and WikiCFP, but increases request volume and run time.</td>
-      </tr>
-<tr>
-        <td><code>keywords</code></td>
-        <td>array</td>
-        <td>Optional keyword list used to keep only conferences whose name, organizer, summary, location, or URL matches one of the terms. Use this to focus on a field such as machine learning, HCI, or software engineering.</td>
-      </tr>
-<tr>
-        <td><code>countries</code></td>
-        <td>array</td>
-        <td>Optional list of countries or regions used to keep only conferences that match the extracted country or location text. Use values such as Portugal, Germany, Europe, or Asia-Pacific.</td>
-      </tr>
-<tr>
-        <td><code>dateFrom</code></td>
-        <td>string</td>
-        <td>Optional lower bound in `YYYY-MM-DD` format. The actor keeps conferences that have at least one relevant date on or after this value, including submission deadlines, notification dates, registration dates, or conference dates.</td>
-      </tr>
-<tr>
-        <td><code>dateTo</code></td>
-        <td>string</td>
-        <td>Optional upper bound in `YYYY-MM-DD` format. The actor keeps conferences that have at least one relevant date on or before this value.</td>
-      </tr>
-<tr>
-        <td><code>futureOnly</code></td>
-        <td>boolean</td>
-        <td>When enabled, the actor prefers conferences with upcoming deadlines or upcoming event dates and filters out clearly past opportunities when enough date information is available. Date range filters override this setting.</td>
-      </tr>
-<tr>
-        <td><code>maxConferences</code></td>
-        <td>integer</td>
-        <td>Maximum number of conference records to save after parsing and filtering. Lower values keep runs cheaper and are recommended for daily checks.</td>
-      </tr>
-<tr>
-        <td><code>maxRequestsPerCrawl</code></td>
-        <td>integer</td>
-        <td>Safety cap on total page requests, including directory pages and followed conference links. This protects runs from unexpectedly large crawls.</td>
-      </tr>
-<tr>
-        <td><code>requestTimeoutSecs</code></td>
-        <td>integer</td>
-        <td>HTTP timeout applied to each page fetch. Shorter timeouts keep monitoring runs fast on unreliable sites, while slightly higher values improve success rates on slower academic conference pages.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>sourceBundles</code></td><td>array</td><td>Recommended built-in conference source bundles maintained by the actor. Use these first if you want the actor itself to discover conferences. `curated-upcoming-deadlines` favors higher-signal upcoming deadline pages.</td></tr>
+<tr><td><code>sourcePresets</code></td><td>array</td><td>Advanced override for individual source presets. Most users should use `sourceBundles` instead. Use this only when you want to force a specific built-in source such as Researchr, OpenResearch, or WikiCFP.</td></tr>
+<tr><td><code>startUrls</code></td><td>array</td><td>Advanced custom URLs to inspect in addition to built-in bundles. Use this when you want to target a specific conference page, CFP page, or registration page that is not already covered by the actor&#39;s built-in sources.</td></tr>
+<tr><td><code>followConferenceLinks</code></td><td>boolean</td><td>When enabled, the actor follows links from listing pages to conference detail pages and tries to enrich each row with additional dates, links, and registration fields. This improves coverage on Researchr and WikiCFP, but increases request volume and run time.</td></tr>
+<tr><td><code>keywords</code></td><td>array</td><td>Optional keyword list used to keep only conferences whose name, organizer, summary, location, or URL matches one of the terms. Use this to focus on a field such as machine learning, HCI, or software engineering.</td></tr>
+<tr><td><code>countries</code></td><td>array</td><td>Optional list of countries or regions used to keep only conferences that match the extracted country or location text. Use values such as Portugal, Germany, Europe, or Asia-Pacific.</td></tr>
+<tr><td><code>dateFrom</code></td><td>string</td><td>Optional lower bound in `YYYY-MM-DD` format. The actor keeps conferences that have at least one relevant date on or after this value, including submission deadlines, notification dates, registration dates, or conference dates.</td></tr>
+<tr><td><code>dateTo</code></td><td>string</td><td>Optional upper bound in `YYYY-MM-DD` format. The actor keeps conferences that have at least one relevant date on or before this value.</td></tr>
+<tr><td><code>futureOnly</code></td><td>boolean</td><td>When enabled, the actor prefers conferences with upcoming deadlines or upcoming event dates and filters out clearly past opportunities when enough date information is available. Date range filters override this setting.</td></tr>
+<tr><td><code>maxConferences</code></td><td>integer</td><td>Maximum number of conference records to save after parsing and filtering. Lower values keep runs cheaper and are recommended for daily checks.</td></tr>
+<tr><td><code>maxRequestsPerCrawl</code></td><td>integer</td><td>Safety cap on total page requests, including directory pages and followed conference links. This protects runs from unexpectedly large crawls.</td></tr>
+<tr><td><code>requestTimeoutSecs</code></td><td>integer</td><td>HTTP timeout applied to each page fetch. Shorter timeouts keep monitoring runs fast on unreliable sites, while slightly higher values improve success rates on slower academic conference pages.</td></tr>
+<tr><td><code>includeErrorRows</code></td><td>boolean</td><td>When enabled, operational failures are also written into the dataset as explicit error rows. Leave this disabled for cleaner production datasets and use the run report plus logs for operational debugging.</td></tr>
+<tr><td><code>includeRawSignals</code></td><td>boolean</td><td>When enabled, the actor keeps extra raw text snippets such as date mentions, fee snippets, and attendance signals in each dataset row. This is mainly for audits and extractor debugging and is disabled by default for cleaner public output.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/academic-conference-cfp-monitor</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/scrapers-intelligence/academic-conference-cfp-monitor" rel="noopener">Track academic conference deadlines and calls for papers with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/scrapers-intelligence/academic-conference-cfp-monitor" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/academic-conference-cfp-monitor" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../conference-league-results-tables/">Get UEFA Conference League results and tables</a></li>
+<li><a href="../conference-events-scout/">Find industry conferences and events</a></li>
+<li><a href="../vinted-scraper-monitor/">Scrape Vinted listings and find new items</a></li>
+<li><a href="../ecommerce-checkout-pixel-monitor/">Check that checkout and conversion pixels work</a></li>
+<li><a href="../multi-llm-geo-citation-monitor/">Track brand mentions in ChatGPT and other AI answers</a></li>
+<li><a href="../quarterly-earnings-monitor/">Track quarterly earnings reports</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

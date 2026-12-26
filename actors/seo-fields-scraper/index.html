@@ -1,56 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SEO Fields Scraper — TroveVault Apify Actor</title>
-  <meta name="description" content="Extracts website SEO metadata with titles, descriptions, canonicals, robots tags, headings, Open Graph fields, and audit issues. Export data, run via API, sched" />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/seo-fields-scraper/" />
-  <meta property="og:title" content="SEO Fields Scraper" />
-  <meta property="og:description" content="Extracts website SEO metadata with titles, descriptions, canonicals, robots tags, headings, Open Graph fields, and audit issues. Export data, run via API, sched" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/seo-fields-scraper/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SEO Fields Scraper","applicationCategory":"Specialized Scrapers & Market Intelligence","operatingSystem":"Cloud / Apify","description":"Extracts website SEO metadata with titles, descriptions, canonicals, robots tags, headings, Open Graph fields, and audit issues. Export data, run via API, schedule and monitor runs, or integrate with other tools.","url":"https://apify.com/trovevault/seo-fields-scraper?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=seo-fields-scraper","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Extract title tags, meta descriptions, and SEO data in bulk | TroveVault</title>
+<meta name="description" content="Extracts website SEO metadata with titles, descriptions, canonicals, robots tags, headings, Open Graph fields, and audit issues." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/seo-fields-scraper/" />
+<meta property="og:title" content="Extract title tags, meta descriptions, and SEO data in bulk" />
+<meta property="og:description" content="Extracts website SEO metadata with titles, descriptions, canonicals, robots tags, headings, Open Graph fields, and audit issues." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/seo-fields-scraper/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SEO Fields Scraper","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Extracts website SEO metadata with titles, descriptions, canonicals, robots tags, headings, Open Graph fields, and audit issues. Export data, run via API, schedule and monitor runs, or integrate with other tools.","url":"https://trovevault.github.io/hub/actors/seo-fields-scraper/","sameAs":"https://apify.com/trovevault/seo-fields-scraper","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"SEO Fields Scraper","item":"https://trovevault.github.io/hub/actors/seo-fields-scraper/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Specialized Scrapers &amp; Market Intelligence</div>
-  <div class="card">
-    <div>
-      <span class="badge">scrapers-intelligence</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>SEO Fields Scraper</h1>
-    <p>Extracts website SEO metadata with titles, descriptions, canonicals, robots tags, headings, Open Graph fields, and audit issues. Export data, run via API, schedule and monitor runs, or integrate with other tools.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/seo-fields-scraper</code></p>
-    <a class="cta" href="https://apify.com/trovevault/seo-fields-scraper?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=seo-fields-scraper" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-seo-fields-scraper": {
-      "url": "https://mcp.apify.com/?actors=trovevault/seo-fields-scraper"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~seo-fields-scraper/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Specialized Scrapers &amp; Market Intelligence</nav>
+<main>
+<section class="card">
+<h1>Extract title tags, meta descriptions, and SEO data in bulk</h1>
+<p>Extracts website SEO metadata with titles, descriptions, canonicals, robots tags, headings, Open Graph fields, and audit issues. Export data, run via API, schedule and monitor runs, or integrate with other tools.</p>
+<p>SEO Fields Scraper runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/seo-fields-scraper?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=seo-fields-scraper" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Find titles that Google may cut</h3>
+<p>You look after a company website. Opening pages one by one to count letters. Shorten the longest ones first.</p>
+<h3>Edit descriptions that don’t fit</h3>
+<p>You write text for websites. Copying each one into a letter counter. Rewrite the longest ones.</p>
+<h3>Pick SEO fixes worth doing</h3>
+<p>You run a site with a small team. Long reports that nobody reads. Do one kind of fix at a time.</p>
+<h3>Say more in each page title</h3>
+<p>You own a small business website. Pages that are just called About or Contact. Add what you do, and where.</p>
+<h3>Make shared links look right</h3>
+<p>You run a company’s social media. A link goes out with no picture or title. Check the tags before you post.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Which page titles on apify.com are the longest?</li>
+<li>How long are the meta descriptions on apify.com?</li>
+<li>What small SEO fixes does apify.com need?</li>
+<li>Which pages on apify.com have very short titles?</li>
+<li>Are the pages of apify.com ready to share on social?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Page</td><td><code>title</code></td></tr>
+<tr><td>Title length</td><td><code>titleLength</code></td></tr>
+<tr><td>Description length</td><td><code>metaDescriptionLength</code></td></tr>
+<tr><td>Warnings</td><td><code>warningCount</code></td></tr>
+<tr><td>Status code</td><td><code>statusCode</code></td></tr>
+<tr><td>Description</td><td><code>metaDescription</code></td></tr>
+<tr><td>Address</td><td><code>url</code></td></tr>
+<tr><td>Main heading</td><td><code>h1</code></td></tr>
+<tr><td>Page type</td><td><code>openGraphType</code></td></tr>
+<tr><td>Shared title</td><td><code>openGraphTitle</code></td></tr>
+<tr><td>Image</td><td><code>openGraphImage</code></td></tr>
+<tr><td>Shared text</td><td><code>openGraphDescription</code></td></tr>
+<tr><td>Final URL</td><td><code>finalUrl</code></td></tr>
+<tr><td>Content Type</td><td><code>contentType</code></td></tr>
+<tr><td>Rendering Used</td><td><code>renderingUsed</code></td></tr>
+<tr><td>Title Status</td><td><code>titleStatus</code></td></tr>
+<tr><td>Description Status</td><td><code>metaDescriptionStatus</code></td></tr>
+<tr><td>Canonical URL</td><td><code>canonicalUrl</code></td></tr>
+<tr><td>Canonical Status</td><td><code>canonicalStatus</code></td></tr>
+<tr><td>Robots Meta</td><td><code>robotsMeta</code></td></tr>
+<tr><td>Noindex</td><td><code>isNoindex</code></td></tr>
+<tr><td>Nofollow</td><td><code>isNofollow</code></td></tr>
+<tr><td>H1 Count</td><td><code>h1Count</code></td></tr>
+<tr><td>H2 Sample</td><td><code>h2Sample</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Know when a page title is too long <span class="muted">(every day)</span></li>
+<li>Catch descriptions that are too long <span class="muted">(every week)</span></li>
+<li>Hear about pages with something to fix <span class="muted">(every day)</span></li>
+<li>Find new pages with a very short title <span class="muted">(every week)</span></li>
+<li>Collect the share image of every page <span class="muted">(every week)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+<li>URL: $1.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~seo-fields-scraper/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -62,73 +123,45 @@
   ],
   &quot;maxPages&quot;: 3
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>startUrls</code> <span class="badge">required</span></td>
-        <td>array</td>
-        <td>One or more website URLs to audit for SEO metadata. The actor fetches each URL, extracts title, meta description, canonical, robots, headings, Open Graph, Twitter Card fields, and optionally follows same-domain HTML links. Accepts full public URLs such as `https://apify.com/` or sitemap URLs such as `https://apify.com/sitemap.xml`. Start with a homepage or sitemap for site audits, and use specific URLs for page QA or competitor checks.</td>
-      </tr>
-<tr>
-        <td><code>maxPages</code></td>
-        <td>integer</td>
-        <td>Maximum number of pages to output across the run. The actor stops creating successful page rows after this cap, while still reporting structured errors for failed seed URLs. Use 3 to 10 for smoke tests and 25 to 200 for practical website audits. Higher values cover more pages but increase run time and request cost.</td>
-      </tr>
-<tr>
-        <td><code>crawlDepth</code></td>
-        <td>integer</td>
-        <td>How many link levels to follow from each HTML start URL. `0` audits only the provided URLs, `1` also audits links found on those pages, and higher values crawl deeper within the same website when allowed. Recommended: `0` for known page lists, `1` for fast site samples, and `2` only when you need broader coverage.</td>
-      </tr>
-<tr>
-        <td><code>requestTimeoutSecs</code></td>
-        <td>integer</td>
-        <td>HTTP timeout for each page or sitemap request. The actor uses this limit when fetching HTML and XML over the network. Use 20 to 30 seconds for most public websites, and increase it only for slow sites. Higher values reduce false timeout errors but make blocked or broken URLs take longer to finish.</td>
-      </tr>
-<tr>
-        <td><code>renderingMode</code></td>
-        <td>string</td>
-        <td>Controls whether the actor uses only fast HTTP requests or opens a real browser for JavaScript-rendered pages. `HTTP_ONLY` is cheapest and best for most SEO audits because many sites put title, meta description, canonical, robots, Open Graph, and Twitter tags in raw HTML. `BROWSER_FALLBACK` tries HTTP first, then uses Playwright only when the raw HTML has sparse metadata; this is recommended for mixed websites. `BROWSER_ONLY` renders every page in a browser, which helps JavaScript-heavy sites but is slower and more expensive. Browser mode does not guarantee success on strongly protected websites such as Amazon; use Apify Proxy and small page limits for those tests.</td>
-      </tr>
-<tr>
-        <td><code>browserWaitSecs</code></td>
-        <td>integer</td>
-        <td>Extra time to wait after a browser page reaches DOMContentLoaded when `renderingMode` uses Playwright. This gives JavaScript frameworks time to inject title, meta, canonical, social, or heading tags before extraction. Use 3 to 5 seconds for most rendered pages, 8 to 15 seconds for slow single-page apps, and keep it low for large crawls because every additional second increases runtime and cost. This field is ignored in `HTTP_ONLY` mode.</td>
-      </tr>
-<tr>
-        <td><code>sameDomainOnly</code></td>
-        <td>boolean</td>
-        <td>When enabled, the actor follows only links on the same hostname as each start URL. This keeps website audits focused and prevents third-party social, payment, CDN, or documentation links from consuming the page limit. Disable it only when you deliberately want to audit linked external pages.</td>
-      </tr>
-<tr>
-        <td><code>includeOpenGraph</code></td>
-        <td>boolean</td>
-        <td>When enabled, the actor extracts Open Graph fields such as `og:title`, `og:description`, `og:image`, `og:type`, and `og:url`. These fields are useful for social previews, content QA, and competitor metadata reviews. Disable this field only if you want a smaller dataset focused on core search metadata.</td>
-      </tr>
-<tr>
-        <td><code>includeTwitterCards</code></td>
-        <td>boolean</td>
-        <td>When enabled, the actor extracts Twitter Card fields such as `twitter:title`, `twitter:description`, `twitter:image`, `twitter:card`, and `twitter:site`. These fields help validate social sharing previews and metadata consistency. Disable this field for simpler technical SEO exports.</td>
-      </tr>
-<tr>
-        <td><code>includeHeadings</code></td>
-        <td>boolean</td>
-        <td>When enabled, the actor extracts the first H1, H1 count, and a small sample of H2 headings. Use it to catch missing or duplicated H1s and compare page titles against visible content. Disable it when you only need HTML head metadata fields.</td>
-      </tr>
-<tr>
-        <td><code>proxyConfiguration</code></td>
-        <td>object</td>
-        <td>Proxy settings for website requests. The actor applies this configuration to HTML pages, sitemap files, and discovered links. Enable Apify Proxy, preferably residential groups, when the target website returns HTTP 403, 429, CAPTCHA, Cloudflare, or region-specific blocks. Leave it disabled for open websites to keep runs cheaper and simpler.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>ID of an existing Apify dataset to append results to, in addition to the default run dataset. Use this for SEO pipelines that combine several actor runs into one dataset. Leave blank to write only to the default run dataset.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>startUrls</code> <span class="badge">required</span></td><td>array</td><td>One or more website URLs to audit for SEO metadata. The actor fetches each URL, extracts title, meta description, canonical, robots, headings, Open Graph, Twitter Card fields, and optionally follows same-domain HTML links.</td></tr>
+<tr><td><code>maxPages</code></td><td>integer</td><td>Maximum number of pages to output across the run. The actor stops creating successful page rows after this cap, while still reporting structured errors for failed seed URLs. Use 3 to 10 for smoke tests and 25 to 200 for practical website audits.</td></tr>
+<tr><td><code>crawlDepth</code></td><td>integer</td><td>How many link levels to follow from each HTML start URL. `0` audits only the provided URLs, `1` also audits links found on those pages, and higher values crawl deeper within the same website when allowed.</td></tr>
+<tr><td><code>requestTimeoutSecs</code></td><td>integer</td><td>HTTP timeout for each page or sitemap request. The actor uses this limit when fetching HTML and XML over the network. Use 20 to 30 seconds for most public websites, and increase it only for slow sites.</td></tr>
+<tr><td><code>renderingMode</code></td><td>string</td><td>Controls whether the actor uses only fast HTTP requests or opens a real browser for JavaScript-rendered pages. `HTTP_ONLY` is cheapest and best for most SEO audits because many sites put title, meta description, canonical, robots, Open Graph, and Twitter tags...</td></tr>
+<tr><td><code>browserWaitSecs</code></td><td>integer</td><td>Extra time to wait after a browser page reaches DOMContentLoaded when `renderingMode` uses Playwright. This gives JavaScript frameworks time to inject title, meta, canonical, social, or heading tags before extraction.</td></tr>
+<tr><td><code>sameDomainOnly</code></td><td>boolean</td><td>When enabled, the actor follows only links on the same hostname as each start URL. This keeps website audits focused and prevents third-party social, payment, CDN, or documentation links from consuming the page limit.</td></tr>
+<tr><td><code>includeOpenGraph</code></td><td>boolean</td><td>When enabled, the actor extracts Open Graph fields such as `og:title`, `og:description`, `og:image`, `og:type`, and `og:url`. These fields are useful for social previews, content QA, and competitor metadata reviews.</td></tr>
+<tr><td><code>includeTwitterCards</code></td><td>boolean</td><td>When enabled, the actor extracts Twitter Card fields such as `twitter:title`, `twitter:description`, `twitter:image`, `twitter:card`, and `twitter:site`. These fields help validate social sharing previews and metadata consistency.</td></tr>
+<tr><td><code>includeHeadings</code></td><td>boolean</td><td>When enabled, the actor extracts the first H1, H1 count, and a small sample of H2 headings. Use it to catch missing or duplicated H1s and compare page titles against visible content. Disable it when you only need HTML head metadata fields.</td></tr>
+<tr><td><code>proxyConfiguration</code></td><td>object</td><td>Proxy settings for website requests. The actor applies this configuration to HTML pages, sitemap files, and discovered links. Enable Apify Proxy, preferably residential groups, when the target website returns HTTP 403, 429, CAPTCHA, Cloudflare, or...</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/seo-fields-scraper</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/scrapers-intelligence/seo-fields-scraper" rel="noopener">Extract title tags, meta descriptions, and SEO data in bulk with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/scrapers-intelligence/seo-fields-scraper" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/seo-fields-scraper" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../shopify-seo-performance-auditor/">Audit Shopify store SEO and performance</a></li>
+<li><a href="../subito-product-scraper/">Scrape Subito.it listings and prices</a></li>
+<li><a href="../swiggy-scraper/">Scrape Swiggy restaurants and ratings in India</a></li>
+<li><a href="../takealot-product-scraper/">Scrape Takealot product data and prices</a></li>
+<li><a href="../vinted-scraper-monitor/">Scrape Vinted listings and find new items</a></li>
+<li><a href="../wallapop-product-scraper/">Scrape Wallapop listings and prices</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

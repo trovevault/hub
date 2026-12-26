@@ -1,56 +1,107 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MCP Server Risk Auditor — TroveVault Apify Actor</title>
-  <meta name="description" content="Audits MCP server manifests for tool, permission, credential, prompt-injection, exfiltration, and execution risks. Export data, run via API, schedule and monito" />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/mcp-server-risk-auditor/" />
-  <meta property="og:title" content="MCP Server Risk Auditor" />
-  <meta property="og:description" content="Audits MCP server manifests for tool, permission, credential, prompt-injection, exfiltration, and execution risks. Export data, run via API, schedule and monito" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/mcp-server-risk-auditor/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MCP Server Risk Auditor","applicationCategory":"Agent-to-Agent & MCP Infrastructure","operatingSystem":"Cloud / Apify","description":"Audits MCP server manifests for tool, permission, credential, prompt-injection, exfiltration, and execution risks. Export data, run via API, schedule and monitor runs, or integrate with other tools.","url":"https://apify.com/trovevault/mcp-server-risk-auditor?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=mcp-server-risk-auditor","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Audit MCP servers for security risks | TroveVault</title>
+<meta name="description" content="Audits MCP server manifests for tool, permission, credential, prompt-injection, exfiltration, and execution risks." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/mcp-server-risk-auditor/" />
+<meta property="og:title" content="Audit MCP servers for security risks" />
+<meta property="og:description" content="Audits MCP server manifests for tool, permission, credential, prompt-injection, exfiltration, and execution risks." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/mcp-server-risk-auditor/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MCP Server Risk Auditor","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Audits MCP server manifests for tool, permission, credential, prompt-injection, exfiltration, and execution risks. Export data, run via API, schedule and monitor runs, or integrate with other tools.","url":"https://trovevault.github.io/hub/actors/mcp-server-risk-auditor/","sameAs":"https://apify.com/trovevault/mcp-server-risk-auditor","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"MCP Server Risk Auditor","item":"https://trovevault.github.io/hub/actors/mcp-server-risk-auditor/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Agent-to-Agent &amp; MCP Infrastructure</div>
-  <div class="card">
-    <div>
-      <span class="badge">agent-infra</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>MCP Server Risk Auditor</h1>
-    <p>Audits MCP server manifests for tool, permission, credential, prompt-injection, exfiltration, and execution risks. Export data, run via API, schedule and monitor runs, or integrate with other tools.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/mcp-server-risk-auditor</code></p>
-    <a class="cta" href="https://apify.com/trovevault/mcp-server-risk-auditor?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=mcp-server-risk-auditor" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-mcp-server-risk-auditor": {
-      "url": "https://mcp.apify.com/?actors=trovevault/mcp-server-risk-auditor"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~mcp-server-risk-auditor/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Agent-to-Agent &amp; MCP Infrastructure</nav>
+<main>
+<section class="card">
+<h1>Audit MCP servers for security risks</h1>
+<p>Audits MCP server manifests for tool, permission, credential, prompt-injection, exfiltration, and execution risks. Export data, run via API, schedule and monitor runs, or integrate with other tools.</p>
+<p>MCP Server Risk Auditor runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/mcp-server-risk-auditor?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=mcp-server-risk-auditor" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Say yes to new tools, safely</h3>
+<p>You look after AI tools at work. Everyone wants to connect something. Read the top one, clear the rest.</p>
+<h3>Keep the tool list short</h3>
+<p>You build your first AI agent. You connect it, then forget it. Connect only what you use.</p>
+<h3>Use the same questions every time</h3>
+<p>You write the AI rules at work. Every team checks something else. Turn the questions into a checklist.</p>
+<h3>Know what to do before launch</h3>
+<p>You’re a developer, not a security expert. Security advice is hard to read. Work through the list.</p>
+<h3>Read only what matters today</h3>
+<p>You have ten minutes for this. Every warning looks the same. Read the urgent ones, plan the rest.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Which of these MCP servers should a person review first?</li>
+<li>How many tools does each of these servers add?</li>
+<li>What should I check before I connect an MCP server?</li>
+<li>What should I do before I launch these servers?</li>
+<li>Sort the findings for these servers by urgency.</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>First tool</td><td><code>evidence.toolNames.0</code></td></tr>
+<tr><td>Tools</td><td><code>toolCount</code></td></tr>
+<tr><td>Overall score</td><td><code>overallRiskScore</code></td></tr>
+<tr><td>Permissions</td><td><code>permissionRiskScore</code></td></tr>
+<tr><td>Running code</td><td><code>executionRiskScore</code></td></tr>
+<tr><td>Data leaving</td><td><code>dataExfiltrationRiskScore</code></td></tr>
+<tr><td>Next step</td><td><code>recommendedActions.0</code></td></tr>
+<tr><td>Checked on</td><td><code>auditedAt</code></td></tr>
+<tr><td>Second tool</td><td><code>evidence.toolNames.1</code></td></tr>
+<tr><td>Hidden instructions</td><td><code>promptInjectionRiskScore</code></td></tr>
+<tr><td>Step 2</td><td><code>recommendedActions.1</code></td></tr>
+<tr><td>Step 3</td><td><code>recommendedActions.2</code></td></tr>
+<tr><td>Most urgent</td><td><code>findings.0.severity</code></td></tr>
+<tr><td>Area</td><td><code>findings.0.category</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Send some servers to a person for review <span class="muted">(every day)</span></li>
+<li>Notice servers with many tools <span class="muted">(every week)</span></li>
+<li>Get servers that can open many things <span class="muted">(every week)</span></li>
+<li>Get next steps for tools that run code <span class="muted">(every day)</span></li>
+<li>Let simple servers pass faster <span class="muted">(every day)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+<li>MCP Server: $1.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~mcp-server-risk-auditor/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -99,38 +150,37 @@
     }
   ]
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>manifestUrls</code></td>
-        <td>array</td>
-        <td>Public HTTPS URLs to MCP server manifests, registry entries, package metadata files, or tool listings. Use this to audit several public MCP metadata sources in one run. The actor fetches and statically inspects metadata only. It does not run MCP servers, install packages, execute commands, or perform MCP handshakes.</td>
-      </tr>
-<tr>
-        <td><code>manifestJsonItems</code></td>
-        <td>array</td>
-        <td>Array of pasted MCP server manifests, registry entries, package metadata objects, or tool lists to audit directly. Use this for private, offline, or internal MCP server reviews. Each object becomes one dataset row. The actor treats pasted JSON as untrusted data and never executes commands, installs packages, or runs MCP servers.</td>
-      </tr>
-<tr>
-        <td><code>accessToken</code></td>
-        <td>string</td>
-        <td>Optional Bearer token for protected manifest URLs or authenticated MCP metadata endpoints. Use only when you are authorized to inspect the server. The actor sends this token as an Authorization header for metadata fetching only and never writes it to the dataset.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>ID of an existing Apify dataset to append audit results to, in addition to the default run dataset. Use this for approval pipelines or recurring MCP server monitoring that combine several runs into one dataset. Leave blank to write only to the default run dataset.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>ID of an upstream approval, vendor review, security intake, or scheduled audit copied into output rows. Leave blank for standalone runs.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>manifestUrls</code></td><td>array</td><td>Public HTTPS URLs to MCP server manifests, registry entries, package metadata files, or tool listings. Use this to audit several public MCP metadata sources in one run. The actor fetches and statically inspects metadata only.</td></tr>
+<tr><td><code>manifestJsonItems</code></td><td>array</td><td>Array of pasted MCP server manifests, registry entries, package metadata objects, or tool lists to audit directly. Use this for private, offline, or internal MCP server reviews. Each object becomes one dataset row.</td></tr>
+<tr><td><code>accessToken</code></td><td>string</td><td>Optional Bearer token for protected manifest URLs or authenticated MCP metadata endpoints. Use only when you are authorized to inspect the server.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/mcp-server-risk-auditor</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/agent-infra/mcp-server-risk-auditor" rel="noopener">Audit MCP servers for security risks with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/agent-infra/mcp-server-risk-auditor" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/mcp-server-risk-auditor" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../ecommerce-migration-risk-auditor/">Audit an online store before a platform migration</a></li>
+<li><a href="../jd-bias-compliance-risk-auditor/">Check job descriptions for biased language</a></li>
+<li><a href="../mcp-tool-description-optimizer/">Improve MCP tool descriptions for AI agents</a></li>
+<li><a href="../product-scam-risk-checker/">Check if an online store is a scam</a></li>
+<li><a href="../shopify-seo-performance-auditor/">Audit Shopify store SEO and performance</a></li>
+<li><a href="../ai-commerce-agent-readiness-auditor/">Check if an online store is ready for AI shopping agents</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

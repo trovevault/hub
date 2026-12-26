@@ -1,99 +1,144 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Continente Portugal Prices Scraper — TroveVault Apify Actor</title>
-  <meta name="description" content="Scrape current Continente Portugal product prices, promotions, brands, package sizes, unit prices, images, and URLs." />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/continente-portugal-prices/" />
-  <meta property="og:title" content="Continente Portugal Prices Scraper" />
-  <meta property="og:description" content="Scrape current Continente Portugal product prices, promotions, brands, package sizes, unit prices, images, and URLs." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/continente-portugal-prices/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Continente Portugal Prices Scraper","applicationCategory":"E-Commerce Ops, Catalog & Margin","operatingSystem":"Cloud / Apify","description":"Scrape current Continente Portugal product prices, promotions, brands, package sizes, unit prices, images, and URLs.","url":"https://apify.com/trovevault/continente-portugal-prices?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=continente-portugal-prices","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Scrape Continente Portugal grocery prices | TroveVault</title>
+<meta name="description" content="Scrape current Continente Portugal product prices, promotions, brands, package sizes, unit prices, images, and URLs." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/continente-portugal-prices/" />
+<meta property="og:title" content="Scrape Continente Portugal grocery prices" />
+<meta property="og:description" content="Scrape current Continente Portugal product prices, promotions, brands, package sizes, unit prices, images, and URLs." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/continente-portugal-prices/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Continente Portugal Prices Scraper","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Scrape current Continente Portugal product prices, promotions, brands, package sizes, unit prices, images, and URLs.","url":"https://trovevault.github.io/hub/actors/continente-portugal-prices/","sameAs":"https://apify.com/trovevault/continente-portugal-prices","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Continente Portugal Prices Scraper","item":"https://trovevault.github.io/hub/actors/continente-portugal-prices/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / E-Commerce Ops, Catalog &amp; Margin</div>
-  <div class="card">
-    <div>
-      <span class="badge">ecommerce-ops</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Continente Portugal Prices Scraper</h1>
-    <p>Scrape current Continente Portugal product prices, promotions, brands, package sizes, unit prices, images, and URLs.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/continente-portugal-prices</code></p>
-    <a class="cta" href="https://apify.com/trovevault/continente-portugal-prices?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=continente-portugal-prices" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-continente-portugal-prices": {
-      "url": "https://mcp.apify.com/?actors=trovevault/continente-portugal-prices"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~continente-portugal-prices/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / E-Commerce Ops, Catalog &amp; Margin</nav>
+<main>
+<section class="card">
+<h1>Scrape Continente Portugal grocery prices</h1>
+<p>Scrape current Continente Portugal product prices, promotions, brands, package sizes, unit prices, images, and URLs.</p>
+<p>Continente Portugal Prices Scraper runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/continente-portugal-prices?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=continente-portugal-prices" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Check a bottle before you list it</h3>
+<p>You run a small wine bar. Guests know what shops charge. Set a price you can explain.</p>
+<h3>Buy good wine on promotion</h3>
+<p>You’re hosting a dinner for twelve. Promotions change all the time. Pick the wine, then the menu.</p>
+<h3>Choose a format to pitch</h3>
+<p>You sell wine to supermarkets. You only remember the bottles. Pitch a format with fewer rivals.</p>
+<h3>Buy cooking wine by the liter</h3>
+<p>You cook stews for a living. Labels hide the real cost. Order the right format.</p>
+<h3>Discover brands you don’t know</h3>
+<p>You import Portuguese wine. Trade fairs show you the same names. Make a list of wineries to call.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>What’s the most expensive red wine at Continente?</li>
+<li>Which red wines are on promotion at Continente?</li>
+<li>What formats does red wine come in at Continente?</li>
+<li>What’s the cheapest red wine at Continente in each format?</li>
+<li>Which wine brands does Continente sell?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Product</td><td><code>productName</code></td></tr>
+<tr><td>Price</td><td><code>price</code></td></tr>
+<tr><td>Size</td><td><code>packageSize</code></td></tr>
+<tr><td>Brand</td><td><code>brand</code></td></tr>
+<tr><td>Price per unit</td><td><code>unitPrice</code></td></tr>
+<tr><td>Store</td><td><code>supermarket</code></td></tr>
+<tr><td>Promo price</td><td><code>discountPrice</code></td></tr>
+<tr><td>Category</td><td><code>category</code></td></tr>
+<tr><td>Currency</td><td><code>currency</code></td></tr>
+<tr><td>Product ID</td><td><code>productId</code></td></tr>
+<tr><td>Product</td><td><code>url</code></td></tr>
+<tr><td>Image</td><td><code>imageUrl</code></td></tr>
+<tr><td>Run ID</td><td><code>runId</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>List the pricier red wines at Continente <span class="muted">(every month)</span></li>
+<li>Get the red wines on promotion, every week <span class="muted">(every week)</span></li>
+<li>See wine in a box at Continente <span class="muted">(every week)</span></li>
+<li>Get red wines under six euros <span class="muted">(every week)</span></li>
+<li>List wines from estates called Quinta <span class="muted">(every month)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+<li>Product: $1.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~continente-portugal-prices/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
   &quot;keyword&quot;: &quot;leite&quot;,
   &quot;maxProductsPerSupermarket&quot;: 20
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>keyword</code></td>
-        <td>string</td>
-        <td>Search Continente product names and catalog text. Examples: leite, café, arroz, and detergente. If omitted, Brand can still filter results; if both fields are empty, the Actor scrapes the complete catalog.</td>
-      </tr>
-<tr>
-        <td><code>brand</code></td>
-        <td>string</td>
-        <td>Filter the displayed brand using case- and accent-insensitive free text. Examples: Continente, Mimosa, Delta, and Compal. If omitted, products from every brand matching Keyword are returned.</td>
-      </tr>
-<tr>
-        <td><code>maxProductsPerSupermarket</code></td>
-        <td>integer</td>
-        <td>Maximum products returned from Continente. The small default keeps tests fast; raise it up to 20000 for deeper catalog runs.</td>
-      </tr>
-<tr>
-        <td><code>proxyConfiguration</code></td>
-        <td>object</td>
-        <td>Uses Apify residential proxy in Portugal by default because Continente rejects direct cloud requests and residential IPs from other countries. If you pick Apify Proxy without a country, Portugal is used. Change it only when testing another access route.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>Enter an existing Apify dataset ID, not a dataset URL, to append a second copy of every product row. If omitted, results are written only to the run&#39;s default dataset.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Add a non-secret workflow, snapshot, campaign, or external job identifier to every output row. Example: weekly-milk-prices. If omitted, runId is not added to product rows.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>keyword</code></td><td>string</td><td>Search Continente product names and catalog text. Examples: leite, café, arroz, and detergente. If omitted, Brand can still filter results; if both fields are empty, the Actor scrapes the complete catalog.</td></tr>
+<tr><td><code>brand</code></td><td>string</td><td>Filter the displayed brand using case- and accent-insensitive free text. Examples: Continente, Mimosa, Delta, and Compal. If omitted, products from every brand matching Keyword are returned.</td></tr>
+<tr><td><code>maxProductsPerSupermarket</code></td><td>integer</td><td>Maximum products returned from Continente. The small default keeps tests fast; raise it up to 20000 for deeper catalog runs.</td></tr>
+<tr><td><code>proxyConfiguration</code></td><td>object</td><td>Uses Apify residential proxy in Portugal by default because Continente rejects direct cloud requests and residential IPs from other countries. If you pick Apify Proxy without a country, Portugal is used. Change it only when testing another access route.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/continente-portugal-prices</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/ecommerce-ops/continente-portugal-prices" rel="noopener">Scrape Continente Portugal grocery prices with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/ecommerce-ops/continente-portugal-prices" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/continente-portugal-prices" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../pingo-doce-portugal-prices/">Scrape Pingo Doce grocery prices in Portugal</a></li>
+<li><a href="../portugal-supermarket-prices/">Compare supermarket prices in Portugal</a></li>
+<li><a href="../auchan-portugal-prices/">Scrape Auchan Portugal grocery prices</a></li>
+<li><a href="../era-portugal-property-scraper/">Scrape ERA Portugal property listings</a></li>
+<li><a href="../olx-portugal-property-scraper/">Scrape OLX Portugal property listings</a></li>
+<li><a href="../portugal-emergency-wait-times-tracker/">Get hospital emergency wait times in Portugal</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

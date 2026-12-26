@@ -1,56 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>US EV Charger Area Monitor — TroveVault Apify Actor</title>
-  <meta name="description" content="Monitors US EV charging stations by state, city, ZIP, network, pricing, connectors, and status. Export data, run via API, schedule and monitor runs, or integrat" />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/us-ev-charger-area-monitor/" />
-  <meta property="og:title" content="US EV Charger Area Monitor" />
-  <meta property="og:description" content="Monitors US EV charging stations by state, city, ZIP, network, pricing, connectors, and status. Export data, run via API, schedule and monitor runs, or integrat" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/us-ev-charger-area-monitor/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"US EV Charger Area Monitor","applicationCategory":"E-Commerce Ops, Catalog & Margin","operatingSystem":"Cloud / Apify","description":"Monitors US EV charging stations by state, city, ZIP, network, pricing, connectors, and status. Export data, run via API, schedule and monitor runs, or integrate with other tools.","url":"https://apify.com/trovevault/us-ev-charger-area-monitor?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=us-ev-charger-area-monitor","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Find EV charging stations in any US area | TroveVault</title>
+<meta name="description" content="Monitors US EV charging stations by state, city, ZIP, network, pricing, connectors, and status." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/us-ev-charger-area-monitor/" />
+<meta property="og:title" content="Find EV charging stations in any US area" />
+<meta property="og:description" content="Monitors US EV charging stations by state, city, ZIP, network, pricing, connectors, and status." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/us-ev-charger-area-monitor/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"US EV Charger Area Monitor","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Monitors US EV charging stations by state, city, ZIP, network, pricing, connectors, and status. Export data, run via API, schedule and monitor runs, or integrate with other tools.","url":"https://trovevault.github.io/hub/actors/us-ev-charger-area-monitor/","sameAs":"https://apify.com/trovevault/us-ev-charger-area-monitor","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"US EV Charger Area Monitor","item":"https://trovevault.github.io/hub/actors/us-ev-charger-area-monitor/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / E-Commerce Ops, Catalog &amp; Margin</div>
-  <div class="card">
-    <div>
-      <span class="badge">ecommerce-ops</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>US EV Charger Area Monitor</h1>
-    <p>Monitors US EV charging stations by state, city, ZIP, network, pricing, connectors, and status. Export data, run via API, schedule and monitor runs, or integrate with other tools.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/us-ev-charger-area-monitor</code></p>
-    <a class="cta" href="https://apify.com/trovevault/us-ev-charger-area-monitor?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=us-ev-charger-area-monitor" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-us-ev-charger-area-monitor": {
-      "url": "https://mcp.apify.com/?actors=trovevault/us-ev-charger-area-monitor"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~us-ev-charger-area-monitor/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / E-Commerce Ops, Catalog &amp; Margin</nav>
+<main>
+<section class="card">
+<h1>Find EV charging stations in any US area</h1>
+<p>Monitors US EV charging stations by state, city, ZIP, network, pricing, connectors, and status. Export data, run via API, schedule and monitor runs, or integrate with other tools.</p>
+<p>US EV Charger Area Monitor runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/us-ev-charger-area-monitor?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=us-ev-charger-area-monitor" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Charge near your passengers</h3>
+<p>You drive for a ride app in Austin. You lose time looking for a plug. Plan your day around charging.</p>
+<h3>Pack the right adapters</h3>
+<p>You rent out electric cars. Guests call when the plug won’t fit. Choose what goes in the trunk.</p>
+<h3>Charge several vans at lunch</h3>
+<p>You run a small electric fleet. One busy port blocks your day. Pick two stations as a base.</p>
+<h3>Decide if you need a charger</h3>
+<p>You run a small hotel in Austin. Guests ask before they book. Talk to an installer.</p>
+<h3>Spend less on charging</h3>
+<p>You just bought a used electric car. You can’t tell what it’ll cost. Check the free ones on your way.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Which Austin ZIP codes have the most public chargers?</li>
+<li>Which EV connectors are most common in Austin?</li>
+<li>Which Austin stations have the most fast ports?</li>
+<li>What kinds of places have EV chargers in Austin?</li>
+<li>Are there free EV chargers in Austin?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>ZIP code</td><td><code>zip</code></td></tr>
+<tr><td>Network</td><td><code>network</code></td></tr>
+<tr><td>Total ports</td><td><code>totalPorts</code></td></tr>
+<tr><td>Status</td><td><code>status</code></td></tr>
+<tr><td>Hours</td><td><code>accessHours</code></td></tr>
+<tr><td>City</td><td><code>city</code></td></tr>
+<tr><td>Connector</td><td><code>connectorTypes.0</code></td></tr>
+<tr><td>Level 2 ports</td><td><code>level2Ports</code></td></tr>
+<tr><td>Fast ports</td><td><code>dcFastPorts</code></td></tr>
+<tr><td>Station</td><td><code>stationName</code></td></tr>
+<tr><td>Pricing</td><td><code>pricingText</code></td></tr>
+<tr><td>Area</td><td><code>areaLabel</code></td></tr>
+<tr><td>Station ID</td><td><code>stationId</code></td></tr>
+<tr><td>Network Website</td><td><code>networkWebsite</code></td></tr>
+<tr><td>Status Code</td><td><code>statusCode</code></td></tr>
+<tr><td>Availability Signal</td><td><code>availabilitySignal</code></td></tr>
+<tr><td>Parsed Price</td><td><code>priceAmount</code></td></tr>
+<tr><td>Currency</td><td><code>priceCurrency</code></td></tr>
+<tr><td>Price Unit</td><td><code>priceUnit</code></td></tr>
+<tr><td>Pricing Confidence</td><td><code>pricingConfidence</code></td></tr>
+<tr><td>Address</td><td><code>address</code></td></tr>
+<tr><td>State</td><td><code>state</code></td></tr>
+<tr><td>Latitude</td><td><code>latitude</code></td></tr>
+<tr><td>Longitude</td><td><code>longitude</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Watch the chargers in your ZIP code <span class="muted">(every week)</span></li>
+<li>List stations with a CCS connector <span class="muted">(every week)</span></li>
+<li>Find stations with ten or more fast ports <span class="muted">(every month)</span></li>
+<li>List the hotels with a charger <span class="muted">(every month)</span></li>
+<li>Get the stations listed as free <span class="muted">(every week)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+<li>Station: $1.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~us-ev-charger-area-monitor/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -63,58 +124,41 @@
   ],
   &quot;connectorTypes&quot;: []
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>states</code> <span class="badge">required</span></td>
-        <td>array</td>
-        <td>One or more US state abbreviations. The actor returns public EV charging stations in those states and can be narrowed by city or ZIP code.</td>
-      </tr>
-<tr>
-        <td><code>city</code></td>
-        <td>string</td>
-        <td>Optional city filter. Use this when a fleet, depot, or site team only needs stations inside one city within the selected state.</td>
-      </tr>
-<tr>
-        <td><code>zipCodes</code></td>
-        <td>array</td>
-        <td>Optional ZIP codes to monitor. Leave blank for state or city coverage. Use ZIP codes for depot territories, route planning, and localized reliability checks.</td>
-      </tr>
-<tr>
-        <td><code>maxStations</code></td>
-        <td>integer</td>
-        <td>Maximum stations to return across the full run. Set 100 for a quick city check, 1000 for a larger state sample, or higher for full state coverage.</td>
-      </tr>
-<tr>
-        <td><code>includePlannedStations</code></td>
-        <td>boolean</td>
-        <td>Include planned or not-yet-open stations when available. Leave disabled for operational monitoring focused on chargers drivers can use now.</td>
-      </tr>
-<tr>
-        <td><code>accessTypes</code></td>
-        <td>array</td>
-        <td>Choose whether to include public stations, private stations, or both. Public stations are useful for driver-facing route planning. Private stations are useful for infrastructure mapping, fleet depots, workplace charging, and site-host research.</td>
-      </tr>
-<tr>
-        <td><code>connectorTypes</code></td>
-        <td>array</td>
-        <td>Optional connector filters such as J1772, TESLA, J1772COMBO, or CHADEMO. Leave blank to include all connector types.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>ID of an existing Apify dataset to append station observations to, in addition to the default run dataset.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>ID of a parent actor run to copy into each output row for pipeline traceability.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>states</code> <span class="badge">required</span></td><td>array</td><td>One or more US state abbreviations. The actor returns public EV charging stations in those states and can be narrowed by city or ZIP code.</td></tr>
+<tr><td><code>city</code></td><td>string</td><td>Optional city filter. Use this when a fleet, depot, or site team only needs stations inside one city within the selected state.</td></tr>
+<tr><td><code>zipCodes</code></td><td>array</td><td>Optional ZIP codes to monitor. Leave blank for state or city coverage. Use ZIP codes for depot territories, route planning, and localized reliability checks.</td></tr>
+<tr><td><code>maxStations</code></td><td>integer</td><td>Maximum stations to return across the full run. Set 100 for a quick city check, 1000 for a larger state sample, or higher for full state coverage.</td></tr>
+<tr><td><code>includePlannedStations</code></td><td>boolean</td><td>Include planned or not-yet-open stations when available. Leave disabled for operational monitoring focused on chargers drivers can use now.</td></tr>
+<tr><td><code>accessTypes</code></td><td>array</td><td>Choose whether to include public stations, private stations, or both. Public stations are useful for driver-facing route planning. Private stations are useful for infrastructure mapping, fleet depots, workplace charging, and site-host research.</td></tr>
+<tr><td><code>connectorTypes</code></td><td>array</td><td>Optional connector filters such as J1772, TESLA, J1772COMBO, or CHADEMO. Leave blank to include all connector types.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/us-ev-charger-area-monitor</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/ecommerce-ops/us-ev-charger-area-monitor" rel="noopener">Find EV charging stations in any US area with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/ecommerce-ops/us-ev-charger-area-monitor" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/us-ev-charger-area-monitor" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../ecommerce-checkout-pixel-monitor/">Check that checkout and conversion pixels work</a></li>
+<li><a href="../quarterly-earnings-monitor/">Track quarterly earnings reports</a></li>
+<li><a href="../vinted-scraper-monitor/">Scrape Vinted listings and find new items</a></li>
+<li><a href="../academic-conference-cfp-monitor/">Track academic conference deadlines and calls for papers</a></li>
+<li><a href="../multi-llm-geo-citation-monitor/">Track brand mentions in ChatGPT and other AI answers</a></li>
+<li><a href="../rumble-creator-video-signal-monitor/">Track Rumble creators and videos</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

@@ -1,98 +1,142 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CRM Account Research Agent — TroveVault Apify Actor</title>
-  <meta name="description" content="Enriches CRM accounts with firmographics, signals, fit scores, evidence URLs, and account briefs. Export data, run via API, schedule and monitor runs, or integr" />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/crm-account-research-agent/" />
-  <meta property="og:title" content="CRM Account Research Agent" />
-  <meta property="og:description" content="Enriches CRM accounts with firmographics, signals, fit scores, evidence URLs, and account briefs. Export data, run via API, schedule and monitor runs, or integr" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/crm-account-research-agent/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CRM Account Research Agent","applicationCategory":"Sales Ops & Revenue Intelligence","operatingSystem":"Cloud / Apify","description":"Enriches CRM accounts with firmographics, signals, fit scores, evidence URLs, and account briefs. Export data, run via API, schedule and monitor runs, or integrate with other tools.","url":"https://apify.com/trovevault/crm-account-research-agent?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=crm-account-research-agent","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Research CRM accounts before sales calls | TroveVault</title>
+<meta name="description" content="Enriches CRM accounts with firmographics, signals, fit scores, evidence URLs, and account briefs." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/crm-account-research-agent/" />
+<meta property="og:title" content="Research CRM accounts before sales calls" />
+<meta property="og:description" content="Enriches CRM accounts with firmographics, signals, fit scores, evidence URLs, and account briefs." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/crm-account-research-agent/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CRM Account Research Agent","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Enriches CRM accounts with firmographics, signals, fit scores, evidence URLs, and account briefs. Export data, run via API, schedule and monitor runs, or integrate with other tools.","url":"https://trovevault.github.io/hub/actors/crm-account-research-agent/","sameAs":"https://apify.com/trovevault/crm-account-research-agent","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"CRM Account Research Agent","item":"https://trovevault.github.io/hub/actors/crm-account-research-agent/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Sales Ops &amp; Revenue Intelligence</div>
-  <div class="card">
-    <div>
-      <span class="badge">sales-revops</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>CRM Account Research Agent</h1>
-    <p>Enriches CRM accounts with firmographics, signals, fit scores, evidence URLs, and account briefs. Export data, run via API, schedule and monitor runs, or integrate with other tools.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/crm-account-research-agent</code></p>
-    <a class="cta" href="https://apify.com/trovevault/crm-account-research-agent?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=crm-account-research-agent" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-crm-account-research-agent": {
-      "url": "https://mcp.apify.com/?actors=trovevault/crm-account-research-agent"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~crm-account-research-agent/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Sales Ops &amp; Revenue Intelligence</nav>
+<main>
+<section class="card">
+<h1>Research CRM accounts before sales calls</h1>
+<p>Enriches CRM accounts with firmographics, signals, fit scores, evidence URLs, and account briefs. Export data, run via API, schedule and monitor runs, or integrate with other tools.</p>
+<p>CRM Account Research Agent runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/crm-account-research-agent?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=crm-account-research-agent" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Start a call with something relevant</h3>
+<p>You sell to tech companies. You open with the weather again. Open with what they care about.</p>
+<h3>Trust every fact in the notes</h3>
+<p>You prepare board meetings. Someone always asks for the source. Keep the link next to the fact.</p>
+<h3>Learn what your accounts do</h3>
+<p>You just joined a sales team. Websites are full of big words. Study one account a day.</p>
+<h3>Write emails people answer</h3>
+<p>You run a two-person agency. Everyone sends the same message. Write about one shared topic.</p>
+<h3>Describe each company correctly</h3>
+<p>You write case studies. A wrong word means another round. Check it against their own words.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>What growth topics do these five companies mention?</li>
+<li>Research these companies, and show me your sources.</li>
+<li>What types of products do these companies offer?</li>
+<li>What could I talk about with these five companies?</li>
+<li>Give me quotes from the websites of these companies.</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Company</td><td><code>companyName</code></td></tr>
+<tr><td>Website</td><td><code>domain</code></td></tr>
+<tr><td>What it does</td><td><code>shortDescription</code></td></tr>
+<tr><td>Source</td><td><code>canonicalUrl</code></td></tr>
+<tr><td>LinkedIn</td><td><code>linkedinUrl</code></td></tr>
+<tr><td>Signal</td><td><code>growthSignals.0</code></td></tr>
+<tr><td>Source 1</td><td><code>evidenceUrls.0</code></td></tr>
+<tr><td>Source 2</td><td><code>evidenceUrls.1</code></td></tr>
+<tr><td>Product type 1</td><td><code>productsServices.0</code></td></tr>
+<tr><td>Product type 2</td><td><code>productsServices.1</code></td></tr>
+<tr><td>Quote 1</td><td><code>evidenceSnippets.0</code></td></tr>
+<tr><td>Quote 2</td><td><code>evidenceSnippets.1</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Find companies that talk about hiring <span class="muted">(every week)</span></li>
+<li>Save company research with its source <span class="muted">(every week)</span></li>
+<li>Find companies with AI products <span class="muted">(every week)</span></li>
+<li>Find companies that talk about scale <span class="muted">(every week)</span></li>
+<li>Get a one-line summary per account <span class="muted">(every week)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+<li>Lead: $2.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~crm-account-research-agent/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
   &quot;accountList&quot;: &quot;Apify | apify.com | Developer platform account. Interested in web data, automation, and AI agent workflows.\nOpenAI | openai.com | AI platform account for developer and enterprise workflows.&quot;
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>accountList</code></td>
-        <td>string</td>
-        <td>Paste one account per line. Use `Company | domain | notes`, for example `Apify | apify.com | Developer platform account`. The domain and notes are optional, but adding a domain improves research quality.</td>
-      </tr>
-<tr>
-        <td><code>researchGoal</code></td>
-        <td>string</td>
-        <td>Business goal for the account brief. This changes the recommended angle, hooks, and next actions.</td>
-      </tr>
-<tr>
-        <td><code>marketContext</code></td>
-        <td>string</td>
-        <td>Optional ICP, product, geography, campaign, or market context. Add this when the brief should evaluate fit against a specific offer or segment.</td>
-      </tr>
-<tr>
-        <td><code>maxAccounts</code></td>
-        <td>integer</td>
-        <td>Maximum number of account records to research in this run. Lower values keep test runs fast and cheap.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>ID of an existing Apify dataset to append account briefs to, in addition to the default run dataset. Leave blank to use only the default run dataset.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Pipeline run ID to copy into output rows for downstream traceability. Leave blank for standalone runs.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>accountList</code></td><td>string</td><td>Paste one account per line. Use `Company | domain | notes`, for example `Apify | apify.com | Developer platform account`. The domain and notes are optional, but adding a domain improves research quality.</td></tr>
+<tr><td><code>researchGoal</code></td><td>string</td><td>Business goal for the account brief. This changes the recommended angle, hooks, and next actions.</td></tr>
+<tr><td><code>marketContext</code></td><td>string</td><td>Optional ICP, product, geography, campaign, or market context. Add this when the brief should evaluate fit against a specific offer or segment.</td></tr>
+<tr><td><code>maxAccounts</code></td><td>integer</td><td>Maximum number of account records to research in this run. Lower values keep test runs fast and cheap.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/crm-account-research-agent</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/sales-revops/crm-account-research-agent" rel="noopener">Research CRM accounts before sales calls with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/sales-revops/crm-account-research-agent" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/crm-account-research-agent" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../crm-hygiene-deduplication-engine/">Find and merge duplicate CRM contacts</a></li>
+<li><a href="../ai-commerce-agent-readiness-auditor/">Check if an online store is ready for AI shopping agents</a></li>
+<li><a href="../email-list-hygiene/">Clean and verify an email list</a></li>
+<li><a href="../github-emerging-repositories-radar/">Find fast-growing GitHub repositories</a></li>
+<li><a href="../global-corporate-ownership-resolver/">Look up company ownership and beneficial owners</a></li>
+<li><a href="../job-posting-age-anomaly-detector/">Find old and reposted job ads</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

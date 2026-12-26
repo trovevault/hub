@@ -1,56 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Event Sponsorship Opportunity Finder — TroveVault Apify Actor</title>
-  <meta name="description" content="Find local tech and startup events and rank sponsorship opportunities by audience fit, sponsorability, timing, evidence, and recommended next action." />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/event-sponsorship-finder/" />
-  <meta property="og:title" content="Event Sponsorship Opportunity Finder" />
-  <meta property="og:description" content="Find local tech and startup events and rank sponsorship opportunities by audience fit, sponsorability, timing, evidence, and recommended next action." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/event-sponsorship-finder/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Event Sponsorship Opportunity Finder","applicationCategory":"Specialized Scrapers & Market Intelligence","operatingSystem":"Cloud / Apify","description":"Find local tech and startup events and rank sponsorship opportunities by audience fit, sponsorability, timing, evidence, and recommended next action.","url":"https://apify.com/trovevault/event-sponsorship-finder?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=event-sponsorship-finder","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Find event sponsorship opportunities | TroveVault</title>
+<meta name="description" content="Find local tech and startup events and rank sponsorship opportunities by audience fit, sponsorability, timing, evidence, and recommended next action." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/event-sponsorship-finder/" />
+<meta property="og:title" content="Find event sponsorship opportunities" />
+<meta property="og:description" content="Find local tech and startup events and rank sponsorship opportunities by audience fit, sponsorability, timing, evidence, and recommended next action." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/event-sponsorship-finder/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Event Sponsorship Opportunity Finder","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Find local tech and startup events and rank sponsorship opportunities by audience fit, sponsorability, timing, evidence, and recommended next action.","url":"https://trovevault.github.io/hub/actors/event-sponsorship-finder/","sameAs":"https://apify.com/trovevault/event-sponsorship-finder","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Event Sponsorship Opportunity Finder","item":"https://trovevault.github.io/hub/actors/event-sponsorship-finder/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Specialized Scrapers &amp; Market Intelligence</div>
-  <div class="card">
-    <div>
-      <span class="badge">scrapers-intelligence</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Event Sponsorship Opportunity Finder</h1>
-    <p>Find local tech and startup events and rank sponsorship opportunities by audience fit, sponsorability, timing, evidence, and recommended next action.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/event-sponsorship-finder</code></p>
-    <a class="cta" href="https://apify.com/trovevault/event-sponsorship-finder?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=event-sponsorship-finder" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-event-sponsorship-finder": {
-      "url": "https://mcp.apify.com/?actors=trovevault/event-sponsorship-finder"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~event-sponsorship-finder/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Specialized Scrapers &amp; Market Intelligence</nav>
+<main>
+<section class="card">
+<h1>Find event sponsorship opportunities</h1>
+<p>Find local tech and startup events and rank sponsorship opportunities by audience fit, sponsorability, timing, evidence, and recommended next action.</p>
+<p>Event Sponsorship Opportunity Finder runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/event-sponsorship-finder?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=event-sponsorship-finder" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Sponsor one local event</h3>
+<p>You do marketing at a tech startup. You scroll event sites and still guess. Email the top organizers first.</p>
+<h3>Meet the right people, not a crowd</h3>
+<p>You sell tools to developers. Big events, wrong audience. Go where your buyers go.</p>
+<h3>Know what to do with each event</h3>
+<p>You’re new to event sponsorship. A list of links isn’t a plan. Contact some, look closer at others.</p>
+<h3>Check an event before you pay</h3>
+<p>You approve the event budget. Event pages all look the same. Ask for what’s missing, then decide.</p>
+<h3>Find your people</h3>
+<p>You’re moving to a new city. You don’t know the local groups yet. Go to one event this month.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Which tech events in Lisbon should we sponsor?</li>
+<li>Which Lisbon events attract founders and engineers?</li>
+<li>Which Lisbon events should we contact about sponsorship first?</li>
+<li>What should we check before we sponsor an event in Lisbon?</li>
+<li>Which events in Lisbon are about AI or startups?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Event</td><td><code>eventName</code></td></tr>
+<tr><td>Venue</td><td><code>venue</code></td></tr>
+<tr><td>Date</td><td><code>startsAt</code></td></tr>
+<tr><td>Overall score</td><td><code>opportunityScore</code></td></tr>
+<tr><td>Audience fit</td><td><code>audienceFitScore</code></td></tr>
+<tr><td>Sponsor score</td><td><code>sponsorshipPotentialScore</code></td></tr>
+<tr><td>Format</td><td><code>attendanceMode</code></td></tr>
+<tr><td>City</td><td><code>city</code></td></tr>
+<tr><td>Status</td><td><code>opportunityStatus</code></td></tr>
+<tr><td>Timing score</td><td><code>timingScore</code></td></tr>
+<tr><td>Free entry</td><td><code>isFree</code></td></tr>
+<tr><td>Next Action</td><td><code>recommendedAction</code></td></tr>
+<tr><td>Fit Reasons</td><td><code>fitReasons</code></td></tr>
+<tr><td>Signals</td><td><code>sponsorshipSignals</code></td></tr>
+<tr><td>Verify</td><td><code>evidenceGaps</code></td></tr>
+<tr><td>Ends</td><td><code>endsAt</code></td></tr>
+<tr><td>Organizer</td><td><code>organizer</code></td></tr>
+<tr><td>Summary</td><td><code>eventSummary</code></td></tr>
+<tr><td>Image</td><td><code>imageUrl</code></td></tr>
+<tr><td>Price From</td><td><code>priceFrom</code></td></tr>
+<tr><td>Currency</td><td><code>currency</code></td></tr>
+<tr><td>Audience Estimate</td><td><code>audienceEstimate</code></td></tr>
+<tr><td>Audience Tier</td><td><code>audienceSizeTier</code></td></tr>
+<tr><td>Estimate Basis</td><td><code>audienceEstimateBasis</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Get the best events to sponsor each week <span class="muted">(every week)</span></li>
+<li>Get events that match your audience <span class="muted">(every week)</span></li>
+<li>Get promising events to contact <span class="muted">(every week)</span></li>
+<li>List in-person events in your city <span class="muted">(every week)</span></li>
+<li>Find free tech events near you <span class="muted">(every day)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+<li>Event: $3.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~event-sponsorship-finder/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -65,53 +126,40 @@
   ],
   &quot;maxResults&quot;: 5
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>cities</code> <span class="badge">required</span></td>
-        <td>array</td>
-        <td>Cities to search for local events. Use common English city names such as Lisbon, Berlin, London, New York, or San Francisco. One to three cities keeps runs focused and economical.</td>
-      </tr>
-<tr>
-        <td><code>dateFrom</code></td>
-        <td>string</td>
-        <td>Earliest event date to include. Leave blank to start today. Use a future date when planning a specific trip or campaign.</td>
-      </tr>
-<tr>
-        <td><code>dateTo</code></td>
-        <td>string</td>
-        <td>Latest event date to include. Leave blank for a 60-day window. Two to eight weeks usually provides enough time for sponsorship outreach.</td>
-      </tr>
-<tr>
-        <td><code>sponsorProfile</code> <span class="badge">required</span></td>
-        <td>string</td>
-        <td>Describe your company, offer, ideal audience, and sponsorship goal. This context determines audience-fit scoring. Example: A B2B developer-tools company seeking founders and senior engineers for product demos and partnerships.</td>
-      </tr>
-<tr>
-        <td><code>themes</code> <span class="badge">required</span></td>
-        <td>array</td>
-        <td>Topics that should be present in the event or its expected audience. These themes sharpen discovery and fit scoring. Examples: AI agents, developer tools, startup founders, B2B SaaS.</td>
-      </tr>
-<tr>
-        <td><code>maxResults</code></td>
-        <td>integer</td>
-        <td>Maximum number of ranked opportunities to save. Use 5 to 20 for a weekly review, or a larger value when creating a broader event pipeline.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>Optional existing Apify dataset ID. When supplied, the Actor writes each opportunity to both the default dataset and this destination dataset.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Optional identifier from your workflow. It is copied to every result so downstream systems can group rows from the same search.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>cities</code> <span class="badge">required</span></td><td>array</td><td>Cities to search for local events. Use common English city names such as Lisbon, Berlin, London, New York, or San Francisco. One to three cities keeps runs focused and economical.</td></tr>
+<tr><td><code>sponsorProfile</code> <span class="badge">required</span></td><td>string</td><td>Describe your company, offer, ideal audience, and sponsorship goal. This context determines audience-fit scoring. Example: A B2B developer-tools company seeking founders and senior engineers for product demos and partnerships.</td></tr>
+<tr><td><code>themes</code> <span class="badge">required</span></td><td>array</td><td>Topics that should be present in the event or its expected audience. These themes sharpen discovery and fit scoring. Examples: AI agents, developer tools, startup founders, B2B SaaS.</td></tr>
+<tr><td><code>dateFrom</code></td><td>string</td><td>Earliest event date to include. Leave blank to start today. Use a future date when planning a specific trip or campaign.</td></tr>
+<tr><td><code>dateTo</code></td><td>string</td><td>Latest event date to include. Leave blank for a 60-day window. Two to eight weeks usually provides enough time for sponsorship outreach.</td></tr>
+<tr><td><code>maxResults</code></td><td>integer</td><td>Maximum number of ranked opportunities to save. Use 5 to 20 for a weekly review, or a larger value when creating a broader event pipeline.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/event-sponsorship-finder</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/scrapers-intelligence/event-sponsorship-finder" rel="noopener">Find event sponsorship opportunities with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/scrapers-intelligence/event-sponsorship-finder" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/event-sponsorship-finder" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../city-event-feed-scraper/">Find local events in any city</a></li>
+<li><a href="../olympic-medal-event-results-tables/">Get Olympic medal tables and event results</a></li>
+<li><a href="../ranked-mba-emba-deadline-finder/">Find MBA and EMBA application deadlines</a></li>
+<li><a href="../keyword-opportunity-finder/">Find keyword ideas from People Also Ask questions</a></li>
+<li><a href="../michelin-restaurant-finder/">Find Michelin Guide restaurants by location</a></li>
+<li><a href="../online-course-finder-comparator/">Compare Coursera and Skillshare courses by topic</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

@@ -1,56 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Airline Reliability &amp; Complaint Benchmark — TroveVault Apify Actor</title>
-  <meta name="description" content="Rank U.S. airlines by on-time performance, cancellations, complaints, and mishandled baggage using the latest official DOT report." />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/airline-reliability-complaint-benchmark/" />
-  <meta property="og:title" content="Airline Reliability &amp; Complaint Benchmark" />
-  <meta property="og:description" content="Rank U.S. airlines by on-time performance, cancellations, complaints, and mishandled baggage using the latest official DOT report." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/airline-reliability-complaint-benchmark/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Airline Reliability & Complaint Benchmark","applicationCategory":"Sales Ops & Revenue Intelligence","operatingSystem":"Cloud / Apify","description":"Rank U.S. airlines by on-time performance, cancellations, complaints, and mishandled baggage using the latest official DOT report.","url":"https://apify.com/trovevault/airline-reliability-complaint-benchmark?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=airline-reliability-complaint-benchmark","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Compare US airlines by delays, cancellations, and complaints | TroveVault</title>
+<meta name="description" content="Rank U.S. airlines by on-time performance, cancellations, complaints, and mishandled baggage using the latest official DOT report." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/airline-reliability-complaint-benchmark/" />
+<meta property="og:title" content="Compare US airlines by delays, cancellations, and complaints" />
+<meta property="og:description" content="Rank U.S. airlines by on-time performance, cancellations, complaints, and mishandled baggage using the latest official DOT report." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/airline-reliability-complaint-benchmark/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Airline Reliability & Complaint Benchmark","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Rank U.S. airlines by on-time performance, cancellations, complaints, and mishandled baggage using the latest official DOT report.","url":"https://trovevault.github.io/hub/actors/airline-reliability-complaint-benchmark/","sameAs":"https://apify.com/trovevault/airline-reliability-complaint-benchmark","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Airline Reliability & Complaint Benchmark","item":"https://trovevault.github.io/hub/actors/airline-reliability-complaint-benchmark/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Sales Ops &amp; Revenue Intelligence</div>
-  <div class="card">
-    <div>
-      <span class="badge">sales-revops</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Airline Reliability &amp; Complaint Benchmark</h1>
-    <p>Rank U.S. airlines by on-time performance, cancellations, complaints, and mishandled baggage using the latest official DOT report.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/airline-reliability-complaint-benchmark</code></p>
-    <a class="cta" href="https://apify.com/trovevault/airline-reliability-complaint-benchmark?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=airline-reliability-complaint-benchmark" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-airline-reliability-complaint-benchmark": {
-      "url": "https://mcp.apify.com/?actors=trovevault/airline-reliability-complaint-benchmark"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~airline-reliability-complaint-benchmark/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Sales Ops &amp; Revenue Intelligence</nav>
+<main>
+<section class="card">
+<h1>Compare US airlines by delays, cancellations, and complaints</h1>
+<p>Rank U.S. airlines by on-time performance, cancellations, complaints, and mishandled baggage using the latest official DOT report.</p>
+<p>Airline Reliability &amp; Complaint Benchmark runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/airline-reliability-complaint-benchmark?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=airline-reliability-complaint-benchmark" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Get people to meetings on time</h3>
+<p>You book travel for a sales team. You only compare prices. Pay a bit more for on time.</p>
+<h3>Get every guest there</h3>
+<p>You plan weddings far from home. One canceled flight, one empty chair. Suggest airlines in the invitation.</p>
+<h3>Size each account before you call</h3>
+<p>You sell software to airlines. Company size alone doesn’t help. Price your offer by flights.</p>
+<h3>Learn from the ones doing it well</h3>
+<p>You run customer service at an airline. Raw counts make big airlines look bad. Study the airline with the fewest.</p>
+<h3>Practice the problems that come up most</h3>
+<p>You train airport staff. Training covers everything, a little. Start with the top two topics.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Which US airline is on time the most?</li>
+<li>Which US airlines cancel the fewest flights?</li>
+<li>How many flights does each US airline run in a month?</li>
+<li>Which US airline has the fewest complaints for its size?</li>
+<li>What do people complain about most when they fly?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Airline</td><td><code>airline</code></td></tr>
+<tr><td>On-time arrivals</td><td><code>onTimeArrivalPercent</code></td></tr>
+<tr><td>On time means within</td><td><code>punctualityThresholdMinutes</code></td></tr>
+<tr><td>Canceled flights</td><td><code>cancellationPercent</code></td></tr>
+<tr><td>Report month</td><td><code>reportDataMonth</code></td></tr>
+<tr><td>Canceled, count</td><td><code>cancelledOperations</code></td></tr>
+<tr><td>Scheduled flights</td><td><code>scheduledOperations</code></td></tr>
+<tr><td>Market</td><td><code>market</code></td></tr>
+<tr><td>Complaints per 100k flights</td><td><code>complaintsPer100kScheduledOperations</code></td></tr>
+<tr><td>Complaints</td><td><code>complaintCases</code></td></tr>
+<tr><td>Flight problems</td><td><code>complaintCategories.flightProblems</code></td></tr>
+<tr><td>Baggage</td><td><code>complaintCategories.baggage</code></td></tr>
+<tr><td>Refunds</td><td><code>complaintCategories.refunds</code></td></tr>
+<tr><td>Customer service</td><td><code>complaintCategories.customerService</code></td></tr>
+<tr><td>Global rank</td><td><code>crossMarketRank</code></td></tr>
+<tr><td>Global score</td><td><code>crossMarketScore</code></td></tr>
+<tr><td>Market rank</td><td><code>marketRank</code></td></tr>
+<tr><td>Market cohort</td><td><code>marketCohortSize</code></td></tr>
+<tr><td>Score</td><td><code>benchmarkScore</code></td></tr>
+<tr><td>Tier</td><td><code>riskTier</code></td></tr>
+<tr><td>Mishandled bags / 100</td><td><code>mishandledBagsPer100Enplaned</code></td></tr>
+<tr><td>Score change</td><td><code>scoreChange</code></td></tr>
+<tr><td>Rank change</td><td><code>rankChange</code></td></tr>
+<tr><td>Recommended action</td><td><code>recommendedAction</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Get the most punctual airlines each month <span class="muted">(every month)</span></li>
+<li>List airlines with few cancellations <span class="muted">(every month)</span></li>
+<li>Follow the size of airline accounts <span class="muted">(every month)</span></li>
+<li>Track the airlines with few complaints <span class="muted">(every month)</span></li>
+<li>Get complaint topics for each new report <span class="muted">(every month)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+<li>Airline: $1.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~airline-reliability-complaint-benchmark/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -60,38 +121,37 @@
     &quot;united&quot;
   ]
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>market</code></td>
-        <td>string</td>
-        <td>Choose All markets for international comparison, or one market for a country-specific benchmark. International scores normalize each airline&#39;s position within its local peer cohort.</td>
-      </tr>
-<tr>
-        <td><code>airlines</code></td>
-        <td>array</td>
-        <td>Select airlines from one or several countries. Labels include the market code. Leave empty to return every comparable airline in the chosen scope.</td>
-      </tr>
-<tr>
-        <td><code>reportUrl</code></td>
-        <td>string</td>
-        <td>Optional official report URL for a historical backfill when one specific market is selected. It cannot be combined with All markets.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>Optional Apify dataset ID. The Actor appends the same normalized benchmark rows for dashboards or data pipelines.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Optional ID copied into every row so this run can be joined with your workflow metadata.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>market</code></td><td>string</td><td>Choose All markets for international comparison, or one market for a country-specific benchmark. International scores normalize each airline&#39;s position within its local peer cohort.</td></tr>
+<tr><td><code>airlines</code></td><td>array</td><td>Select airlines from one or several countries. Labels include the market code. Leave empty to return every comparable airline in the chosen scope.</td></tr>
+<tr><td><code>reportUrl</code></td><td>string</td><td>Optional official report URL for a historical backfill when one specific market is selected. It cannot be combined with All markets.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/airline-reliability-complaint-benchmark</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/sales-revops/airline-reliability-complaint-benchmark" rel="noopener">Compare US airlines by delays, cancellations, and complaints with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/sales-revops/airline-reliability-complaint-benchmark" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/airline-reliability-complaint-benchmark" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../chess-ratings-aggregator/">Compare chess player ratings across platforms</a></li>
+<li><a href="../competitor-battle-card-generator/">Create sales battle cards for competitors</a></li>
+<li><a href="../conference-events-scout/">Find industry conferences and events</a></li>
+<li><a href="../crm-account-research-agent/">Research CRM accounts before sales calls</a></li>
+<li><a href="../crm-hygiene-deduplication-engine/">Find and merge duplicate CRM contacts</a></li>
+<li><a href="../email-list-hygiene/">Clean and verify an email list</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

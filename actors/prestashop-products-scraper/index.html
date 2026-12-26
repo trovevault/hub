@@ -1,56 +1,108 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>PrestaShop Products Scraper — TroveVault Apify Actor</title>
-  <meta name="description" content="Use this actor to collect public PrestaShop catalog data without a webservice key. It discovers product pages through sitemaps and storefront HTML, then normali" />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/prestashop-products-scraper/" />
-  <meta property="og:title" content="PrestaShop Products Scraper" />
-  <meta property="og:description" content="Use this actor to collect public PrestaShop catalog data without a webservice key. It discovers product pages through sitemaps and storefront HTML, then normali" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/prestashop-products-scraper/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PrestaShop Products Scraper","applicationCategory":"E-Commerce Ops, Catalog & Margin","operatingSystem":"Cloud / Apify","description":"Use this actor to collect public PrestaShop catalog data without a webservice key. It discovers product pages through sitemaps and storefront HTML, then normalizes titles, prices, stock signals, SKUs, images, categories, or product URLs for price monitoring, competitor analysis, and market research.","url":"https://apify.com/trovevault/prestashop-products-scraper?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=prestashop-products-scraper","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Scrape PrestaShop store products and prices | TroveVault</title>
+<meta name="description" content="Use this actor to collect public PrestaShop catalog data without a webservice key." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/prestashop-products-scraper/" />
+<meta property="og:title" content="Scrape PrestaShop store products and prices" />
+<meta property="og:description" content="Use this actor to collect public PrestaShop catalog data without a webservice key." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/prestashop-products-scraper/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PrestaShop Products Scraper","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Use this actor to collect public PrestaShop catalog data without a webservice key. It discovers product pages through sitemaps and storefront HTML, then normalizes titles, prices, stock signals, SKUs, images, categories, or product URLs for price monitoring, competitor analysis, and market research.","url":"https://trovevault.github.io/hub/actors/prestashop-products-scraper/","sameAs":"https://apify.com/trovevault/prestashop-products-scraper","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"PrestaShop Products Scraper","item":"https://trovevault.github.io/hub/actors/prestashop-products-scraper/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / E-Commerce Ops, Catalog &amp; Margin</div>
-  <div class="card">
-    <div>
-      <span class="badge">ecommerce-ops</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>PrestaShop Products Scraper</h1>
-    <p>Use this actor to collect public PrestaShop catalog data without a webservice key. It discovers product pages through sitemaps and storefront HTML, then normalizes titles, prices, stock signals, SKUs, images, categories, or product URLs for price monitoring, competitor analysis, and market research.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/prestashop-products-scraper</code></p>
-    <a class="cta" href="https://apify.com/trovevault/prestashop-products-scraper?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=prestashop-products-scraper" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-prestashop-products-scraper": {
-      "url": "https://mcp.apify.com/?actors=trovevault/prestashop-products-scraper"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~prestashop-products-scraper/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / E-Commerce Ops, Catalog &amp; Margin</nav>
+<main>
+<section class="card">
+<h1>Scrape PrestaShop store products and prices</h1>
+<p>Use this actor to collect public PrestaShop catalog data without a webservice key. It discovers product pages through sitemaps and storefront HTML, then normalizes titles, prices, stock signals, SKUs, images, categories, or product URLs for price monitoring, competitor analysis, and market research.</p>
+<p>PrestaShop Products Scraper runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/prestashop-products-scraper?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=prestashop-products-scraper" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Check prices at your retailers</h3>
+<p>You represent clothing brands. Every retailer has its own site. See your brand next to the others.</p>
+<h3>Find stores that fit your brand</h3>
+<p>You sell wool sweaters to stores. You call stores without a plan. Call the ones with similar brands.</p>
+<h3>Match gifts to a budget</h3>
+<p>You buy gifts for a company. One store, three very different aisles. Decide on the aisle first.</p>
+<h3>Buy one jacket for the rain</h3>
+<p>You move to Brittany next month. You only want to buy it once. Compare them all before you try one.</p>
+<h3>See when they need more</h3>
+<p>You supply a store with socks. They only call when it is urgent. Call them first.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Compare the brands on comptoir-irlandais.com by price.</li>
+<li>Which brands does comptoir-irlandais.com carry?</li>
+<li>What does each department of comptoir-irlandais.com cost?</li>
+<li>Show me the jackets on comptoir-irlandais.com.</li>
+<li>What is in stock on comptoir-irlandais.com?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Product</td><td><code>title</code></td></tr>
+<tr><td>Brand</td><td><code>brand</code></td></tr>
+<tr><td>Price</td><td><code>price</code></td></tr>
+<tr><td>In stock</td><td><code>available</code></td></tr>
+<tr><td>SKU</td><td><code>sku</code></td></tr>
+<tr><td>Photos</td><td><code>imageCount</code></td></tr>
+<tr><td>Section</td><td><code>categories.2</code></td></tr>
+<tr><td>Platform</td><td><code>platform</code></td></tr>
+<tr><td>Currency</td><td><code>currency</code></td></tr>
+<tr><td>URL</td><td><code>url</code></td></tr>
+<tr><td>Discovered Via</td><td><code>discoveredVia</code></td></tr>
+<tr><td>Scraped At</td><td><code>scrapedAt</code></td></tr>
+<tr><td>Error</td><td><code>error</code></td></tr>
+<tr><td>Error Type</td><td><code>errorType</code></td></tr>
+<tr><td>Fix</td><td><code>fix</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Follow one brand in one store <span class="muted">(every week)</span></li>
+<li>Get the scarves only <span class="muted">(every week)</span></li>
+<li>Get products under 20 euros <span class="muted">(every week)</span></li>
+<li>List the jackets in one store <span class="muted">(every week)</span></li>
+<li>Know when your products need a refill <span class="muted">(every day)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+<li>Product: $1.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~prestashop-products-scraper/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -59,53 +111,40 @@
   ],
   &quot;maxProducts&quot;: 3
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>storeUrls</code> <span class="badge">required</span></td>
-        <td>array</td>
-        <td>One or more PrestaShop storefront domains or root URLs to scrape. The actor uses each value as the store entry point, discovers product pages through public storefront discovery paths, and extracts URLs, titles, prices, stock signals, SKUs, images, and categories. Accepts bare hostnames like `demo-store8x.motionseed.com` or full URLs like `https://demo-store8x.motionseed.com/en/`. Add multiple stores to compare assortments side by side in one run. Use storefront roots instead of product page URLs for the best coverage.</td>
-      </tr>
-<tr>
-        <td><code>maxProducts</code></td>
-        <td>integer</td>
-        <td>Maximum number of products to extract per store. The actor stops after this many product detail pages return usable product data. Use small values like 3 to 5 for quick smoke tests and daily checks, and larger values like 25 to 200 for fuller catalog snapshots. Higher values return more products but take longer and increase the chance of hitting weaker storefront pages.</td>
-      </tr>
-<tr>
-        <td><code>discoveryMode</code></td>
-        <td>string</td>
-        <td>Controls how product page URLs are discovered. `AUTO` uses the strongest public path first for PrestaShop, then falls back to other public sources until it reaches the requested cap. `SITEMAP_ONLY` is best when the storefront publishes clean product sitemaps. `HTML_ONLY` is useful for debugging pages when sitemap coverage is weak. Recommended: `AUTO` for most runs.</td>
-      </tr>
-<tr>
-        <td><code>requestTimeoutSecs</code></td>
-        <td>integer</td>
-        <td>HTTP timeout used for storefront requests. The actor applies this limit to sitemap downloads, HTML pages, and API discovery calls. Use 15 seconds for most stores and increase it when the storefront is slow or far from your region. Higher values reduce false timeouts but make failed requests take longer to finish.</td>
-      </tr>
-<tr>
-        <td><code>includeRawJsonLd</code></td>
-        <td>boolean</td>
-        <td>When enabled, the actor includes the parsed Product JSON-LD object in each successful dataset item when the storefront exposes it. This is useful for QA, debugging, and schema comparison across stores. Leave it disabled for smaller datasets unless you need the raw source object.</td>
-      </tr>
-<tr>
-        <td><code>proxyConfiguration</code></td>
-        <td>object</td>
-        <td>Proxy settings for storefront requests. The actor applies this configuration to discovery requests, sitemap downloads, product pages, and supported API calls. Enable Apify Proxy, ideally residential groups, when the target store returns HTTP 403, 429, 526, Cloudflare blocks, or country-specific bot defenses. Leave it disabled for open storefronts to keep runs simpler and lower cost.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>ID of an existing Apify dataset to append results to, in addition to the default run dataset. Leave blank to use only the default run dataset.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>ID of an existing Apify actor run to associate results with. Used for pipeline chaining and multi-step workflows. Leave blank for standalone runs.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>storeUrls</code> <span class="badge">required</span></td><td>array</td><td>One or more PrestaShop storefront domains or root URLs to scrape. The actor uses each value as the store entry point, discovers product pages through public storefront discovery paths, and extracts URLs, titles, prices, stock signals, SKUs, images, and...</td></tr>
+<tr><td><code>maxProducts</code></td><td>integer</td><td>Maximum number of products to extract per store. The actor stops after this many product detail pages return usable product data. Use small values like 3 to 5 for quick smoke tests and daily checks, and larger values like 25 to 200 for fuller catalog...</td></tr>
+<tr><td><code>discoveryMode</code></td><td>string</td><td>Controls how product page URLs are discovered. `AUTO` uses the strongest public path first for PrestaShop, then falls back to other public sources until it reaches the requested cap. `SITEMAP_ONLY` is best when the storefront publishes clean product sitemaps.</td></tr>
+<tr><td><code>requestTimeoutSecs</code></td><td>integer</td><td>HTTP timeout used for storefront requests. The actor applies this limit to sitemap downloads, HTML pages, and API discovery calls. Use 15 seconds for most stores and increase it when the storefront is slow or far from your region.</td></tr>
+<tr><td><code>includeRawJsonLd</code></td><td>boolean</td><td>When enabled, the actor includes the parsed Product JSON-LD object in each successful dataset item when the storefront exposes it. This is useful for QA, debugging, and schema comparison across stores.</td></tr>
+<tr><td><code>proxyConfiguration</code></td><td>object</td><td>Proxy settings for storefront requests. The actor applies this configuration to discovery requests, sitemap downloads, product pages, and supported API calls.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/prestashop-products-scraper</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/ecommerce-ops/prestashop-products-scraper" rel="noopener">Scrape PrestaShop store products and prices with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/ecommerce-ops/prestashop-products-scraper" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/prestashop-products-scraper" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../shopify-products-scraper/">Scrape Shopify store products and prices</a></li>
+<li><a href="../shopware-products-scraper/">Scrape Shopware store products and prices</a></li>
+<li><a href="../bigcommerce-products-scraper/">Scrape BigCommerce store products and prices</a></li>
+<li><a href="../kkami-products-scraper/">Scrape KKAMI product data and prices</a></li>
+<li><a href="../woocommerce-products-scraper/">Scrape WooCommerce store products and prices</a></li>
+<li><a href="../redfin-property-discovery-scraper/">Scrape Redfin property listings</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

@@ -1,56 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>E-Commerce Tech Stack Detector — TroveVault Apify Actor</title>
-  <meta name="description" content="Instantly detect which e-commerce platform any online store is running and which apps and technologies are installed, all from a simple URL input. No API key re" />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/e-commerce-tech-stack-detector/" />
-  <meta property="og:title" content="E-Commerce Tech Stack Detector" />
-  <meta property="og:description" content="Instantly detect which e-commerce platform any online store is running and which apps and technologies are installed, all from a simple URL input. No API key re" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/e-commerce-tech-stack-detector/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"E-Commerce Tech Stack Detector","applicationCategory":"E-Commerce Ops, Catalog & Margin","operatingSystem":"Cloud / Apify","description":"Instantly detect which e-commerce platform any online store is running and which apps and technologies are installed, all from a simple URL input. No API key required.","url":"https://apify.com/trovevault/e-commerce-tech-stack-detector?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=e-commerce-tech-stack-detector","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Detect the tech stack of online stores | TroveVault</title>
+<meta name="description" content="Instantly detect which e-commerce platform any online store is running and which apps and technologies are installed, all from a simple URL input." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/e-commerce-tech-stack-detector/" />
+<meta property="og:title" content="Detect the tech stack of online stores" />
+<meta property="og:description" content="Instantly detect which e-commerce platform any online store is running and which apps and technologies are installed, all from a simple URL input." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/e-commerce-tech-stack-detector/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"E-Commerce Tech Stack Detector","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Instantly detect which e-commerce platform any online store is running and which apps and technologies are installed, all from a simple URL input. No API key required.","url":"https://trovevault.github.io/hub/actors/e-commerce-tech-stack-detector/","sameAs":"https://apify.com/trovevault/e-commerce-tech-stack-detector","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"E-Commerce Tech Stack Detector","item":"https://trovevault.github.io/hub/actors/e-commerce-tech-stack-detector/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / E-Commerce Ops, Catalog &amp; Margin</div>
-  <div class="card">
-    <div>
-      <span class="badge">ecommerce-ops</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>E-Commerce Tech Stack Detector</h1>
-    <p>Instantly detect which e-commerce platform any online store is running and which apps and technologies are installed, all from a simple URL input. No API key required.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/e-commerce-tech-stack-detector</code></p>
-    <a class="cta" href="https://apify.com/trovevault/e-commerce-tech-stack-detector?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=e-commerce-tech-stack-detector" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-e-commerce-tech-stack-detector": {
-      "url": "https://mcp.apify.com/?actors=trovevault/e-commerce-tech-stack-detector"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~e-commerce-tech-stack-detector/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / E-Commerce Ops, Catalog &amp; Margin</nav>
+<main>
+<section class="card">
+<h1>Detect the tech stack of online stores</h1>
+<p>Instantly detect which e-commerce platform any online store is running and which apps and technologies are installed, all from a simple URL input. No API key required.</p>
+<p>E-Commerce Tech Stack Detector runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/e-commerce-tech-stack-detector?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=e-commerce-tech-stack-detector" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Choose apps that others rely on</h3>
+<p>You run a growing store. The app store has thousands of options. Build a short list to try.</p>
+<h3>Decide how many apps are too many</h3>
+<p>You care about store speed. Every team wants one more app. Set a limit for your own store.</p>
+<h3>See what stores like yours use</h3>
+<p>You’re moving to a new email tool. Every review site says something else. Book demos with the top two.</p>
+<h3>Know who your rivals work with</h3>
+<p>You sell a review app. Rivals only show their best logos. Plan which stores to talk to.</p>
+<h3>Decide if you need pay later</h3>
+<p>You run a mid-size store. Providers promise more sales, of course. Ask providers for real examples.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Which apps do these stores have in common?</li>
+<li>How many apps does each of these stores load?</li>
+<li>Which email tools do these stores use?</li>
+<li>Which review app does each store use?</li>
+<li>Which of these stores offer pay later?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Store</td><td><code>domain</code></td></tr>
+<tr><td>Platform</td><td><code>platform</code></td></tr>
+<tr><td>Confidence</td><td><code>platformConfidence</code></td></tr>
+<tr><td>Apps found</td><td><code>totalAppsDetected</code></td></tr>
+<tr><td>Address</td><td><code>url</code></td></tr>
+<tr><td>All Apps</td><td><code>allApps</code></td></tr>
+<tr><td>Scraped At</td><td><code>scrapedAt</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Find stores that use a certain app <span class="muted">(every week)</span></li>
+<li>Find stores with a long list of apps <span class="muted">(every month)</span></li>
+<li>List stores that use Attentive <span class="muted">(every week)</span></li>
+<li>Spot stores that use Judge.me <span class="muted">(every week)</span></li>
+<li>Find stores that show Klarna <span class="muted">(every month)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Store Details: $1.00 per 1,000</li>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~e-commerce-tech-stack-detector/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -66,33 +110,42 @@
     }
   ]
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>startUrls</code> <span class="badge">required</span></td>
-        <td>array</td>
-        <td>Homepage URLs of e-commerce stores to analyse. Use the store homepage, not a product, category, or checkout page. The detector scans homepage HTML and scripts to fingerprint the platform (Shopify, WooCommerce, Magento, etc.) and installed apps (Klaviyo, Gorgias, Klarna, etc.). Add up to 1,000 stores per run; duplicate URLs are skipped automatically.</td>
-      </tr>
-<tr>
-        <td><code>proxyConfiguration</code></td>
-        <td>object</td>
-        <td>Optional proxy settings. Use Apify Residential proxies if stores block datacenter IPs.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>ID of an existing Apify dataset to push results into in addition to the default dataset. Useful for combining results from multiple runs or integrating with downstream actors.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>ID of a previous actor run to associate this run with. Used for chaining actors in multi-step pipelines.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>startUrls</code> <span class="badge">required</span></td><td>array</td><td>Homepage URLs of e-commerce stores to analyse. Use the store homepage, not a product, category, or checkout page. The detector scans homepage HTML and scripts to fingerprint the platform (Shopify, WooCommerce, Magento, etc.) and installed apps (Klaviyo,...</td></tr>
+<tr><td><code>proxyConfiguration</code></td><td>object</td><td>Optional proxy settings. Use Apify Residential proxies if stores block datacenter IPs.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/e-commerce-tech-stack-detector</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/ecommerce-ops/e-commerce-tech-stack-detector" rel="noopener">Detect the tech stack of online stores with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/ecommerce-ops/e-commerce-tech-stack-detector" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/e-commerce-tech-stack-detector" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Watch it in use</h2>
+<ul>
+<li><a href="https://youtube.com/shorts/ZOE8zZ-am2I" rel="noopener">See the Apps Behind Any Online Store</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../e-commerce-store-data-enricher/">Enrich a list of online stores with company data</a></li>
+<li><a href="../ecommerce-theme-detector/">Detect the theme of Shopify and other online stores</a></li>
+<li><a href="../job-posting-age-anomaly-detector/">Find old and reposted job ads</a></li>
+<li><a href="../ai-commerce-agent-readiness-auditor/">Check if an online store is ready for AI shopping agents</a></li>
+<li><a href="../ecommerce-checkout-pixel-monitor/">Check that checkout and conversion pixels work</a></li>
+<li><a href="../ecommerce-migration-risk-auditor/">Audit an online store before a platform migration</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

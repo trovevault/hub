@@ -1,118 +1,153 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>World Cup Results &amp; Tables — TroveVault Apify Actor</title>
-  <meta name="description" content="Extracts World Cup fixtures, results, scores, teams, groups, venues, and tables. Export data, run via API, schedule and monitor runs, or integrate with other to" />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/world-cup-results-tables/" />
-  <meta property="og:title" content="World Cup Results &amp; Tables" />
-  <meta property="og:description" content="Extracts World Cup fixtures, results, scores, teams, groups, venues, and tables. Export data, run via API, schedule and monitor runs, or integrate with other to" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/world-cup-results-tables/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"World Cup Results & Tables","applicationCategory":"Data Validation & Stateless ETL","operatingSystem":"Cloud / Apify","description":"Extracts World Cup fixtures, results, scores, teams, groups, venues, and tables. Export data, run via API, schedule and monitor runs, or integrate with other tools.","url":"https://apify.com/trovevault/world-cup-results-tables?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=world-cup-results-tables","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Get World Cup results and tables | TroveVault</title>
+<meta name="description" content="Extracts World Cup fixtures, results, scores, teams, groups, venues, and tables." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/world-cup-results-tables/" />
+<meta property="og:title" content="Get World Cup results and tables" />
+<meta property="og:description" content="Extracts World Cup fixtures, results, scores, teams, groups, venues, and tables." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/world-cup-results-tables/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"World Cup Results & Tables","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Extracts World Cup fixtures, results, scores, teams, groups, venues, and tables. Export data, run via API, schedule and monitor runs, or integrate with other tools.","url":"https://trovevault.github.io/hub/actors/world-cup-results-tables/","sameAs":"https://apify.com/trovevault/world-cup-results-tables","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"World Cup Results & Tables","item":"https://trovevault.github.io/hub/actors/world-cup-results-tables/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Data Validation &amp; Stateless ETL</div>
-  <div class="card">
-    <div>
-      <span class="badge">data-etl</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>World Cup Results &amp; Tables</h1>
-    <p>Extracts World Cup fixtures, results, scores, teams, groups, venues, and tables. Export data, run via API, schedule and monitor runs, or integrate with other tools.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/world-cup-results-tables</code></p>
-    <a class="cta" href="https://apify.com/trovevault/world-cup-results-tables?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=world-cup-results-tables" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-world-cup-results-tables": {
-      "url": "https://mcp.apify.com/?actors=trovevault/world-cup-results-tables"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~world-cup-results-tables/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Data Validation &amp; Stateless ETL</nav>
+<main>
+<section class="card">
+<h1>Get World Cup results and tables</h1>
+<p>Extracts World Cup fixtures, results, scores, teams, groups, venues, and tables. Export data, run via API, schedule and monitor runs, or integrate with other tools.</p>
+<p>World Cup Results &amp; Tables runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/world-cup-results-tables?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=world-cup-results-tables" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Look back at the big scores</h3>
+<p>You write for a sports site. You remember the final, not the rest. Turn the list into a story.</p>
+<h3>See how often groups end level</h3>
+<p>You run an office bracket pool. Everyone forgets to pick draws. Remind people that draws happen.</p>
+<h3>Know when a night could run long</h3>
+<p>You run a soccer watch party. You promised people an end time. Keep the venue a bit longer.</p>
+<h3>See how matches were spread out</h3>
+<p>You study sports tourism. The schedule is a long list of dates. Compare the host cities.</p>
+<h3>Prepare for a half with no goals</h3>
+<p>You make half-time shows. With no goals, there’s nothing to replay. Keep a backup segment ready.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Show me the big scores from the 2026 World Cup.</li>
+<li>Which group had the most draws at the 2026 World Cup?</li>
+<li>Which matches went to extra time in the 2026 World Cup?</li>
+<li>Which city hosted the most World Cup 2026 matches?</li>
+<li>How many World Cup 2026 group matches were 0-0 at half-time?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Team 1</td><td><code>homeTeam</code></td></tr>
+<tr><td>Team 1 goals</td><td><code>homeScore</code></td></tr>
+<tr><td>Team 2</td><td><code>awayTeam</code></td></tr>
+<tr><td>Team 2 goals</td><td><code>awayScore</code></td></tr>
+<tr><td>Round</td><td><code>round</code></td></tr>
+<tr><td>Date</td><td><code>localDate</code></td></tr>
+<tr><td>Stage</td><td><code>stage</code></td></tr>
+<tr><td>Group</td><td><code>group</code></td></tr>
+<tr><td>Winner</td><td><code>winner</code></td></tr>
+<tr><td>Half-time team 1</td><td><code>halfTimeHomeScore</code></td></tr>
+<tr><td>Half-time team 2</td><td><code>halfTimeAwayScore</code></td></tr>
+<tr><td>Status</td><td><code>status</code></td></tr>
+<tr><td>Venue</td><td><code>venue</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>List the high scores of the tournament <span class="muted">(every month)</span></li>
+<li>List matches level after ninety minutes <span class="muted">(every month)</span></li>
+<li>List matches that went to extra time <span class="muted">(every month)</span></li>
+<li>List the matches played near New York <span class="muted">(every month)</span></li>
+<li>List matches with a first-half goal <span class="muted">(every month)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+<li>Match or Standing: $1.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~world-cup-results-tables/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
   &quot;year&quot;: &quot;2026&quot;
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>year</code> <span class="badge">required</span></td>
-        <td>string</td>
-        <td>World Cup tournament year to retrieve. The default is 2026 for the Canada, Mexico, and USA tournament. Earlier supported tournaments are included for historical dashboards and comparisons.</td>
-      </tr>
-<tr>
-        <td><code>stage</code></td>
-        <td>string</td>
-        <td>Tournament stage to return. Use all for the full tournament, group for group-stage matches and tables, or knockout for knockout-round match rows only.</td>
-      </tr>
-<tr>
-        <td><code>group</code></td>
-        <td>string</td>
-        <td>Optional group filter. Leave as all to include every group. Group tables are calculated only from completed group matches.</td>
-      </tr>
-<tr>
-        <td><code>team</code></td>
-        <td>string</td>
-        <td>Optional team name filter. When filled, match rows include only games where either team contains this text. Leave blank for the full selected tournament scope.</td>
-      </tr>
-<tr>
-        <td><code>includeMatches</code></td>
-        <td>boolean</td>
-        <td>Whether to return match rows with dates, teams, venues, scores, stage, group, status, and winner.</td>
-      </tr>
-<tr>
-        <td><code>includeGroupTables</code></td>
-        <td>boolean</td>
-        <td>Whether to calculate and return group standings from completed group-stage matches. Knockout matches never affect group tables.</td>
-      </tr>
-<tr>
-        <td><code>completedOnly</code></td>
-        <td>boolean</td>
-        <td>When enabled, match rows include only games that already have a full-time score. Group tables are always calculated from completed group-stage matches.</td>
-      </tr>
-<tr>
-        <td><code>maxMatches</code></td>
-        <td>integer</td>
-        <td>Maximum match rows to return after filters. Use a small value for test runs and scheduled checks, or a larger value for full-tournament exports.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>ID of an existing Apify dataset to append results to, in addition to the default Matches and Group Tables outputs. Use this when chaining scheduled World Cup updates into a long-lived dashboard dataset.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>ID of an existing Apify actor run or workflow step to associate with output rows. The actor copies this value into each row when provided.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>year</code> <span class="badge">required</span></td><td>string</td><td>World Cup tournament year to retrieve. The default is 2026 for the Canada, Mexico, and USA tournament. Earlier supported tournaments are included for historical dashboards and comparisons.</td></tr>
+<tr><td><code>stage</code></td><td>string</td><td>Tournament stage to return. Use all for the full tournament, group for group-stage matches and tables, or knockout for knockout-round match rows only.</td></tr>
+<tr><td><code>group</code></td><td>string</td><td>Optional group filter. Leave as all to include every group. Group tables are calculated only from completed group matches.</td></tr>
+<tr><td><code>team</code></td><td>string</td><td>Optional team name filter. When filled, match rows include only games where either team contains this text. Leave blank for the full selected tournament scope.</td></tr>
+<tr><td><code>includeMatches</code></td><td>boolean</td><td>Whether to return match rows with dates, teams, venues, scores, stage, group, status, and winner.</td></tr>
+<tr><td><code>includeGroupTables</code></td><td>boolean</td><td>Whether to calculate and return group standings from completed group-stage matches. Knockout matches never affect group tables.</td></tr>
+<tr><td><code>completedOnly</code></td><td>boolean</td><td>When enabled, match rows include only games that already have a full-time score. Group tables are always calculated from completed group-stage matches.</td></tr>
+<tr><td><code>maxMatches</code></td><td>integer</td><td>Maximum match rows to return after filters. Use a small value for test runs and scheduled checks, or a larger value for full-tournament exports.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/world-cup-results-tables</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/data-etl/world-cup-results-tables" rel="noopener">Get World Cup results and tables with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/data-etl/world-cup-results-tables" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/world-cup-results-tables" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Watch it in use</h2>
+<ul>
+<li><a href="https://youtube.com/shorts/Hs_GcV5BSfI" rel="noopener">Ask Your AI Assistant About World Cup Venues</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../club-world-cup-results-tables/">Get Club World Cup results and tables</a></li>
+<li><a href="../gold-cup-results-tables/">Get CONCACAF Gold Cup results and tables</a></li>
+<li><a href="../champions-league-results-tables/">Get Champions League results and tables</a></li>
+<li><a href="../copa-america-results-tables/">Get Copa America results and tables</a></li>
+<li><a href="../copa-libertadores-results-tables/">Get Copa Libertadores results and tables</a></li>
+<li><a href="../france-football-results-tables/">Get French football results and Ligue 1 tables</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

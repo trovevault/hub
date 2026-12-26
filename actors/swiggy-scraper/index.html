@@ -1,56 +1,115 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Swiggy Scraper — TroveVault Apify Actor</title>
-  <meta name="description" content="Extract Swiggy restaurant listings, cuisines, INR cost for two, ratings, delivery times, locality, and images across Indian cities by keyword or direct URL." />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/swiggy-scraper/" />
-  <meta property="og:title" content="Swiggy Scraper" />
-  <meta property="og:description" content="Extract Swiggy restaurant listings, cuisines, INR cost for two, ratings, delivery times, locality, and images across Indian cities by keyword or direct URL." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/swiggy-scraper/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Swiggy Scraper","applicationCategory":"Specialized Scrapers & Market Intelligence","operatingSystem":"Cloud / Apify","description":"Extract Swiggy restaurant listings, cuisines, INR cost for two, ratings, delivery times, locality, and images across Indian cities by keyword or direct URL.","url":"https://apify.com/trovevault/swiggy-scraper?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=swiggy-scraper","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Scrape Swiggy restaurants and ratings in India | TroveVault</title>
+<meta name="description" content="Extract Swiggy restaurant listings, cuisines, INR cost for two, ratings, delivery times, locality, and images across Indian cities by keyword or direct..." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/swiggy-scraper/" />
+<meta property="og:title" content="Scrape Swiggy restaurants and ratings in India" />
+<meta property="og:description" content="Extract Swiggy restaurant listings, cuisines, INR cost for two, ratings, delivery times, locality, and images across Indian cities by keyword or direct..." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/swiggy-scraper/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Swiggy Scraper","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Extract Swiggy restaurant listings, cuisines, INR cost for two, ratings, delivery times, locality, and images across Indian cities by keyword or direct URL.","url":"https://trovevault.github.io/hub/actors/swiggy-scraper/","sameAs":"https://apify.com/trovevault/swiggy-scraper","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Swiggy Scraper","item":"https://trovevault.github.io/hub/actors/swiggy-scraper/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Specialized Scrapers &amp; Market Intelligence</div>
-  <div class="card">
-    <div>
-      <span class="badge">scrapers-intelligence</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Swiggy Scraper</h1>
-    <p>Extract Swiggy restaurant listings, cuisines, INR cost for two, ratings, delivery times, locality, and images across Indian cities by keyword or direct URL.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/swiggy-scraper</code></p>
-    <a class="cta" href="https://apify.com/trovevault/swiggy-scraper?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=swiggy-scraper" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-swiggy-scraper": {
-      "url": "https://mcp.apify.com/?actors=trovevault/swiggy-scraper"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~swiggy-scraper/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Specialized Scrapers &amp; Market Intelligence</nav>
+<main>
+<section class="card">
+<h1>Scrape Swiggy restaurants and ratings in India</h1>
+<p>Extract Swiggy restaurant listings, cuisines, INR cost for two, ratings, delivery times, locality, and images across Indian cities by keyword or direct URL.</p>
+<p>Swiggy Scraper runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/swiggy-scraper?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=swiggy-scraper" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Promise a delivery time you can keep</h3>
+<p>You’re opening a delivery kitchen. You don’t know what’s normal. Set your delivery promise.</p>
+<h3>Know what they cook besides biryani</h3>
+<p>You supply restaurant kitchens. You call without knowing the menu. Bring the right samples.</p>
+<h3>Set a food budget for Hyderabad</h3>
+<p>You’re planning a trip to India. Travel blogs are out of date. Decide what to spend on dinner.</p>
+<h3>Shortlist places for your next story</h3>
+<p>You write about food. You can’t eat biryani every day. Choose which ones to visit.</p>
+<h3>Decide what to add next to biryani</h3>
+<p>You’re writing a restaurant menu. You don’t want to price it wrong. Choose a cuisine and a price.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Which biryani places deliver fastest in Hyderabad?</li>
+<li>What else do biryani restaurants in Hyderabad serve?</li>
+<li>What does biryani for two cost in Hyderabad?</li>
+<li>Which biryani restaurants have the best ratings?</li>
+<li>How does cost for two vary by cuisine in Hyderabad?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Restaurant</td><td><code>title</code></td></tr>
+<tr><td>Delivery, minutes</td><td><code>deliveryTimeMinutes</code></td></tr>
+<tr><td>Rating</td><td><code>rating</code></td></tr>
+<tr><td>Cost for two</td><td><code>price</code></td></tr>
+<tr><td>City</td><td><code>city</code></td></tr>
+<tr><td>Open now</td><td><code>isOpen</code></td></tr>
+<tr><td>First cuisine</td><td><code>cuisines.0</code></td></tr>
+<tr><td>Second cuisine</td><td><code>cuisines.1</code></td></tr>
+<tr><td>Ratings</td><td><code>ratingCount</code></td></tr>
+<tr><td>Currency</td><td><code>currency</code></td></tr>
+<tr><td>Cost For Two</td><td><code>costForTwo</code></td></tr>
+<tr><td>URL</td><td><code>url</code></td></tr>
+<tr><td>Image</td><td><code>featuredImage</code></td></tr>
+<tr><td>Country</td><td><code>country</code></td></tr>
+<tr><td>Locality</td><td><code>locality</code></td></tr>
+<tr><td>Area</td><td><code>areaName</code></td></tr>
+<tr><td>Cuisines</td><td><code>cuisines</code></td></tr>
+<tr><td>Discount</td><td><code>discount</code></td></tr>
+<tr><td>ID</td><td><code>id</code></td></tr>
+<tr><td>Platform</td><td><code>platform</code></td></tr>
+<tr><td>Search Term</td><td><code>searchTerm</code></td></tr>
+<tr><td>Scraped At</td><td><code>scrapedAt</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Get restaurants that deliver in 30 minutes <span class="muted">(every day)</span></li>
+<li>Find restaurants that also cook Chinese <span class="muted">(every week)</span></li>
+<li>List the pricier biryani restaurants <span class="muted">(every month)</span></li>
+<li>Get the top rated biryani places, weekly <span class="muted">(every week)</span></li>
+<li>Find dinners for two under ₹250 <span class="muted">(every week)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Product: $1.00 per 1,000</li>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~swiggy-scraper/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -59,58 +118,42 @@
   ],
   &quot;maxResultsPerSearch&quot;: 20
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>searchTerms</code></td>
-        <td>array</td>
-        <td>Keywords to search on Swiggy (for example dish, cuisine, or restaurant name). Leave empty to collect top restaurants in the selected city. Format: one keyword or phrase per line. Examples: biryani, pizza, dosa, burgers. Default: empty when searchUrls is provided, or all city restaurants when both are empty.</td>
-      </tr>
-<tr>
-        <td><code>searchUrls</code></td>
-        <td>array</td>
-        <td>Direct Swiggy city or restaurant URLs to scrape alongside or instead of keyword searches. Format: full https:// URLs on swiggy.com. Examples: https://www.swiggy.com/city/bangalore or https://www.swiggy.com/city/bangalore/andhra-gunpowder-pulikeshi-nagar-frazer-town-rest382471. Default: empty.</td>
-      </tr>
-<tr>
-        <td><code>city</code></td>
-        <td>string</td>
-        <td>Indian city to search for Swiggy restaurants. What it does: targets restaurant availability, delivery times, and pricing for the selected city. Default: bangalore.</td>
-      </tr>
-<tr>
-        <td><code>minRating</code></td>
-        <td>number</td>
-        <td>Minimum average star rating (0 to 5). What it does: excludes restaurants rated below this threshold. Format: decimal or integer between 0 and 5. Examples: 3.5, 4.0, 4.5, or leave empty for no minimum. Default: unset.</td>
-      </tr>
-<tr>
-        <td><code>sortBy</code></td>
-        <td>string</td>
-        <td>Sort order applied to collected Swiggy restaurants. What it does: controls how returned restaurants are ordered. Format: enum value. Examples: relevance, rating_high_to_low, delivery_time, cost_low_to_high, or cost_high_to_low. Default: relevance.</td>
-      </tr>
-<tr>
-        <td><code>maxResultsPerSearch</code></td>
-        <td>integer</td>
-        <td>Maximum number of unique restaurants to collect per search term or direct URL. What it does: caps collection to control runtime and cost. Format: positive integer between 1 and 500. Examples: 20, 60, 100. Default: 60.</td>
-      </tr>
-<tr>
-        <td><code>proxyConfiguration</code></td>
-        <td>object</td>
-        <td>Optional Apify Proxy settings used as an automatic fallback when direct requests receive HTTP 403 or 429. Format: standard Apify proxyConfiguration JSON object. Default: {&quot;useApifyProxy&quot;: false}.</td>
-      </tr>
-<tr>
-        <td><code>maxConcurrency</code></td>
-        <td>integer</td>
-        <td>Maximum number of concurrent search or listing requests. What it does: controls parallel throughput while avoiding rate limits. Format: integer between 1 and 20. Default: 5.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Optional parent run identifier to load upstream search URLs or terms from its default dataset. Format: 17-character Apify run ID or leave blank to skip. Default: empty.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>searchTerms</code></td><td>array</td><td>Keywords to search on Swiggy (for example dish, cuisine, or restaurant name). Leave empty to collect top restaurants in the selected city. Format: one keyword or phrase per line. Examples: biryani, pizza, dosa, burgers.</td></tr>
+<tr><td><code>searchUrls</code></td><td>array</td><td>Direct Swiggy city or restaurant URLs to scrape alongside or instead of keyword searches. Format: full https:// URLs on swiggy.com. Examples: https://www.swiggy.com/city/bangalore or...</td></tr>
+<tr><td><code>city</code></td><td>string</td><td>Indian city to search for Swiggy restaurants. What it does: targets restaurant availability, delivery times, and pricing for the selected city. Default: bangalore.</td></tr>
+<tr><td><code>minRating</code></td><td>number</td><td>Minimum average star rating (0 to 5). What it does: excludes restaurants rated below this threshold. Format: decimal or integer between 0 and 5. Examples: 3.5, 4.0, 4.5, or leave empty for no minimum. Default: unset.</td></tr>
+<tr><td><code>sortBy</code></td><td>string</td><td>Sort order applied to collected Swiggy restaurants. What it does: controls how returned restaurants are ordered. Format: enum value. Examples: relevance, rating_high_to_low, delivery_time, cost_low_to_high, or cost_high_to_low. Default: relevance.</td></tr>
+<tr><td><code>maxResultsPerSearch</code></td><td>integer</td><td>Maximum number of unique restaurants to collect per search term or direct URL. What it does: caps collection to control runtime and cost. Format: positive integer between 1 and 500. Examples: 20, 60, 100. Default: 60.</td></tr>
+<tr><td><code>proxyConfiguration</code></td><td>object</td><td>Optional Apify Proxy settings used as an automatic fallback when direct requests receive HTTP 403 or 429. Format: standard Apify proxyConfiguration JSON object. Default: {&quot;useApifyProxy&quot;: false}.</td></tr>
+<tr><td><code>maxConcurrency</code></td><td>integer</td><td>Maximum number of concurrent search or listing requests. What it does: controls parallel throughput while avoiding rate limits. Format: integer between 1 and 20. Default: 5.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/swiggy-scraper</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/scrapers-intelligence/swiggy-scraper" rel="noopener">Scrape Swiggy restaurants and ratings in India with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/scrapers-intelligence/swiggy-scraper" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/swiggy-scraper" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../takealot-product-scraper/">Scrape Takealot product data and prices</a></li>
+<li><a href="../vinted-scraper-monitor/">Scrape Vinted listings and find new items</a></li>
+<li><a href="../wallapop-product-scraper/">Scrape Wallapop listings and prices</a></li>
+<li><a href="../woocommerce-products-scraper/">Scrape WooCommerce store products and prices</a></li>
+<li><a href="../zomato-scraper/">Scrape Zomato restaurants and ratings in India</a></li>
+<li><a href="../autoscout24-scraper/">Scrape AutoScout24 car listings and prices</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

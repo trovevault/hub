@@ -1,56 +1,102 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Email List Hygiene — TroveVault Apify Actor</title>
-  <meta name="description" content="Validate and clean email lists before sending campaigns. Checks format validity, MX records, disposable domains, role-based addresses, and domain blacklists — w" />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/email-list-hygiene/" />
-  <meta property="og:title" content="Email List Hygiene" />
-  <meta property="og:description" content="Validate and clean email lists before sending campaigns. Checks format validity, MX records, disposable domains, role-based addresses, and domain blacklists — w" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/email-list-hygiene/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Email List Hygiene","applicationCategory":"Sales Ops & Revenue Intelligence","operatingSystem":"Cloud / Apify","description":"Validate and clean email lists before sending campaigns. Checks format validity, MX records, disposable domains, role-based addresses, and domain blacklists — with one record per email and full breakdown of every check performed.","url":"https://apify.com/trovevault/email-list-hygiene?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=email-list-hygiene","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Clean and verify an email list | TroveVault</title>
+<meta name="description" content="Validate and clean email lists before sending campaigns. Checks format validity, MX records, disposable domains, role-based addresses, and domain..." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/email-list-hygiene/" />
+<meta property="og:title" content="Clean and verify an email list" />
+<meta property="og:description" content="Validate and clean email lists before sending campaigns. Checks format validity, MX records, disposable domains, role-based addresses, and domain..." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/email-list-hygiene/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Email List Hygiene","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Validate and clean email lists before sending campaigns. Checks format validity, MX records, disposable domains, role-based addresses, and domain blacklists — with one record per email and full breakdown of every check performed.","url":"https://trovevault.github.io/hub/actors/email-list-hygiene/","sameAs":"https://apify.com/trovevault/email-list-hygiene","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Email List Hygiene","item":"https://trovevault.github.io/hub/actors/email-list-hygiene/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Sales Ops &amp; Revenue Intelligence</div>
-  <div class="card">
-    <div>
-      <span class="badge">sales-revops</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Email List Hygiene</h1>
-    <p>Validate and clean email lists before sending campaigns. Checks format validity, MX records, disposable domains, role-based addresses, and domain blacklists — with one record per email and full breakdown of every check performed.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/email-list-hygiene</code></p>
-    <a class="cta" href="https://apify.com/trovevault/email-list-hygiene?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=email-list-hygiene" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-email-list-hygiene": {
-      "url": "https://mcp.apify.com/?actors=trovevault/email-list-hygiene"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~email-list-hygiene/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Sales Ops &amp; Revenue Intelligence</nav>
+<main>
+<section class="card">
+<h1>Clean and verify an email list</h1>
+<p>Validate and clean email lists before sending campaigns. Checks format validity, MX records, disposable domains, role-based addresses, and domain blacklists — with one record per email and full breakdown of every check performed.</p>
+<p>Email List Hygiene runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/email-list-hygiene?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=email-list-hygiene" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Clean the list before you send</h3>
+<p>You send a monthly newsletter. Bad addresses hide in a long list. Send to the good ones first.</p>
+<h3>Know why an address is a problem</h3>
+<p>You run email campaigns. “Invalid” doesn’t tell you what to fix. Fix typos, drop the rest.</p>
+<h3>Count real sign-ups</h3>
+<p>You run a free trial. Temporary inboxes inflate your numbers. Ask those users for another address.</p>
+<h3>Write to people, not to a team inbox</h3>
+<p>You do sales outreach. Info and sales addresses fill your list. Look for a named contact.</p>
+<h3>Make sure receipts arrive</h3>
+<p>You run an online store. One typo, and the buyer hears nothing. Ask for a new address right away.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Check this list. How many addresses are good to use?</li>
+<li>Why were these addresses set aside?</li>
+<li>Which sign-ups used a temporary inbox?</li>
+<li>Which contacts on my list are shared inboxes?</li>
+<li>Can all these addresses receive email?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Domain</td><td><code>domain</code></td></tr>
+<tr><td>Status</td><td><code>status</code></td></tr>
+<tr><td>Format is valid</td><td><code>checks.formatValid</code></td></tr>
+<tr><td>Can receive email</td><td><code>checks.mxValid</code></td></tr>
+<tr><td>Throwaway inbox</td><td><code>checks.isDisposable</code></td></tr>
+<tr><td>Shared inbox</td><td><code>checks.isRoleBased</code></td></tr>
+<tr><td>Reason</td><td><code>reason</code></td></tr>
+<tr><td>Email</td><td><code>email</code></td></tr>
+<tr><td>Blacklisted</td><td><code>checks.isDomainBlacklisted</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Pass on only the addresses that are valid <span class="muted">(every day)</span></li>
+<li>Collect addresses with a typo to fix <span class="muted">(every week)</span></li>
+<li>Mark sign-ups from temporary inboxes <span class="muted">(every hour)</span></li>
+<li>Route shared inboxes to another campaign <span class="muted">(every day)</span></li>
+<li>Catch orders with an address that won’t work <span class="muted">(every hour)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Email: $1.00 per 1,000</li>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~email-list-hygiene/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -61,43 +107,38 @@
     &quot;test@nonexistentdomain12345.com&quot;
   ]
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>emails</code> <span class="badge">required</span></td>
-        <td>array</td>
-        <td>List of email addresses to validate. One per line. Example: john@example.com</td>
-      </tr>
-<tr>
-        <td><code>outputFilter</code></td>
-        <td>string</td>
-        <td>Which results to include in the output dataset. Use &#39;risky_and_invalid&#39; to export only emails that need action.</td>
-      </tr>
-<tr>
-        <td><code>checkDomainBlacklist</code></td>
-        <td>boolean</td>
-        <td>Check each domain against the Spamhaus Domain Block List via DNS. Adds latency (~200ms per unique domain). Enable for higher-confidence results.</td>
-      </tr>
-<tr>
-        <td><code>concurrency</code></td>
-        <td>integer</td>
-        <td>Number of emails to validate in parallel. Higher values are faster but increase DNS load. Recommended: 10–50.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>ID of an existing Apify dataset to push results into in addition to the default dataset. Useful for combining results from multiple runs or integrating with downstream actors.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>ID of a previous actor run to associate this run with. Used for chaining actors in multi-step pipelines.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>emails</code> <span class="badge">required</span></td><td>array</td><td>List of email addresses to validate. One per line. Example: john@example.com</td></tr>
+<tr><td><code>outputFilter</code></td><td>string</td><td>Which results to include in the output dataset. Use &#39;risky_and_invalid&#39; to export only emails that need action.</td></tr>
+<tr><td><code>checkDomainBlacklist</code></td><td>boolean</td><td>Check each domain against the Spamhaus Domain Block List via DNS. Adds latency (~200ms per unique domain). Enable for higher-confidence results.</td></tr>
+<tr><td><code>concurrency</code></td><td>integer</td><td>Number of emails to validate in parallel. Higher values are faster but increase DNS load. Recommended: 10–50.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/email-list-hygiene</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/sales-revops/email-list-hygiene" rel="noopener">Clean and verify an email list with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/sales-revops/email-list-hygiene" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/email-list-hygiene" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../crm-hygiene-deduplication-engine/">Find and merge duplicate CRM contacts</a></li>
+<li><a href="../email-subject-line-evaluator/">Compare and score email subject lines</a></li>
+<li><a href="../email-domain-blacklist-checker/">Check if an email domain is blacklisted</a></li>
+<li><a href="../github-emerging-repositories-radar/">Find fast-growing GitHub repositories</a></li>
+<li><a href="../global-corporate-ownership-resolver/">Look up company ownership and beneficial owners</a></li>
+<li><a href="../job-posting-age-anomaly-detector/">Find old and reposted job ads</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

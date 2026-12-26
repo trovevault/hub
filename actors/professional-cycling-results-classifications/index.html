@@ -1,56 +1,110 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Professional Cycling Results &amp; Classifications — TroveVault Apify Actor</title>
-  <meta name="description" content="Returns cycling race winners, stage results, GC, points, mountains, youth, and team classifications. Export data, run via API, schedule and monitor runs, or int" />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/professional-cycling-results-classifications/" />
-  <meta property="og:title" content="Professional Cycling Results &amp; Classifications" />
-  <meta property="og:description" content="Returns cycling race winners, stage results, GC, points, mountains, youth, and team classifications. Export data, run via API, schedule and monitor runs, or int" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/professional-cycling-results-classifications/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Professional Cycling Results & Classifications","applicationCategory":"Data Validation & Stateless ETL","operatingSystem":"Cloud / Apify","description":"Returns cycling race winners, stage results, GC, points, mountains, youth, and team classifications. Export data, run via API, schedule and monitor runs, or integrate with other tools.","url":"https://apify.com/trovevault/professional-cycling-results-classifications?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=professional-cycling-results-classifications","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Get professional cycling results and standings | TroveVault</title>
+<meta name="description" content="Returns cycling race winners, stage results, GC, points, mountains, youth, and team classifications." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/professional-cycling-results-classifications/" />
+<meta property="og:title" content="Get professional cycling results and standings" />
+<meta property="og:description" content="Returns cycling race winners, stage results, GC, points, mountains, youth, and team classifications." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/professional-cycling-results-classifications/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Professional Cycling Results & Classifications","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Returns cycling race winners, stage results, GC, points, mountains, youth, and team classifications. Export data, run via API, schedule and monitor runs, or integrate with other tools.","url":"https://trovevault.github.io/hub/actors/professional-cycling-results-classifications/","sameAs":"https://apify.com/trovevault/professional-cycling-results-classifications","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Professional Cycling Results & Classifications","item":"https://trovevault.github.io/hub/actors/professional-cycling-results-classifications/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Data Validation &amp; Stateless ETL</div>
-  <div class="card">
-    <div>
-      <span class="badge">data-etl</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Professional Cycling Results &amp; Classifications</h1>
-    <p>Returns cycling race winners, stage results, GC, points, mountains, youth, and team classifications. Export data, run via API, schedule and monitor runs, or integrate with other tools.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/professional-cycling-results-classifications</code></p>
-    <a class="cta" href="https://apify.com/trovevault/professional-cycling-results-classifications?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=professional-cycling-results-classifications" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-professional-cycling-results-classifications": {
-      "url": "https://mcp.apify.com/?actors=trovevault/professional-cycling-results-classifications"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~professional-cycling-results-classifications/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Data Validation &amp; Stateless ETL</nav>
+<main>
+<section class="card">
+<h1>Get professional cycling results and standings</h1>
+<p>Returns cycling race winners, stage results, GC, points, mountains, youth, and team classifications. Export data, run via API, schedule and monitor runs, or integrate with other tools.</p>
+<p>Professional Cycling Results &amp; Classifications runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/professional-cycling-results-classifications?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=professional-cycling-results-classifications" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Add a page for every big race</h3>
+<p>You keep a cycling history website. Results are spread over many sites. Use one format for all races.</p>
+<h3>Start class with something unexpected</h3>
+<p>You’re a geography teacher. Maps alone don’t wake anyone up. Use a bike race and a map.</p>
+<h3>See how often small teams win</h3>
+<p>You look for a team to sponsor. Big teams get all the offers. Look past the biggest name.</p>
+<h3>Choose riders who score every day</h3>
+<p>You play a fantasy cycling game. Winners cost too many points. Choose riders with many top tens.</p>
+<h3>Explain why depth matters</h3>
+<p>You write about sports and business. Readers only know the star. Count what the whole team did.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Who won the most stages at the 2024 Tour de France?</li>
+<li>Which countries did the 2024 Tour stage winners come from?</li>
+<li>How many teams won a stage at the 2024 Tour de France?</li>
+<li>Who had the most top tens in stages 1 to 18 of the 2024 Tour?</li>
+<li>Which team had the most top tens in stages 1 to 18 in 2024?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Race</td><td><code>raceName</code></td></tr>
+<tr><td>Year</td><td><code>raceYear</code></td></tr>
+<tr><td>Stage</td><td><code>stageNumber</code></td></tr>
+<tr><td>Route</td><td><code>stageName</code></td></tr>
+<tr><td>Winner</td><td><code>riderName</code></td></tr>
+<tr><td>Team</td><td><code>teamName</code></td></tr>
+<tr><td>Time</td><td><code>time</code></td></tr>
+<tr><td>Country</td><td><code>riderNationality</code></td></tr>
+<tr><td>Place</td><td><code>rank</code></td></tr>
+<tr><td>Behind</td><td><code>timeBehind</code></td></tr>
+<tr><td>Scope</td><td><code>resultScope</code></td></tr>
+<tr><td>Type</td><td><code>resultType</code></td></tr>
+<tr><td>Classification</td><td><code>classificationType</code></td></tr>
+<tr><td>Stage Date</td><td><code>stageDate</code></td></tr>
+<tr><td>Points</td><td><code>points</code></td></tr>
+<tr><td>Winner</td><td><code>winner</code></td></tr>
+<tr><td>Run ID</td><td><code>runId</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Look up the winner of every stage <span class="muted">(every month)</span></li>
+<li>Look up the wins of French riders <span class="muted">(every month)</span></li>
+<li>Look up the wins of one team <span class="muted">(every month)</span></li>
+<li>Look up the podium of every stage <span class="muted">(every month)</span></li>
+<li>Look up the best results of one team <span class="muted">(every month)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+<li>Cyclist: $1.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~professional-cycling-results-classifications/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -60,58 +114,41 @@
   &quot;maxRankPerClassification&quot;: 1,
   &quot;includeStagePositions&quot;: false
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>raceName</code> <span class="badge">required</span></td>
-        <td>string</td>
-        <td>The race to return. Only the three Grand Tours are available: Tour de France (113 editions, 1903 to 2026), Giro d&#39;Italia (109 editions, 1909 to 2026), and La Vuelta Ciclista a Espana (80 editions, 1935 to 2025). All other entries are kept so that saved inputs stay valid. They return no rows and a message that the race is not available.</td>
-      </tr>
-<tr>
-        <td><code>customRaceName</code></td>
-        <td>string</td>
-        <td>Used only when Race is set to Other race. Only the three Grand Tours are available, so any other name returns no rows and a message that the race is not available. Kept so that saved inputs stay valid.</td>
-      </tr>
-<tr>
-        <td><code>year</code> <span class="badge">required</span></td>
-        <td>integer</td>
-        <td>Race edition to return. The archives cover the Tour de France 1903 to 2026, the Giro d&#39;Italia 1909 to 2026, and the Vuelta a Espana 1935 to 2025, except years in which the race was not held. Any other year returns no rows and a message with the available years. Recent editions have the most complete tables.</td>
-      </tr>
-<tr>
-        <td><code>resultScope</code> <span class="badge">required</span></td>
-        <td>string</td>
-        <td>Controls how much race information is returned. Winners Only returns classification winners and stage winners; Classifications returns the final GC, points, mountains, youth, and team rankings where the archive has them; Stage Results returns stage rankings; Full Race combines classifications and stages. Recommended: Winners Only for fast lookups, Full Race for analytics datasets.</td>
-      </tr>
-<tr>
-        <td><code>maxRankPerClassification</code></td>
-        <td>integer</td>
-        <td>Maximum ranking position to return for each classification or stage. The actor keeps rows from rank 1 up to this value, so 1 returns winners and 10 returns top tens. Higher values produce larger datasets and longer runs. Recommended: 1 for dashboards, 10 to 25 for analysis.</td>
-      </tr>
-<tr>
-        <td><code>includeStagePositions</code></td>
-        <td>boolean</td>
-        <td>When enabled, stage scopes return rider positions for each stage up to Max Rank Per Classification. When disabled, stage scopes return only stage winners. This is useful when you want a compact winners dataset but still need all classification winners.</td>
-      </tr>
-<tr>
-        <td><code>proxyConfiguration</code></td>
-        <td>object</td>
-        <td>Not used. The Actor reads archived data and makes no requests to other websites. The field is kept so that saved inputs keep working.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>ID of an existing Apify dataset to append results to in addition to the default run dataset. The actor writes every public result row to both datasets when this is provided. Leave blank for normal standalone runs.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Optional pipeline or workflow identifier copied into each output row. Use it to join this dataset with another system, for example fantasy-import-2024-07 or newsroom-tour-preview. Leave blank when you do not need external run tracking.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>raceName</code> <span class="badge">required</span></td><td>string</td><td>The race to return. Only the three Grand Tours are available: Tour de France (113 editions, 1903 to 2026), Giro d&#39;Italia (109 editions, 1909 to 2026), and La Vuelta Ciclista a Espana (80 editions, 1935 to 2025).</td></tr>
+<tr><td><code>year</code> <span class="badge">required</span></td><td>integer</td><td>Race edition to return. The archives cover the Tour de France 1903 to 2026, the Giro d&#39;Italia 1909 to 2026, and the Vuelta a Espana 1935 to 2025, except years in which the race was not held.</td></tr>
+<tr><td><code>resultScope</code> <span class="badge">required</span></td><td>string</td><td>Controls how much race information is returned. Winners Only returns classification winners and stage winners; Classifications returns the final GC, points, mountains, youth, and team rankings where the archive has them; Stage Results returns stage rankings;...</td></tr>
+<tr><td><code>customRaceName</code></td><td>string</td><td>Used only when Race is set to Other race. Only the three Grand Tours are available, so any other name returns no rows and a message that the race is not available. Kept so that saved inputs stay valid.</td></tr>
+<tr><td><code>maxRankPerClassification</code></td><td>integer</td><td>Maximum ranking position to return for each classification or stage. The actor keeps rows from rank 1 up to this value, so 1 returns winners and 10 returns top tens. Higher values produce larger datasets and longer runs.</td></tr>
+<tr><td><code>includeStagePositions</code></td><td>boolean</td><td>When enabled, stage scopes return rider positions for each stage up to Max Rank Per Classification. When disabled, stage scopes return only stage winners. This is useful when you want a compact winners dataset but still need all classification winners.</td></tr>
+<tr><td><code>proxyConfiguration</code></td><td>object</td><td>Not used. The Actor reads archived data and makes no requests to other websites. The field is kept so that saved inputs keep working.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/professional-cycling-results-classifications</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/data-etl/professional-cycling-results-classifications" rel="noopener">Get professional cycling results and standings with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/data-etl/professional-cycling-results-classifications" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/professional-cycling-results-classifications" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../spain-football-results-tables/">Get Spanish football results and La Liga tables</a></li>
+<li><a href="../turkey-football-results-tables/">Get Turkish football results and Super Lig tables</a></li>
+<li><a href="../uk-football-results-tables/">Get UK football results and Premier League tables</a></li>
+<li><a href="../world-cup-results-tables/">Get World Cup results and tables</a></li>
+<li><a href="../champions-league-results-tables/">Get Champions League results and tables</a></li>
+<li><a href="../club-world-cup-results-tables/">Get Club World Cup results and tables</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

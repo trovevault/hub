@@ -1,56 +1,110 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Domain Security Scanner — TroveVault Apify Actor</title>
-  <meta name="description" content="Scan domains for malware, phishing, crypto scams, botnet C2, blacklist signals, HTTPS weaknesses, and reputation issues across multiple threat-intelligence sour" />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/domain-security-scanner/" />
-  <meta property="og:title" content="Domain Security Scanner" />
-  <meta property="og:description" content="Scan domains for malware, phishing, crypto scams, botnet C2, blacklist signals, HTTPS weaknesses, and reputation issues across multiple threat-intelligence sour" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/domain-security-scanner/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Domain Security Scanner","applicationCategory":"Data Validation & Stateless ETL","operatingSystem":"Cloud / Apify","description":"Scan domains for malware, phishing, crypto scams, botnet C2, blacklist signals, HTTPS weaknesses, and reputation issues across multiple threat-intelligence sources. Returns verdicts, a security score, positive signals, and explicit source coverage. Optional API keys unlock account-only providers.","url":"https://apify.com/trovevault/domain-security-scanner?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=domain-security-scanner","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Scan domains for malware, phishing, and blacklists | TroveVault</title>
+<meta name="description" content="Scan domains for malware, phishing, crypto scams, botnet C2, blacklist signals, HTTPS weaknesses, and reputation issues across multiple..." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/domain-security-scanner/" />
+<meta property="og:title" content="Scan domains for malware, phishing, and blacklists" />
+<meta property="og:description" content="Scan domains for malware, phishing, crypto scams, botnet C2, blacklist signals, HTTPS weaknesses, and reputation issues across multiple..." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/domain-security-scanner/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Domain Security Scanner","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Scan domains for malware, phishing, crypto scams, botnet C2, blacklist signals, HTTPS weaknesses, and reputation issues across multiple threat-intelligence sources. Returns verdicts, a security score, positive signals, and explicit source coverage. Optional API keys unlock account-only providers.","url":"https://trovevault.github.io/hub/actors/domain-security-scanner/","sameAs":"https://apify.com/trovevault/domain-security-scanner","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Domain Security Scanner","item":"https://trovevault.github.io/hub/actors/domain-security-scanner/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Data Validation &amp; Stateless ETL</div>
-  <div class="card">
-    <div>
-      <span class="badge">data-etl</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Domain Security Scanner</h1>
-    <p>Scan domains for malware, phishing, crypto scams, botnet C2, blacklist signals, HTTPS weaknesses, and reputation issues across multiple threat-intelligence sources. Returns verdicts, a security score, positive signals, and explicit source coverage. Optional API keys unlock account-only providers.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/domain-security-scanner</code></p>
-    <a class="cta" href="https://apify.com/trovevault/domain-security-scanner?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=domain-security-scanner" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-domain-security-scanner": {
-      "url": "https://mcp.apify.com/?actors=trovevault/domain-security-scanner"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~domain-security-scanner/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Data Validation &amp; Stateless ETL</nav>
+<main>
+<section class="card">
+<h1>Scan domains for malware, phishing, and blacklists</h1>
+<p>Scan domains for malware, phishing, crypto scams, botnet C2, blacklist signals, HTTPS weaknesses, and reputation issues across multiple threat-intelligence sources. Returns verdicts, a security score, positive signals, and explicit source coverage. Optional API keys unlock account-only providers.</p>
+<p>Domain Security Scanner runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/domain-security-scanner?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=domain-security-scanner" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Renew certificates on time</h3>
+<p>You run a few websites. Each site has its own end date. Check the next one this week.</p>
+<h3>Show clients a simple before and after</h3>
+<p>You build websites for clients. Security reports are hard to explain. Fix, scan again, show the change.</p>
+<h3>Check one header on every site</h3>
+<p>You maintain a company website. Browser tools show one page at a time. Set the header where it’s missing.</p>
+<h3>Know what a domain points to</h3>
+<p>You plan a website migration. DNS lookups give raw, messy output. Note them before you move anything.</p>
+<h3>Answer “is this site okay?”</h3>
+<p>You work in IT support. Every tool shows one small piece. Reply with facts, not a feeling.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Which of these sites has to renew its certificate first?</li>
+<li>Give me the security score of these six sites.</li>
+<li>Which of these sites send the HSTS header?</li>
+<li>How many IP addresses does each of these sites have?</li>
+<li>How many public scans do these sites have?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Site</td><td><code>domain</code></td></tr>
+<tr><td>Days left</td><td><code>sslDaysUntilExpiry</code></td></tr>
+<tr><td>Certificate ends</td><td><code>sslExpiryDate</code></td></tr>
+<tr><td>HTTPS only (HSTS)</td><td><code>hasHsts</code></td></tr>
+<tr><td>Score</td><td><code>securityScore</code></td></tr>
+<tr><td>Content policy</td><td><code>hasCsp</code></td></tr>
+<tr><td>Frame protection</td><td><code>hasXFrameOptions</code></td></tr>
+<tr><td>Type sniffing off</td><td><code>hasXContentTypeOptions</code></td></tr>
+<tr><td>Secure cookies</td><td><code>hasSecureCookies</code></td></tr>
+<tr><td>First IP address</td><td><code>resolvedIps.0</code></td></tr>
+<tr><td>Blacklist hits</td><td><code>domainBlacklistCount</code></td></tr>
+<tr><td>Public scans</td><td><code>urlscanScanCount</code></td></tr>
+<tr><td>Verdict</td><td><code>verdict</code></td></tr>
+<tr><td>No Threats</td><td><code>isClean</code></td></tr>
+<tr><td>Signals</td><td><code>totalFlagged</code></td></tr>
+<tr><td>Flagged Sources</td><td><code>flaggedSources</code></td></tr>
+<tr><td>Unavailable</td><td><code>checksUnavailable</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Get a reminder to renew a certificate <span class="muted">(every day)</span></li>
+<li>Get your sites’ score every week <span class="muted">(every week)</span></li>
+<li>Confirm your sites still force HTTPS <span class="muted">(every week)</span></li>
+<li>Check your site’s protections after a deploy <span class="muted">(every day)</span></li>
+<li>Follow the public scans of your site <span class="muted">(every week)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Website: $1.50 per 1,000</li>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~domain-security-scanner/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -58,73 +112,46 @@
     &quot;example.com&quot;
   ]
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>domains</code> <span class="badge">required</span></td>
-        <td>array</td>
-        <td>Domains to check for active malware, phishing, scam, botnet, community-report, and blacklist signals. URLs are accepted and normalized to their hostname. Each run supports up to 500 unique domains.</td>
-      </tr>
-<tr>
-        <td><code>urlscanApiKey</code></td>
-        <td>string</td>
-        <td>Adds verdict retrieval for recent archived urlscan.io scans. Without a key, the actor can report scan presence but cannot retrieve verdict details. Both free-account and commercial keys are supported.</td>
-      </tr>
-<tr>
-        <td><code>abuseChAuthKey</code></td>
-        <td>string</td>
-        <td>Activates URLHaus and ThreatFox lookups. Both services now require an abuse.ch Auth-Key; free community and commercial keys are supported subject to abuse.ch terms.</td>
-      </tr>
-<tr>
-        <td><code>otxApiKey</code></td>
-        <td>string</td>
-        <td>Improves OTX request quotas for community pulse lookups. Omit it to use OTX&#39;s public lookup access.</td>
-      </tr>
-<tr>
-        <td><code>phishStatsApiKey</code></td>
-        <td>string</td>
-        <td>Raises the PhishStats daily quota from anonymous access to your registered or commercial plan allowance. Send the psk_ key created in PhishStats settings.</td>
-      </tr>
-<tr>
-        <td><code>triageApiKey</code></td>
-        <td>string</td>
-        <td>Activates read-only Triage search for domains extracted from malware sandbox analyses in the last year. The actor never submits URLs or files to the sandbox.</td>
-      </tr>
-<tr>
-        <td><code>threatCatApiKey</code></td>
-        <td>string</td>
-        <td>Activates ThreatCat domain-feed matching for the feeds allowed by your timed download key. The actor respects the documented one-request-per-second limit.</td>
-      </tr>
-<tr>
-        <td><code>mispInstanceUrl</code></td>
-        <td>string</td>
-        <td>HTTPS base URL of a MISP instance whose ingested attributes should be searched, for example https://misp.security-team.example. Use it with a MISP API key. This supports MISP default feeds after your instance has fetched them.</td>
-      </tr>
-<tr>
-        <td><code>mispApiKey</code></td>
-        <td>string</td>
-        <td>Read-only authentication key for the MISP instance URL. Both values are required to activate MISP attribute searches.</td>
-      </tr>
-<tr>
-        <td><code>virusTotalApiKey</code></td>
-        <td>string</td>
-        <td>Adds VirusTotal domain analysis and engine verdict counts. Free and commercial API keys are supported; your VirusTotal plan controls quotas and permitted use.</td>
-      </tr>
-<tr>
-        <td><code>safeBrowsingApiKey</code></td>
-        <td>string</td>
-        <td>Adds Google&#39;s malware and social-engineering URL matches for both HTTP and HTTPS versions of each domain.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>Push each result to an existing Apify dataset as well as the run&#39;s default dataset. Use this to combine scheduled runs or feed a downstream actor.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>domains</code> <span class="badge">required</span></td><td>array</td><td>Domains to check for active malware, phishing, scam, botnet, community-report, and blacklist signals. URLs are accepted and normalized to their hostname. Each run supports up to 500 unique domains.</td></tr>
+<tr><td><code>urlscanApiKey</code></td><td>string</td><td>Adds verdict retrieval for recent archived urlscan.io scans. Without a key, the actor can report scan presence but cannot retrieve verdict details. Both free-account and commercial keys are supported.</td></tr>
+<tr><td><code>abuseChAuthKey</code></td><td>string</td><td>Activates URLHaus and ThreatFox lookups. Both services now require an abuse.ch Auth-Key; free community and commercial keys are supported subject to abuse.ch terms.</td></tr>
+<tr><td><code>otxApiKey</code></td><td>string</td><td>Improves OTX request quotas for community pulse lookups. Omit it to use OTX&#39;s public lookup access.</td></tr>
+<tr><td><code>phishStatsApiKey</code></td><td>string</td><td>Raises the PhishStats daily quota from anonymous access to your registered or commercial plan allowance. Send the psk_ key created in PhishStats settings.</td></tr>
+<tr><td><code>triageApiKey</code></td><td>string</td><td>Activates read-only Triage search for domains extracted from malware sandbox analyses in the last year. The actor never submits URLs or files to the sandbox.</td></tr>
+<tr><td><code>threatCatApiKey</code></td><td>string</td><td>Activates ThreatCat domain-feed matching for the feeds allowed by your timed download key. The actor respects the documented one-request-per-second limit.</td></tr>
+<tr><td><code>mispInstanceUrl</code></td><td>string</td><td>HTTPS base URL of a MISP instance whose ingested attributes should be searched, for example https://misp.security-team.example. Use it with a MISP API key. This supports MISP default feeds after your instance has fetched them.</td></tr>
+<tr><td><code>mispApiKey</code></td><td>string</td><td>Read-only authentication key for the MISP instance URL. Both values are required to activate MISP attribute searches.</td></tr>
+<tr><td><code>virusTotalApiKey</code></td><td>string</td><td>Adds VirusTotal domain analysis and engine verdict counts. Free and commercial API keys are supported; your VirusTotal plan controls quotas and permitted use.</td></tr>
+<tr><td><code>safeBrowsingApiKey</code></td><td>string</td><td>Adds Google&#39;s malware and social-engineering URL matches for both HTTP and HTTPS versions of each domain.</td></tr>
+<tr><td><code>inputDatasetId</code></td><td>string</td><td>Read up to 500 domains from an existing Apify dataset (extracting domain, url, website, or hostname fields).</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/domain-security-scanner</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/data-etl/domain-security-scanner" rel="noopener">Scan domains for malware, phishing, and blacklists with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/data-etl/domain-security-scanner" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/domain-security-scanner" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../email-domain-blacklist-checker/">Check if an email domain is blacklisted</a></li>
+<li><a href="../domain-history-checker/">Check domain history and age in bulk</a></li>
+<li><a href="../domain-ownership-checker/">Look up domain owners in bulk</a></li>
+<li><a href="../executive-pdf-report-generator/">Turn data into a branded PDF report</a></li>
+<li><a href="../france-football-results-tables/">Get French football results and Ligue 1 tables</a></li>
+<li><a href="../freelancer-rate-calculator/">Calculate freelance hourly, daily, and retainer rates</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

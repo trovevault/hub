@@ -1,109 +1,143 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>EU Salary Calculator - Net Pay Across All 27 EU Countries — TroveVault Apify Actor</title>
-  <meta name="description" content="Calculate your net salary after income tax and social security across all 27 EU member states. Compare take-home pay for job offers, relocation decisions, and c" />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/eu-salary-calculator/" />
-  <meta property="og:title" content="EU Salary Calculator - Net Pay Across All 27 EU Countries" />
-  <meta property="og:description" content="Calculate your net salary after income tax and social security across all 27 EU member states. Compare take-home pay for job offers, relocation decisions, and c" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/eu-salary-calculator/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"EU Salary Calculator - Net Pay Across All 27 EU Countries","applicationCategory":"RegTech, Legal & EU Compliance","operatingSystem":"Cloud / Apify","description":"Calculate your net salary after income tax and social security across all 27 EU member states. Compare take-home pay for job offers, relocation decisions, and cross-border salary negotiations. Free movement means your €70,000 offer in Amsterdam pays very differently than in Lisbon.","url":"https://apify.com/trovevault/eu-salary-calculator?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=eu-salary-calculator","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Calculate net salary in all 27 EU countries | TroveVault</title>
+<meta name="description" content="Calculate your net salary after income tax and social security across all 27 EU member states." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/eu-salary-calculator/" />
+<meta property="og:title" content="Calculate net salary in all 27 EU countries" />
+<meta property="og:description" content="Calculate your net salary after income tax and social security across all 27 EU member states." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/eu-salary-calculator/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"EU Salary Calculator - Net Pay Across All 27 EU Countries","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Calculate your net salary after income tax and social security across all 27 EU member states. Compare take-home pay for job offers, relocation decisions, and cross-border salary negotiations. Free movement means your €70,000 offer in Amsterdam pays very differently than in Lisbon.","url":"https://trovevault.github.io/hub/actors/eu-salary-calculator/","sameAs":"https://apify.com/trovevault/eu-salary-calculator","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"EU Salary Calculator - Net Pay Across All 27 EU Countries","item":"https://trovevault.github.io/hub/actors/eu-salary-calculator/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / RegTech, Legal &amp; EU Compliance</div>
-  <div class="card">
-    <div>
-      <span class="badge">regtech-compliance</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>EU Salary Calculator - Net Pay Across All 27 EU Countries</h1>
-    <p>Calculate your net salary after income tax and social security across all 27 EU member states. Compare take-home pay for job offers, relocation decisions, and cross-border salary negotiations. Free movement means your €70,000 offer in Amsterdam pays very differently than in Lisbon.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/eu-salary-calculator</code></p>
-    <a class="cta" href="https://apify.com/trovevault/eu-salary-calculator?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=eu-salary-calculator" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-eu-salary-calculator": {
-      "url": "https://mcp.apify.com/?actors=trovevault/eu-salary-calculator"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~eu-salary-calculator/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / RegTech, Legal &amp; EU Compliance</nav>
+<main>
+<section class="card">
+<h1>Calculate net salary in all 27 EU countries</h1>
+<p>Calculate your net salary after income tax and social security across all 27 EU member states. Compare take-home pay for job offers, relocation decisions, and cross-border salary negotiations. Free movement means your €70,000 offer in Amsterdam pays very differently than in Lisbon.</p>
+<p>EU Salary Calculator - Net Pay Across All 27 EU Countries runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/eu-salary-calculator?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=eu-salary-calculator" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Compare what you’d really take home</h3>
+<p>You got offers from two countries. Gross salary hides the difference. Negotiate with the net number.</p>
+<h3>Budget for the full cost of a hire</h3>
+<p>You hire people across Europe. Job ads only show the gross salary. Put the full cost in your budget.</p>
+<h3>Understand your new payslip</h3>
+<p>You moved for work last year. New words, and many small lines. Know what each line pays for.</p>
+<h3>Know what a raise is worth to you</h3>
+<p>You’re about to ask for a raise. More pay also means a higher rate. Ask for a number that makes sense.</p>
+<h3>Plan a monthly budget</h3>
+<p>You’re moving to Germany. You only know the yearly gross. Plan rent around the net pay.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>I’m offered €70,000. Which country leaves me the most?</li>
+<li>What does a €70,000 hire cost a company in the EU?</li>
+<li>How much social security would I pay on €70,000?</li>
+<li>How does my tax rate change if I earn more?</li>
+<li>Split a €60,000 salary in Germany for me.</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Country</td><td><code>country</code></td></tr>
+<tr><td>Gross per year</td><td><code>grossAnnual</code></td></tr>
+<tr><td>Net per month</td><td><code>netMonthly</code></td></tr>
+<tr><td>Income tax</td><td><code>incomeTax</code></td></tr>
+<tr><td>Social security</td><td><code>employeeSocialSecurity</code></td></tr>
+<tr><td>Effective rate</td><td><code>effectiveRate</code></td></tr>
+<tr><td>Employer’s share</td><td><code>employerSocialSecurity</code></td></tr>
+<tr><td>Employer’s total cost</td><td><code>totalEmployerCost</code></td></tr>
+<tr><td>Per month</td><td><code>employerCostMonthly</code></td></tr>
+<tr><td>Net per year</td><td><code>netAnnual</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Shortlist countries by monthly take-home pay <span class="muted">(every month)</span></li>
+<li>Compare hiring costs across countries <span class="muted">(every month)</span></li>
+<li>List countries with lower contributions <span class="muted">(every month)</span></li>
+<li>See which salaries stay under a 30% rate <span class="muted">(every month)</span></li>
+<li>Send a net pay summary for a job offer <span class="muted">(every month)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Country: $1.00 per 1,000</li>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~eu-salary-calculator/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
   &quot;grossIncome&quot;: 70000,
   &quot;countries&quot;: []
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>grossIncome</code> <span class="badge">required</span></td>
-        <td>integer</td>
-        <td>Your annual gross salary in EUR. For non-EUR countries (BG, CZ, DK, HU, PL, RO, SE) the conversion is handled automatically.</td>
-      </tr>
-<tr>
-        <td><code>countries</code></td>
-        <td>array</td>
-        <td>Select EU countries to include. Leave empty to compare all 27.</td>
-      </tr>
-<tr>
-        <td><code>filingStatus</code></td>
-        <td>string</td>
-        <td>Marital / filing status. Not used in the calculation yet: every result is for a single person.</td>
-      </tr>
-<tr>
-        <td><code>numberOfDependents</code></td>
-        <td>integer</td>
-        <td>Children or other dependents. Not used in the calculation yet: every result is for a person without dependents.</td>
-      </tr>
-<tr>
-        <td><code>employmentType</code></td>
-        <td>string</td>
-        <td>Employed (PAYE) or self-employed. Self-employed mode adds the estimated employer social security amount to worker deductions where exact freelancer regimes are not modelled separately.</td>
-      </tr>
-<tr>
-        <td><code>includeLocalTax</code></td>
-        <td>boolean</td>
-        <td>Where applicable, include municipal or local income tax estimates (Denmark, Finland, Sweden, Belgium). These are mandatory in practice.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>ID of an existing Apify dataset to push results into in addition to the default dataset. Useful for combining results from multiple runs or integrating with downstream actors.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>ID of a previous actor run to associate this run with. Used for chaining actors in multi-step pipelines.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>grossIncome</code> <span class="badge">required</span></td><td>integer</td><td>Your annual gross salary in EUR. For non-EUR countries (BG, CZ, DK, HU, PL, RO, SE) the conversion is handled automatically.</td></tr>
+<tr><td><code>countries</code></td><td>array</td><td>Select EU countries to include. Leave empty to compare all 27.</td></tr>
+<tr><td><code>filingStatus</code></td><td>string</td><td>Marital / filing status. Not used in the calculation yet: every result is for a single person.</td></tr>
+<tr><td><code>numberOfDependents</code></td><td>integer</td><td>Children or other dependents. Not used in the calculation yet: every result is for a person without dependents.</td></tr>
+<tr><td><code>employmentType</code></td><td>string</td><td>Employed (PAYE) or self-employed. Self-employed mode adds the estimated employer social security amount to worker deductions where exact freelancer regimes are not modelled separately.</td></tr>
+<tr><td><code>includeLocalTax</code></td><td>boolean</td><td>Where applicable, include municipal or local income tax estimates (Denmark, Finland, Sweden, Belgium). These are mandatory in practice.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/eu-salary-calculator</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/regtech-compliance/eu-salary-calculator" rel="noopener">Calculate net salary in all 27 EU countries with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/regtech-compliance/eu-salary-calculator" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/eu-salary-calculator" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../uk-salary-calculator/">Calculate UK take-home pay by region</a></li>
+<li><a href="../us-ca-salary-calculator/">Calculate take-home pay in the US and Canada</a></li>
+<li><a href="../freelancer-rate-calculator/">Calculate freelance hourly, daily, and retainer rates</a></li>
+<li><a href="../influencer-pricing-calculator/">Calculate influencer rates by platform</a></li>
+<li><a href="../marketplace-fee-calculator/">Calculate marketplace fees and seller profit</a></li>
+<li><a href="../eu-withdrawal-button-auditor/">Check online stores for the EU withdrawal button</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

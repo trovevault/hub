@@ -1,56 +1,105 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Cross-Platform Music Chart Tracker — TroveVault Apify Actor</title>
-  <meta name="description" content="Compare Spotify, Apple Music, Shazam and Deezer charts in one dataset: one row per song per country with its rank on each platform, a consensus rank, rank movem" />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/cross-platform-music-chart-tracker/" />
-  <meta property="og:title" content="Cross-Platform Music Chart Tracker" />
-  <meta property="og:description" content="Compare Spotify, Apple Music, Shazam and Deezer charts in one dataset: one row per song per country with its rank on each platform, a consensus rank, rank movem" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/cross-platform-music-chart-tracker/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Cross-Platform Music Chart Tracker","applicationCategory":"Specialized Scrapers & Market Intelligence","operatingSystem":"Cloud / Apify","description":"Compare Spotify, Apple Music, Shazam and Deezer charts in one dataset: one row per song per country with its rank on each platform, a consensus rank, rank movement and signals such as songs Shazam picks up before streaming.","url":"https://apify.com/trovevault/cross-platform-music-chart-tracker?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=cross-platform-music-chart-tracker","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Compare music charts across streaming platforms | TroveVault</title>
+<meta name="description" content="Compare Spotify, Apple Music, Shazam and Deezer charts in one dataset: one row per song per country with its rank on each platform, a consensus rank, rank..." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/cross-platform-music-chart-tracker/" />
+<meta property="og:title" content="Compare music charts across streaming platforms" />
+<meta property="og:description" content="Compare Spotify, Apple Music, Shazam and Deezer charts in one dataset: one row per song per country with its rank on each platform, a consensus rank, rank..." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/cross-platform-music-chart-tracker/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Cross-Platform Music Chart Tracker","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Compare Spotify, Apple Music, Shazam and Deezer charts in one dataset: one row per song per country with its rank on each platform, a consensus rank, rank movement and signals such as songs Shazam picks up before streaming.","url":"https://trovevault.github.io/hub/actors/cross-platform-music-chart-tracker/","sameAs":"https://apify.com/trovevault/cross-platform-music-chart-tracker","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Cross-Platform Music Chart Tracker","item":"https://trovevault.github.io/hub/actors/cross-platform-music-chart-tracker/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Specialized Scrapers &amp; Market Intelligence</div>
-  <div class="card">
-    <div>
-      <span class="badge">scrapers-intelligence</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Cross-Platform Music Chart Tracker</h1>
-    <p>Compare Spotify, Apple Music, Shazam and Deezer charts in one dataset: one row per song per country with its rank on each platform, a consensus rank, rank movement and signals such as songs Shazam picks up before streaming.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/cross-platform-music-chart-tracker</code></p>
-    <a class="cta" href="https://apify.com/trovevault/cross-platform-music-chart-tracker?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=cross-platform-music-chart-tracker" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-cross-platform-music-chart-tracker": {
-      "url": "https://mcp.apify.com/?actors=trovevault/cross-platform-music-chart-tracker"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~cross-platform-music-chart-tracker/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Specialized Scrapers &amp; Market Intelligence</nav>
+<main>
+<section class="card">
+<h1>Compare music charts across streaming platforms</h1>
+<p>Compare Spotify, Apple Music, Shazam and Deezer charts in one dataset: one row per song per country with its rank on each platform, a consensus rank, rank movement and signals such as songs Shazam picks up before streaming.</p>
+<p>Cross-Platform Music Chart Tracker runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/cross-platform-music-chart-tracker?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=cross-platform-music-chart-tracker" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Report how a song is doing</h3>
+<p>You manage a new singer. Each app tells a different story. Track all four in one place.</p>
+<h3>Play songs that everybody knows</h3>
+<p>You organize a school party. Students use different apps. Take the hits all apps share.</p>
+<h3>Choose which artists to license</h3>
+<p>You print band T-shirts. Fans of one app aren’t enough. Pick someone popular on several apps.</p>
+<h3>Add songs others don’t have</h3>
+<p>You curate playlists. Every playlist copies the same chart. Look where Spotify’s chart doesn’t.</p>
+<h3>Find a local face for the campaign</h3>
+<p>You sell ads for a Portuguese brand. Global stars are out of budget. Choose a star at home.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>How many US hits are on all four music apps?</li>
+<li>What’s the biggest song on all four music apps in the US?</li>
+<li>Which artist has the most hits shared between music apps?</li>
+<li>Which songs are on Shazam but not on Spotify’s chart?</li>
+<li>Who’s the biggest artist across music apps in Portugal?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Song</td><td><code>track</code></td></tr>
+<tr><td>Artist</td><td><code>artist</code></td></tr>
+<tr><td>Spotify rank</td><td><code>spotifyRank</code></td></tr>
+<tr><td>Apple Music rank</td><td><code>appleMusicRank</code></td></tr>
+<tr><td>Shazam rank</td><td><code>shazamRank</code></td></tr>
+<tr><td>Deezer rank</td><td><code>deezerRank</code></td></tr>
+<tr><td>Apps</td><td><code>platforms</code></td></tr>
+<tr><td>Daily streams</td><td><code>spotifyDailyStreams</code></td></tr>
+<tr><td>Link</td><td><code>spotifyUrl</code></td></tr>
+<tr><td>Country</td><td><code>market</code></td></tr>
+<tr><td>Rank</td><td><code>rank</code></td></tr>
+<tr><td>Change</td><td><code>change</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Get the songs on all four apps <span class="muted">(every day)</span></li>
+<li>Get shared hits with over 1M daily streams <span class="muted">(every day)</span></li>
+<li>Follow an artist on four apps <span class="muted">(every day)</span></li>
+<li>Get songs that Spotify’s chart is missing <span class="muted">(every week)</span></li>
+<li>Get the Shazam top 20 with other ranks <span class="muted">(every week)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Song: $1.00 per 1,000</li>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~cross-platform-music-chart-tracker/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -58,33 +107,36 @@
     &quot;Portugal&quot;
   ]
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>markets</code> <span class="badge">required</span></td>
-        <td>array</td>
-        <td>Markets to compare across platforms. Global uses the Spotify, Shazam and Deezer worldwide charts (Apple Music has no global chart). Examples: Global and United States, or Portugal, Spain and France. Default: Global.</td>
-      </tr>
-<tr>
-        <td><code>platforms</code></td>
-        <td>array</td>
-        <td>Charts to compare: Spotify daily Top 200, Apple Music Top 100, Shazam Top 200 and Deezer Top 100. Example: Spotify and Shazam to see which discoveries turn into streams. Default: all four.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>Optional Apify dataset that receives a copy of every chart row in addition to the run&#39;s default dataset. What it does: appends this run&#39;s rows to an existing dataset, so scheduled daily runs accumulate in one place. Format: pick a dataset from your account, or pass its 17-character ID (letters and digits) through the API. Examples: a dataset named music-charts-daily, or aBcD1234efGh5678i. Default: empty, which writes only to the run&#39;s default dataset.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Optional parent Apify run ID written into every output row as the runId field. What it does: stamps each row with an upstream run identifier so results trace back through a pipeline. Format: a 17-character Apify run ID (letters and digits), found in the run URL or run detail. Examples: aBcD1234efGh5678i, or leave empty to skip. Default: empty, which leaves runId unset on output rows.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>markets</code> <span class="badge">required</span></td><td>array</td><td>Markets to compare across platforms. Global uses the Spotify, Shazam and Deezer worldwide charts (Apple Music has no global chart). Examples: Global and United States, or Portugal, Spain and France. Default: Global.</td></tr>
+<tr><td><code>platforms</code></td><td>array</td><td>Charts to compare: Spotify daily Top 200, Apple Music Top 100, Shazam Top 200 and Deezer Top 100. Example: Spotify and Shazam to see which discoveries turn into streams. Default: all four.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/cross-platform-music-chart-tracker</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/scrapers-intelligence/cross-platform-music-chart-tracker" rel="noopener">Compare music charts across streaming platforms with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/scrapers-intelligence/cross-platform-music-chart-tracker" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/cross-platform-music-chart-tracker" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../spotify-new-music-friday-by-country/">Get Spotify New Music Friday tracks by country</a></li>
+<li><a href="../apple-music-itunes-charts-by-country/">Get Apple Music and iTunes top charts by country</a></li>
+<li><a href="../cross-border-landed-cost-engine/">Calculate landed cost and margin for cross-border sales</a></li>
+<li><a href="../movie-box-office-tracker/">Track movie box office revenue</a></li>
+<li><a href="../portugal-emergency-wait-times-tracker/">Get hospital emergency wait times in Portugal</a></li>
+<li><a href="../startup-funding-rounds-tracker/">Track startup funding rounds</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

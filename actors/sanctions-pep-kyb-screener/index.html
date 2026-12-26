@@ -1,56 +1,109 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Sanctions, PEP &amp; Adverse-Registry KYB Screener — TroveVault Apify Actor</title>
-  <meta name="description" content="Screen companies and individuals against official US Treasury OFAC SDN, OFAC Consolidated, and UN Security Council lists with fuzzy match scoring." />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/sanctions-pep-kyb-screener/" />
-  <meta property="og:title" content="Sanctions, PEP &amp; Adverse-Registry KYB Screener" />
-  <meta property="og:description" content="Screen companies and individuals against official US Treasury OFAC SDN, OFAC Consolidated, and UN Security Council lists with fuzzy match scoring." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/sanctions-pep-kyb-screener/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sanctions, PEP & Adverse-Registry KYB Screener","applicationCategory":"Sales Ops & Revenue Intelligence","operatingSystem":"Cloud / Apify","description":"Screen companies and individuals against official US Treasury OFAC SDN, OFAC Consolidated, and UN Security Council lists with fuzzy match scoring.","url":"https://apify.com/trovevault/sanctions-pep-kyb-screener?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=sanctions-pep-kyb-screener","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Screen companies and people for sanctions and PEPs | TroveVault</title>
+<meta name="description" content="Screen companies and individuals against official US Treasury OFAC SDN, OFAC Consolidated, and UN Security Council lists with fuzzy match scoring." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/sanctions-pep-kyb-screener/" />
+<meta property="og:title" content="Screen companies and people for sanctions and PEPs" />
+<meta property="og:description" content="Screen companies and individuals against official US Treasury OFAC SDN, OFAC Consolidated, and UN Security Council lists with fuzzy match scoring." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/sanctions-pep-kyb-screener/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sanctions, PEP & Adverse-Registry KYB Screener","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Screen companies and individuals against official US Treasury OFAC SDN, OFAC Consolidated, and UN Security Council lists with fuzzy match scoring.","url":"https://trovevault.github.io/hub/actors/sanctions-pep-kyb-screener/","sameAs":"https://apify.com/trovevault/sanctions-pep-kyb-screener","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Sanctions, PEP & Adverse-Registry KYB Screener","item":"https://trovevault.github.io/hub/actors/sanctions-pep-kyb-screener/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Sales Ops &amp; Revenue Intelligence</div>
-  <div class="card">
-    <div>
-      <span class="badge">sales-revops</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Sanctions, PEP &amp; Adverse-Registry KYB Screener</h1>
-    <p>Screen companies and individuals against official US Treasury OFAC SDN, OFAC Consolidated, and UN Security Council lists with fuzzy match scoring.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/sanctions-pep-kyb-screener</code></p>
-    <a class="cta" href="https://apify.com/trovevault/sanctions-pep-kyb-screener?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=sanctions-pep-kyb-screener" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-sanctions-pep-kyb-screener": {
-      "url": "https://mcp.apify.com/?actors=trovevault/sanctions-pep-kyb-screener"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~sanctions-pep-kyb-screener/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Sales Ops &amp; Revenue Intelligence</nav>
+<main>
+<section class="card">
+<h1>Screen companies and people for sanctions and PEPs</h1>
+<p>Screen companies and individuals against official US Treasury OFAC SDN, OFAC Consolidated, and UN Security Council lists with fuzzy match scoring.</p>
+<p>Sanctions, PEP &amp; Adverse-Registry KYB Screener runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/sanctions-pep-kyb-screener?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=sanctions-pep-kyb-screener" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Get through the easy checks fast</h3>
+<p>You open accounts for new customers. You check every name by hand. Spend your time on the few.</p>
+<h3>Sort reviews by how close they are</h3>
+<p>You review names flagged by a tool. Every flag looks equally urgent. Start with the closest name.</p>
+<h3>Tell people why a review takes time</h3>
+<p>You explain checks to customers. Customers think they did something wrong. Explain it in one friendly line.</p>
+<h3>Choose a setting you can defend</h3>
+<p>You set up name checks at a bank. Nobody remembers why it’s set that way. Write down why you chose it.</p>
+<h3>Cover several lists in one check</h3>
+<p>You ship products to many countries. Each list has its own website. Keep a record of every check.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Check these 12 names against public sanctions lists.</li>
+<li>How close are these names to anything on the lists?</li>
+<li>Which names have the most similar listings?</li>
+<li>How do results change if the check is stricter?</li>
+<li>Check these names on the US and United Nations lists.</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Name checked</td><td><code>queryName</code></td></tr>
+<tr><td>Similar name found</td><td><code>matched</code></td></tr>
+<tr><td>Similar listings</td><td><code>matchCount</code></td></tr>
+<tr><td>Closest score, 0 to 1</td><td><code>topMatchScore</code></td></tr>
+<tr><td>Type</td><td><code>entityType</code></td></tr>
+<tr><td>Checked at</td><td><code>retrievedAt</code></td></tr>
+<tr><td>First list</td><td><code>listsChecked.0</code></td></tr>
+<tr><td>Second list</td><td><code>listsChecked.1</code></td></tr>
+<tr><td>Third list</td><td><code>listsChecked.2</code></td></tr>
+<tr><td>Risk Level</td><td><code>riskLevel</code></td></tr>
+<tr><td>Top Matched Name</td><td><code>topMatchedName</code></td></tr>
+<tr><td>Top List</td><td><code>topMatchedList</code></td></tr>
+<tr><td>Top Program</td><td><code>topProgram</code></td></tr>
+<tr><td>Lists Checked</td><td><code>listsChecked</code></td></tr>
+<tr><td>Matches</td><td><code>matches</code></td></tr>
+<tr><td>Run ID</td><td><code>runId</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Log the names with no similar entry <span class="muted">(every day)</span></li>
+<li>Send close names to a person for review <span class="muted">(every day)</span></li>
+<li>Plan extra time for very common names <span class="muted">(every week)</span></li>
+<li>Test your name check on a sample list <span class="muted">(every month)</span></li>
+<li>Keep a record of every name you check <span class="muted">(every week)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor start: $0.001 per run for each GB of memory</li>
+<li>Entity Screened: $1.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~sanctions-pep-kyb-screener/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -63,53 +116,40 @@
     &quot;ofac_consolidated&quot;
   ]
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>names</code></td>
-        <td>array</td>
-        <td>List of company or individual names to screen against the selected sanctions lists.</td>
-      </tr>
-<tr>
-        <td><code>entityType</code></td>
-        <td>string</td>
-        <td>Filter sanctions records by entity type. Select &#39;any&#39; to screen against both organizations and individuals.</td>
-      </tr>
-<tr>
-        <td><code>minMatchScore</code></td>
-        <td>number</td>
-        <td>Normalized token and Dice bigram similarity threshold (0.5 to 1.0) required to report a match.</td>
-      </tr>
-<tr>
-        <td><code>lists</code></td>
-        <td>array</td>
-        <td>Official primary-source sanctions lists to screen against.</td>
-      </tr>
-<tr>
-        <td><code>items</code></td>
-        <td>array</td>
-        <td>Optional array of structured objects with &#39;name&#39; and optional &#39;entityType&#39;, &#39;minMatchScore&#39;, and &#39;lists&#39;. When provided, overrides &#39;names&#39;.</td>
-      </tr>
-<tr>
-        <td><code>maxItems</code></td>
-        <td>integer</td>
-        <td>Safety cap on how many entities to screen in a single batch run (1 to 10000).</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>Optional Apify dataset ID to also push screening results into.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Optional pipeline run identifier attached to every output row.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>names</code></td><td>array</td><td>List of company or individual names to screen against the selected sanctions lists.</td></tr>
+<tr><td><code>entityType</code></td><td>string</td><td>Filter sanctions records by entity type. Select &#39;any&#39; to screen against both organizations and individuals.</td></tr>
+<tr><td><code>minMatchScore</code></td><td>number</td><td>Normalized token and Dice bigram similarity threshold (0.5 to 1.0) required to report a match.</td></tr>
+<tr><td><code>lists</code></td><td>array</td><td>Official primary-source sanctions lists to screen against.</td></tr>
+<tr><td><code>items</code></td><td>array</td><td>Optional array of structured objects with &#39;name&#39; and optional &#39;entityType&#39;, &#39;minMatchScore&#39;, and &#39;lists&#39;. When provided, overrides &#39;names&#39;.</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>Safety cap on how many entities to screen in a single batch run (1 to 10000).</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/sanctions-pep-kyb-screener</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/sales-revops/sanctions-pep-kyb-screener" rel="noopener">Screen companies and people for sanctions and PEPs with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/sales-revops/sanctions-pep-kyb-screener" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/sanctions-pep-kyb-screener" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../unified-ats-job-board-aggregator/">Collect jobs from Greenhouse, Lever, Ashby, and Workable</a></li>
+<li><a href="../waterfall-b2b-lead-enricher/">Enrich B2B leads from several data sources</a></li>
+<li><a href="../ai-serp-intent-extractor---search-intent-classifier/">Classify search intent from Google results</a></li>
+<li><a href="../airline-reliability-complaint-benchmark/">Compare US airlines by delays, cancellations, and complaints</a></li>
+<li><a href="../chess-ratings-aggregator/">Compare chess player ratings across platforms</a></li>
+<li><a href="../competitor-battle-card-generator/">Create sales battle cards for competitors</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

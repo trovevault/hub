@@ -1,56 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MotoGP Race History: Rider Results incl. Sprints — TroveVault Apify Actor</title>
-  <meta name="description" content="Get the race history of any MotoGP, Moto2 or Moto3 rider: date, Grand Prix, circuit, race or sprint, finishing position, points, laps, gap and team. Built for A" />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/motogp-race-history/" />
-  <meta property="og:title" content="MotoGP Race History: Rider Results incl. Sprints" />
-  <meta property="og:description" content="Get the race history of any MotoGP, Moto2 or Moto3 rider: date, Grand Prix, circuit, race or sprint, finishing position, points, laps, gap and team. Built for A" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/motogp-race-history/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MotoGP Race History: Rider Results incl. Sprints","applicationCategory":"Agent-to-Agent & MCP Infrastructure","operatingSystem":"Cloud / Apify","description":"Get the race history of any MotoGP, Moto2 or Moto3 rider: date, Grand Prix, circuit, race or sprint, finishing position, points, laps, gap and team. Built for AI agents, bettors and analysts.","url":"https://apify.com/trovevault/motogp-race-history?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=motogp-race-history","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Get MotoGP race and sprint results by rider | TroveVault</title>
+<meta name="description" content="Get the race history of any MotoGP, Moto2 or Moto3 rider: date, Grand Prix, circuit, race or sprint, finishing position, points, laps, gap and team." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/motogp-race-history/" />
+<meta property="og:title" content="Get MotoGP race and sprint results by rider" />
+<meta property="og:description" content="Get the race history of any MotoGP, Moto2 or Moto3 rider: date, Grand Prix, circuit, race or sprint, finishing position, points, laps, gap and team." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/motogp-race-history/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MotoGP Race History: Rider Results incl. Sprints","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Get the race history of any MotoGP, Moto2 or Moto3 rider: date, Grand Prix, circuit, race or sprint, finishing position, points, laps, gap and team. Built for AI agents, bettors and analysts.","url":"https://trovevault.github.io/hub/actors/motogp-race-history/","sameAs":"https://apify.com/trovevault/motogp-race-history","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"MotoGP Race History: Rider Results incl. Sprints","item":"https://trovevault.github.io/hub/actors/motogp-race-history/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Agent-to-Agent &amp; MCP Infrastructure</div>
-  <div class="card">
-    <div>
-      <span class="badge">agent-infra</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>MotoGP Race History: Rider Results incl. Sprints</h1>
-    <p>Get the race history of any MotoGP, Moto2 or Moto3 rider: date, Grand Prix, circuit, race or sprint, finishing position, points, laps, gap and team. Built for AI agents, bettors and analysts.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/motogp-race-history</code></p>
-    <a class="cta" href="https://apify.com/trovevault/motogp-race-history?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=motogp-race-history" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-motogp-race-history": {
-      "url": "https://mcp.apify.com/?actors=trovevault/motogp-race-history"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~motogp-race-history/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Agent-to-Agent &amp; MCP Infrastructure</nav>
+<main>
+<section class="card">
+<h1>Get MotoGP race and sprint results by rider</h1>
+<p>Get the race history of any MotoGP, Moto2 or Moto3 rider: date, Grand Prix, circuit, race or sprint, finishing position, points, laps, gap and team. Built for AI agents, bettors and analysts.</p>
+<p>MotoGP Race History: Rider Results incl. Sprints runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/motogp-race-history?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=motogp-race-history" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Set questions for Saturday</h3>
+<p>You organize a MotoGP prediction game. Most stats mix sprints and races. Ask separate questions for each day.</p>
+<h3>Pick a race to show in the store</h3>
+<p>You run a motorcycle dealership. Customers cheer for different riders. Invite people when your rider is hot.</p>
+<h3>Choose a race weekend for your group</h3>
+<p>You plan motorcycle trips. The calendar doesn’t show how fast a track is. Book the fastest one first.</p>
+<h3>Choose a rider replica helmet to stock</h3>
+<p>You sell riding gear. Suppliers want an answer today. Stock the rider fans see every weekend.</p>
+<h3>Describe a normal weekend fairly</h3>
+<p>You write a MotoGP season review. One great win hides ten quiet races. Use the typical result.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Which of these riders scores the most in MotoGP sprints?</li>
+<li>Who won the most Sunday races among these MotoGP riders?</li>
+<li>Which MotoGP circuits have the highest average speed?</li>
+<li>How many podiums did each of these riders get in 44 starts?</li>
+<li>What’s the typical finishing position of these MotoGP riders?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Rider</td><td><code>entityName</code></td></tr>
+<tr><td>Session</td><td><code>session</code></td></tr>
+<tr><td>Position</td><td><code>position</code></td></tr>
+<tr><td>Points</td><td><code>points</code></td></tr>
+<tr><td>Circuit</td><td><code>circuit</code></td></tr>
+<tr><td>Laps</td><td><code>laps</code></td></tr>
+<tr><td>Gap to winner</td><td><code>gapToWinner</code></td></tr>
+<tr><td>Team</td><td><code>team</code></td></tr>
+<tr><td>Bike</td><td><code>constructor</code></td></tr>
+<tr><td>Race time</td><td><code>raceTime</code></td></tr>
+<tr><td>Country</td><td><code>country</code></td></tr>
+<tr><td>Average speed</td><td><code>averageSpeedKmh</code></td></tr>
+<tr><td>Season</td><td><code>season</code></td></tr>
+<tr><td>Query</td><td><code>query</code></td></tr>
+<tr><td>Sport</td><td><code>sport</code></td></tr>
+<tr><td>Class</td><td><code>category</code></td></tr>
+<tr><td>Entity type</td><td><code>entityType</code></td></tr>
+<tr><td>MotoGP API rider UUID</td><td><code>entityId</code></td></tr>
+<tr><td>Date</td><td><code>date</code></td></tr>
+<tr><td>Grand Prix</td><td><code>event</code></td></tr>
+<tr><td>eventShortName</td><td><code>eventShortName</code></td></tr>
+<tr><td>Classified</td><td><code>classified</code></td></tr>
+<tr><td>Retrieved at</td><td><code>scrapedAt</code></td></tr>
+<tr><td>Workflow run ID</td><td><code>runId</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Get the sprint results of your riders <span class="muted">(every week)</span></li>
+<li>Get every win by the riders you follow <span class="muted">(every week)</span></li>
+<li>Look up races above 175 km/h on average <span class="muted">(every month)</span></li>
+<li>Get the podiums of the riders you follow <span class="muted">(every week)</span></li>
+<li>Get the Sunday race results of your riders <span class="muted">(every week)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Race: $1.00 per 1,000</li>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~motogp-race-history/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -59,38 +120,37 @@
   ],
   &quot;maxItems&quot;: 10
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>riders</code></td>
-        <td>array</td>
-        <td>Current MotoGP, Moto2 or Moto3 riders by full name, surname or race number. Format: one name per line. Examples: Marc Marquez, Francesco Bagnaia, Pedro Acosta, 93.</td>
-      </tr>
-<tr>
-        <td><code>maxItems</code></td>
-        <td>integer</td>
-        <td>How many of the most recent races and sprints to return for each rider, newest first. Example: 10 for recent form, 44 for a full season of races and sprints. Each session is one dataset row.</td>
-      </tr>
-<tr>
-        <td><code>season</code></td>
-        <td>string</td>
-        <td>Season to read, as its year. Example: 2025. Leave empty to get the most recent races, going back up to four seasons.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>Existing Apify dataset to append the same rows to, in addition to this run&#39;s default dataset. Useful when several runs feed one dataset.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Your own workflow identifier, copied into every output row as runId. Example: weekly-report-2026-10-12.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>riders</code></td><td>array</td><td>Current MotoGP, Moto2 or Moto3 riders by full name, surname or race number. Format: one name per line. Examples: Marc Marquez, Francesco Bagnaia, Pedro Acosta, 93.</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>How many of the most recent races and sprints to return for each rider, newest first. Example: 10 for recent form, 44 for a full season of races and sprints. Each session is one dataset row.</td></tr>
+<tr><td><code>season</code></td><td>string</td><td>Season to read, as its year. Example: 2025. Leave empty to get the most recent races, going back up to four seasons.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/motogp-race-history</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/agent-infra/motogp-race-history" rel="noopener">Get MotoGP race and sprint results by rider with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/agent-infra/motogp-race-history" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/motogp-race-history" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../f1-race-history/">Get Formula 1 race results by driver or team</a></li>
+<li><a href="../soccer-match-history/">Get soccer match history by player or team</a></li>
+<li><a href="../tennis-match-history/">Get ATP and WTA tennis match history by player</a></li>
+<li><a href="../ufc-mma-fight-history/">Get UFC and MMA fight records by fighter</a></li>
+<li><a href="../golf-tournament-history/">Get golf results from PGA, LPGA, DP World, and LIV</a></li>
+<li><a href="../domain-history-checker/">Check domain history and age in bulk</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

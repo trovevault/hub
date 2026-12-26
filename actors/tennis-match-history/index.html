@@ -1,56 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Tennis Match History: ATP &amp; WTA Player Results — TroveVault Apify Actor</title>
-  <meta name="description" content="Get the match history of any ATP or WTA tennis player: date, tournament, round, opponent, seeds, result and set-by-set score with tiebreaks. Built for AI agents" />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/tennis-match-history/" />
-  <meta property="og:title" content="Tennis Match History: ATP &amp; WTA Player Results" />
-  <meta property="og:description" content="Get the match history of any ATP or WTA tennis player: date, tournament, round, opponent, seeds, result and set-by-set score with tiebreaks. Built for AI agents" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/tennis-match-history/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Tennis Match History: ATP & WTA Player Results","applicationCategory":"Agent-to-Agent & MCP Infrastructure","operatingSystem":"Cloud / Apify","description":"Get the match history of any ATP or WTA tennis player: date, tournament, round, opponent, seeds, result and set-by-set score with tiebreaks. Built for AI agents, bettors and analysts.","url":"https://apify.com/trovevault/tennis-match-history?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=tennis-match-history","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Get ATP and WTA tennis match history by player | TroveVault</title>
+<meta name="description" content="Get the match history of any ATP or WTA tennis player: date, tournament, round, opponent, seeds, result and set-by-set score with tiebreaks." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/tennis-match-history/" />
+<meta property="og:title" content="Get ATP and WTA tennis match history by player" />
+<meta property="og:description" content="Get the match history of any ATP or WTA tennis player: date, tournament, round, opponent, seeds, result and set-by-set score with tiebreaks." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/tennis-match-history/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Tennis Match History: ATP & WTA Player Results","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Get the match history of any ATP or WTA tennis player: date, tournament, round, opponent, seeds, result and set-by-set score with tiebreaks. Built for AI agents, bettors and analysts.","url":"https://trovevault.github.io/hub/actors/tennis-match-history/","sameAs":"https://apify.com/trovevault/tennis-match-history","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Tennis Match History: ATP & WTA Player Results","item":"https://trovevault.github.io/hub/actors/tennis-match-history/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Agent-to-Agent &amp; MCP Infrastructure</div>
-  <div class="card">
-    <div>
-      <span class="badge">agent-infra</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Tennis Match History: ATP &amp; WTA Player Results</h1>
-    <p>Get the match history of any ATP or WTA tennis player: date, tournament, round, opponent, seeds, result and set-by-set score with tiebreaks. Built for AI agents, bettors and analysts.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/tennis-match-history</code></p>
-    <a class="cta" href="https://apify.com/trovevault/tennis-match-history?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=tennis-match-history" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-tennis-match-history": {
-      "url": "https://mcp.apify.com/?actors=trovevault/tennis-match-history"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~tennis-match-history/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Agent-to-Agent &amp; MCP Infrastructure</nav>
+<main>
+<section class="card">
+<h1>Get ATP and WTA tennis match history by player</h1>
+<p>Get the match history of any ATP or WTA tennis player: date, tournament, round, opponent, seeds, result and set-by-set score with tiebreaks. Built for AI agents, bettors and analysts.</p>
+<p>Tennis Match History: ATP &amp; WTA Player Results runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/tennis-match-history?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=tennis-match-history" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Write about who’s in control</h3>
+<p>You run a tennis club newsletter. A win is a win in the results list. Show how they won, not only if.</p>
+<h3>Prepare them for tight sets</h3>
+<p>You coach junior tennis players. They practice serves, not pressure. Add tiebreaks to every practice.</p>
+<h3>Find a rivalry worth telling</h3>
+<p>You make tennis videos. Everyone covers the same two names. Tell a rivalry nobody covers.</p>
+<h3>Suggest a city to visit</h3>
+<p>You run a tennis travel blog. Fans want to see the stars play. Recommend a place with data.</p>
+<h3>Pick a winner for the next event</h3>
+<p>You make brackets with friends. Easy early rounds make anyone look good. Trust wins against strong players.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Who wins most often in straight sets among these six?</li>
+<li>Which of these players has played the most tiebreaks lately?</li>
+<li>Which opponents do these six tennis stars face most?</li>
+<li>In which cities did these six stars win the most matches?</li>
+<li>Who has the most wins against seeded players among these six?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Player</td><td><code>entityName</code></td></tr>
+<tr><td>Opponent</td><td><code>opponent</code></td></tr>
+<tr><td>Result</td><td><code>result</code></td></tr>
+<tr><td>Score</td><td><code>score</code></td></tr>
+<tr><td>Sets won</td><td><code>setsWon</code></td></tr>
+<tr><td>Sets lost</td><td><code>setsLost</code></td></tr>
+<tr><td>Tournament</td><td><code>tournament</code></td></tr>
+<tr><td>Round</td><td><code>round</code></td></tr>
+<tr><td>Opponent’s seed</td><td><code>opponentSeed</code></td></tr>
+<tr><td>Own seed</td><td><code>seed</code></td></tr>
+<tr><td>City</td><td><code>location</code></td></tr>
+<tr><td>Tour</td><td><code>tour</code></td></tr>
+<tr><td>Query</td><td><code>query</code></td></tr>
+<tr><td>Sport</td><td><code>sport</code></td></tr>
+<tr><td>Entity type</td><td><code>entityType</code></td></tr>
+<tr><td>ESPN entity ID</td><td><code>entityId</code></td></tr>
+<tr><td>Date</td><td><code>date</code></td></tr>
+<tr><td>Indoor</td><td><code>indoor</code></td></tr>
+<tr><td>Match status</td><td><code>statusDetail</code></td></tr>
+<tr><td>Match type</td><td><code>matchType</code></td></tr>
+<tr><td>ESPN opponent ID</td><td><code>opponentId</code></td></tr>
+<tr><td>Set scores and tiebreaks</td><td><code>sets</code></td></tr>
+<tr><td>ESPN event ID</td><td><code>eventId</code></td></tr>
+<tr><td>Retrieved at</td><td><code>scrapedAt</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Get the matches where a star dropped a set <span class="muted">(every week)</span></li>
+<li>List matches with a 7-6 set <span class="muted">(every week)</span></li>
+<li>Get the matches against a seeded opponent <span class="muted">(every week)</span></li>
+<li>Look up every final a star played <span class="muted">(every month)</span></li>
+<li>Get the semifinals of the players you follow <span class="muted">(every week)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Match: $1.00 per 1,000</li>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~tennis-match-history/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -59,38 +120,37 @@
   ],
   &quot;maxItems&quot;: 10
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>players</code></td>
-        <td>array</td>
-        <td>ATP or WTA players by name, ESPN player URL or ESPN id. The tour is detected automatically. Format: one name per line. Examples: Jannik Sinner, Carlos Alcaraz, Iga Swiatek, Aryna Sabalenka.</td>
-      </tr>
-<tr>
-        <td><code>maxItems</code></td>
-        <td>integer</td>
-        <td>How many of the most recent matches to return for each name, newest first. Example: 10 for recent form, 82 for a full NBA regular season. Each matche is one dataset row.</td>
-      </tr>
-<tr>
-        <td><code>season</code></td>
-        <td>string</td>
-        <td>Calendar year to read. Example: 2025. Leave empty to get the most recent matches, going back up to three seasons until maxItems is reached.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>Existing Apify dataset to append the same rows to, in addition to this run&#39;s default dataset. Useful when several runs feed one dataset.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Your own workflow identifier, copied into every output row as runId. Example: weekly-report-2026-10-12.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>players</code></td><td>array</td><td>ATP or WTA players by name, ESPN player URL or ESPN id. The tour is detected automatically. Format: one name per line. Examples: Jannik Sinner, Carlos Alcaraz, Iga Swiatek, Aryna Sabalenka.</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>How many of the most recent matches to return for each name, newest first. Example: 10 for recent form, 82 for a full NBA regular season. Each matche is one dataset row.</td></tr>
+<tr><td><code>season</code></td><td>string</td><td>Calendar year to read. Example: 2025. Leave empty to get the most recent matches, going back up to three seasons until maxItems is reached.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/tennis-match-history</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/agent-infra/tennis-match-history" rel="noopener">Get ATP and WTA tennis match history by player with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/agent-infra/tennis-match-history" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/tennis-match-history" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../soccer-match-history/">Get soccer match history by player or team</a></li>
+<li><a href="../ufc-mma-fight-history/">Get UFC and MMA fight records by fighter</a></li>
+<li><a href="../f1-race-history/">Get Formula 1 race results by driver or team</a></li>
+<li><a href="../golf-tournament-history/">Get golf results from PGA, LPGA, DP World, and LIV</a></li>
+<li><a href="../motogp-race-history/">Get MotoGP race and sprint results by rider</a></li>
+<li><a href="../domain-history-checker/">Check domain history and age in bulk</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

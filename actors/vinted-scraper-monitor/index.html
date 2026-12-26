@@ -1,56 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Vinted Scraper &amp; New Listing Monitor — TroveVault Apify Actor</title>
-  <meta name="description" content="Monitor multiple Vinted searches across countries and return only listings discovered since the previous successful run." />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/vinted-scraper-monitor/" />
-  <meta property="og:title" content="Vinted Scraper &amp; New Listing Monitor" />
-  <meta property="og:description" content="Monitor multiple Vinted searches across countries and return only listings discovered since the previous successful run." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/vinted-scraper-monitor/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vinted Scraper & New Listing Monitor","applicationCategory":"Specialized Scrapers & Market Intelligence","operatingSystem":"Cloud / Apify","description":"Monitor multiple Vinted searches across countries and return only listings discovered since the previous successful run.","url":"https://apify.com/trovevault/vinted-scraper-monitor?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=vinted-scraper-monitor","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Scrape Vinted listings and find new items | TroveVault</title>
+<meta name="description" content="Monitor multiple Vinted searches across countries and return only listings discovered since the previous successful run." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/vinted-scraper-monitor/" />
+<meta property="og:title" content="Scrape Vinted listings and find new items" />
+<meta property="og:description" content="Monitor multiple Vinted searches across countries and return only listings discovered since the previous successful run." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/vinted-scraper-monitor/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vinted Scraper & New Listing Monitor","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Monitor multiple Vinted searches across countries and return only listings discovered since the previous successful run.","url":"https://trovevault.github.io/hub/actors/vinted-scraper-monitor/","sameAs":"https://apify.com/trovevault/vinted-scraper-monitor","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Vinted Scraper & New Listing Monitor","item":"https://trovevault.github.io/hub/actors/vinted-scraper-monitor/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Specialized Scrapers &amp; Market Intelligence</div>
-  <div class="card">
-    <div>
-      <span class="badge">scrapers-intelligence</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Vinted Scraper &amp; New Listing Monitor</h1>
-    <p>Monitor multiple Vinted searches across countries and return only listings discovered since the previous successful run.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/vinted-scraper-monitor</code></p>
-    <a class="cta" href="https://apify.com/trovevault/vinted-scraper-monitor?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=vinted-scraper-monitor" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-vinted-scraper-monitor": {
-      "url": "https://mcp.apify.com/?actors=trovevault/vinted-scraper-monitor"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~vinted-scraper-monitor/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Specialized Scrapers &amp; Market Intelligence</nav>
+<main>
+<section class="card">
+<h1>Scrape Vinted listings and find new items</h1>
+<p>Monitor multiple Vinted searches across countries and return only listings discovered since the previous successful run.</p>
+<p>Vinted Scraper &amp; New Listing Monitor runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/vinted-scraper-monitor?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=vinted-scraper-monitor" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Know where a pair is worth more</h3>
+<p>You resell sneakers. Each country has its own Vinted site. See if another market is worth it.</p>
+<h3>Find pairs that fit</h3>
+<p>You need sneakers in one size. Most results are the wrong size. Watch the size you wear.</p>
+<h3>Set a fair asking price</h3>
+<p>You’re clearing out your closet. You only see a few similar pairs. List at a price you can explain.</p>
+<h3>Spot what shoppers want</h3>
+<p>You source for a vintage shop. Favorites are hidden in each listing. Buy styles people already save.</p>
+<h3>Know the full cost up front</h3>
+<p>You shop secondhand on a budget. The fee only shows up later. Compare totals, not asking prices.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Compare Nike Dunk Low asking prices on Vinted across Europe.</li>
+<li>Which sizes of Nike Dunk Low can I find on Vinted UK?</li>
+<li>What should I ask for used Nike Dunks on Vinted UK, by condition?</li>
+<li>Which Nike Dunk listings on Vinted UK have the most favorites?</li>
+<li>What would I pay for Nike Dunks on Vinted UK, with the fee?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Listing</td><td><code>title</code></td></tr>
+<tr><td>Asking price</td><td><code>price</code></td></tr>
+<tr><td>Size</td><td><code>size</code></td></tr>
+<tr><td>Condition</td><td><code>condition</code></td></tr>
+<tr><td>Buyer fee</td><td><code>serviceFee</code></td></tr>
+<tr><td>Total with fee</td><td><code>priceWithBuyerProtection</code></td></tr>
+<tr><td>Market</td><td><code>country</code></td></tr>
+<tr><td>Favorites</td><td><code>favouriteCount</code></td></tr>
+<tr><td>Brand</td><td><code>brand</code></td></tr>
+<tr><td>Item ID</td><td><code>itemId</code></td></tr>
+<tr><td>Currency</td><td><code>currency</code></td></tr>
+<tr><td>Listing</td><td><code>url</code></td></tr>
+<tr><td>Image</td><td><code>imageUrl</code></td></tr>
+<tr><td>Seller</td><td><code>sellerUsername</code></td></tr>
+<tr><td>Promoted</td><td><code>isPromoted</code></td></tr>
+<tr><td>Matched Searches</td><td><code>matchedSearches</code></td></tr>
+<tr><td>Discovery</td><td><code>discoveryReason</code></td></tr>
+<tr><td>Observed At</td><td><code>observedAt</code></td></tr>
+<tr><td>Run ID</td><td><code>runId</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Get a daily list of pairs under 25 euros <span class="muted">(every day)</span></li>
+<li>Get pairs in your size every morning <span class="muted">(every day)</span></li>
+<li>See unworn pairs as they come up <span class="muted">(every day)</span></li>
+<li>Spot the listings people save most <span class="muted">(every day)</span></li>
+<li>Get pairs under 20 pounds, fee included <span class="muted">(every day)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Product: $1.00 per 1,000</li>
+<li>Actor start: $0.001 per run for each GB of memory</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~vinted-scraper-monitor/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -64,73 +120,54 @@
   &quot;maxResultsPerSearch&quot;: 20,
   &quot;firstRunMode&quot;: &quot;return_current&quot;
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>mode</code></td>
-        <td>string</td>
-        <td>Scrape current listings on every run, or keep a private baseline and return only newly discovered listings on later runs.</td>
-      </tr>
-<tr>
-        <td><code>searchTerms</code></td>
-        <td>array</td>
-        <td>Keywords to scrape or monitor, such as a brand, model, or product description. Every term is checked in every selected country.</td>
-      </tr>
-<tr>
-        <td><code>countries</code></td>
-        <td>array</td>
-        <td>Vinted markets in which every search term should run. Select several countries to search across markets.</td>
-      </tr>
-<tr>
-        <td><code>searchUrls</code></td>
-        <td>array</td>
-        <td>Complete Vinted catalog URLs to scrape or monitor when you need filters such as brand, category, size, color, or condition. Create the search in Vinted, copy its URL, and paste it here.</td>
-      </tr>
-<tr>
-        <td><code>minPrice</code></td>
-        <td>number</td>
-        <td>Exclude listings below this price for keyword-based searches. Currency follows the selected country.</td>
-      </tr>
-<tr>
-        <td><code>maxPrice</code></td>
-        <td>number</td>
-        <td>Exclude listings above this price for keyword-based searches. Currency follows the selected country.</td>
-      </tr>
-<tr>
-        <td><code>sortBy</code></td>
-        <td>string</td>
-        <td>Sort order for scrape_current runs. Monitor mode always uses newest_first to keep new-listing detection accurate.</td>
-      </tr>
-<tr>
-        <td><code>conditions</code></td>
-        <td>array</td>
-        <td>Filter keyword-based searches by Vinted item condition.</td>
-      </tr>
-<tr>
-        <td><code>excludeKeywords</code></td>
-        <td>array</td>
-        <td>Case-insensitive keywords to exclude from output when found in the listing title or brand (for example: replica, broken, box only).</td>
-      </tr>
-<tr>
-        <td><code>brandFilter</code></td>
-        <td>array</td>
-        <td>Only keep listings whose displayed brand matches any of these values (case-insensitive substring match).</td>
-      </tr>
-<tr>
-        <td><code>sizeFilter</code></td>
-        <td>array</td>
-        <td>Only keep listings whose displayed size matches any of these values (case-insensitive exact match, for example: M, L, EU 42).</td>
-      </tr>
-<tr>
-        <td><code>maxResultsPerSearch</code></td>
-        <td>integer</td>
-        <td>Maximum number of the newest listings returned or checked for each term-country or pasted URL. Higher values increase coverage, requests, and cost.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>mode</code></td><td>string</td><td>Scrape current listings on every run, or keep a private baseline and return only newly discovered listings on later runs.</td></tr>
+<tr><td><code>searchTerms</code></td><td>array</td><td>Keywords to scrape or monitor, such as a brand, model, or product description. Every term is checked in every selected country.</td></tr>
+<tr><td><code>countries</code></td><td>array</td><td>Vinted markets in which every search term should run. Select several countries to search across markets.</td></tr>
+<tr><td><code>searchUrls</code></td><td>array</td><td>Complete Vinted catalog URLs to scrape or monitor when you need filters such as brand, category, size, color, or condition. Create the search in Vinted, copy its URL, and paste it here.</td></tr>
+<tr><td><code>minPrice</code></td><td>number</td><td>Exclude listings below this price for keyword-based searches. Currency follows the selected country.</td></tr>
+<tr><td><code>maxPrice</code></td><td>number</td><td>Exclude listings above this price for keyword-based searches. Currency follows the selected country.</td></tr>
+<tr><td><code>sortBy</code></td><td>string</td><td>Sort order for scrape_current runs. Monitor mode always uses newest_first to keep new-listing detection accurate.</td></tr>
+<tr><td><code>conditions</code></td><td>array</td><td>Filter keyword-based searches by Vinted item condition.</td></tr>
+<tr><td><code>excludeKeywords</code></td><td>array</td><td>Case-insensitive keywords to exclude from output when found in the listing title or brand (for example: replica, broken, box only).</td></tr>
+<tr><td><code>brandFilter</code></td><td>array</td><td>Only keep listings whose displayed brand matches any of these values (case-insensitive substring match).</td></tr>
+<tr><td><code>sizeFilter</code></td><td>array</td><td>Only keep listings whose displayed size matches any of these values (case-insensitive exact match, for example: M, L, EU 42).</td></tr>
+<tr><td><code>maxResultsPerSearch</code></td><td>integer</td><td>Maximum number of the newest listings returned or checked for each term-country or pasted URL. Higher values increase coverage, requests, and cost.</td></tr>
+<tr><td><code>firstRunMode</code></td><td>string</td><td>Choose whether a search returns its current listings on the first run or stores them silently as the initial baseline. Later runs always return only newly discovered listings.</td></tr>
+<tr><td><code>proxyConfiguration</code></td><td>object</td><td>Optional Apify Proxy settings used as a fallback. Each request is sent without a proxy first, and the Actor switches a market to these settings only when Vinted blocks direct requests there. Most runs never need a proxy.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/vinted-scraper-monitor</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/scrapers-intelligence/vinted-scraper-monitor" rel="noopener">Scrape Vinted listings and find new items with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/scrapers-intelligence/vinted-scraper-monitor" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/vinted-scraper-monitor" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Watch it in use</h2>
+<ul>
+<li><a href="https://youtube.com/shorts/5LX6_1mGAT0" rel="noopener">How to Price Used Sneakers on Vinted</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../wallapop-product-scraper/">Scrape Wallapop listings and prices</a></li>
+<li><a href="../woocommerce-products-scraper/">Scrape WooCommerce store products and prices</a></li>
+<li><a href="../zomato-scraper/">Scrape Zomato restaurants and ratings in India</a></li>
+<li><a href="../academic-conference-cfp-monitor/">Track academic conference deadlines and calls for papers</a></li>
+<li><a href="../autoscout24-scraper/">Scrape AutoScout24 car listings and prices</a></li>
+<li><a href="../bestbuy-product-scraper/">Scrape Best Buy product data and prices</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

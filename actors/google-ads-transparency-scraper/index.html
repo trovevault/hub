@@ -1,56 +1,50 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Google Ads Transparency Scraper — TroveVault Apify Actor</title>
-  <meta name="description" content="Extract public Google advertiser creatives with advertiser IDs, creative IDs, first and last shown dates, formats, preview assets, and available ad text." />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/google-ads-transparency-scraper/" />
-  <meta property="og:title" content="Google Ads Transparency Scraper" />
-  <meta property="og:description" content="Extract public Google advertiser creatives with advertiser IDs, creative IDs, first and last shown dates, formats, preview assets, and available ad text." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/google-ads-transparency-scraper/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Google Ads Transparency Scraper","applicationCategory":"Specialized Scrapers & Market Intelligence","operatingSystem":"Cloud / Apify","description":"Extract public Google advertiser creatives with advertiser IDs, creative IDs, first and last shown dates, formats, preview assets, and available ad text.","url":"https://apify.com/trovevault/google-ads-transparency-scraper?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=google-ads-transparency-scraper","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Scrape competitor ads from Google Ads Transparency Center | TroveVault</title>
+<meta name="description" content="Extract public Google advertiser creatives with advertiser IDs, creative IDs, first and last shown dates, formats, preview assets, and available ad text." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/google-ads-transparency-scraper/" />
+<meta property="og:title" content="Scrape competitor ads from Google Ads Transparency Center" />
+<meta property="og:description" content="Extract public Google advertiser creatives with advertiser IDs, creative IDs, first and last shown dates, formats, preview assets, and available ad text." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/google-ads-transparency-scraper/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Google Ads Transparency Scraper","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Extract public Google advertiser creatives with advertiser IDs, creative IDs, first and last shown dates, formats, preview assets, and available ad text.","url":"https://trovevault.github.io/hub/actors/google-ads-transparency-scraper/","sameAs":"https://apify.com/trovevault/google-ads-transparency-scraper","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Google Ads Transparency Scraper","item":"https://trovevault.github.io/hub/actors/google-ads-transparency-scraper/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Specialized Scrapers &amp; Market Intelligence</div>
-  <div class="card">
-    <div>
-      <span class="badge">scrapers-intelligence</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Google Ads Transparency Scraper</h1>
-    <p>Extract public Google advertiser creatives with advertiser IDs, creative IDs, first and last shown dates, formats, preview assets, and available ad text.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/google-ads-transparency-scraper</code></p>
-    <a class="cta" href="https://apify.com/trovevault/google-ads-transparency-scraper?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=google-ads-transparency-scraper" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-google-ads-transparency-scraper": {
-      "url": "https://mcp.apify.com/?actors=trovevault/google-ads-transparency-scraper"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~google-ads-transparency-scraper/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Specialized Scrapers &amp; Market Intelligence</nav>
+<main>
+<section class="card">
+<h1>Scrape competitor ads from Google Ads Transparency Center</h1>
+<p>Extract public Google advertiser creatives with advertiser IDs, creative IDs, first and last shown dates, formats, preview assets, and available ad text.</p>
+<p>Google Ads Transparency Scraper runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/google-ads-transparency-scraper?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=google-ads-transparency-scraper" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+<li>Ad: $1.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~google-ads-transparency-scraper/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -60,48 +54,39 @@
   &quot;country&quot;: &quot;US&quot;,
   &quot;maxAds&quot;: 5
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>targets</code> <span class="badge">required</span></td>
-        <td>array</td>
-        <td>Advertiser names, website domains, or Google advertiser IDs to resolve in the selected country. Examples: Nike, nike.com, AR16735076323512287233. Use a direct advertiser ID for the most stable scheduled runs.</td>
-      </tr>
-<tr>
-        <td><code>country</code> <span class="badge">required</span></td>
-        <td>string</td>
-        <td>Country whose public Ads Transparency Center results should be checked. Supported values include US, GB, DE, FR, PT, and more. Default: US.</td>
-      </tr>
-<tr>
-        <td><code>maxAds</code></td>
-        <td>integer</td>
-        <td>Maximum number of ad creatives to return per target. Use 5-50 for quick checks and higher values for deeper monitoring. Default: 40; maximum: 1000.</td>
-      </tr>
-<tr>
-        <td><code>shownSince</code></td>
-        <td>string</td>
-        <td>Only keep ads last shown on or after this date. Use YYYY-MM-DD, for example 2026-07-01. Leave empty to keep all returned last-shown dates.</td>
-      </tr>
-<tr>
-        <td><code>firstShownAfter</code></td>
-        <td>string</td>
-        <td>Only keep ads first shown on or after this date. Use YYYY-MM-DD, for example 2026-01-01. Leave empty to keep all returned first-shown dates.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>Optional existing Apify dataset ID for pipeline runs. When provided, rows are appended there in addition to the default run dataset. Leave empty for normal one-off runs.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Optional external run or workflow ID to include in output rows and RUN_SUMMARY. Use it to join scheduled runs with your own monitoring jobs; leave empty when not needed.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>targets</code> <span class="badge">required</span></td><td>array</td><td>Advertiser names, website domains, or Google advertiser IDs to resolve in the selected country. Examples: Nike, nike.com, AR16735076323512287233. Use a direct advertiser ID for the most stable scheduled runs.</td></tr>
+<tr><td><code>country</code> <span class="badge">required</span></td><td>string</td><td>Country whose public Ads Transparency Center results should be checked. Supported values include US, GB, DE, FR, PT, and more. Default: US.</td></tr>
+<tr><td><code>maxAds</code></td><td>integer</td><td>Maximum number of ad creatives to return per target. Use 5-50 for quick checks and higher values for deeper monitoring. Default: 40; maximum: 1000.</td></tr>
+<tr><td><code>shownSince</code></td><td>string</td><td>Only keep ads last shown on or after this date. Use YYYY-MM-DD, for example 2026-07-01. Leave empty to keep all returned last-shown dates.</td></tr>
+<tr><td><code>firstShownAfter</code></td><td>string</td><td>Only keep ads first shown on or after this date. Use YYYY-MM-DD, for example 2026-01-01. Leave empty to keep all returned first-shown dates.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/google-ads-transparency-scraper</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/scrapers-intelligence/google-ads-transparency-scraper" rel="noopener">Scrape competitor ads from Google Ads Transparency Center with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/scrapers-intelligence/google-ads-transparency-scraper" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/google-ads-transparency-scraper" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../bing-ads-library-scraper/">Scrape competitor ads from the Microsoft Bing Ads Library</a></li>
+<li><a href="../competitor-ads-scraper/">Find competitor ads on Google, Meta, TikTok, and LinkedIn</a></li>
+<li><a href="../gumtree-product-scraper/">Scrape Gumtree listings and prices</a></li>
+<li><a href="../idealo-product-scraper/">Scrape idealo product prices</a></li>
+<li><a href="../imovirtual-property-discovery-scraper/">Scrape Imovirtual property listings in Portugal</a></li>
+<li><a href="../instacart-scraper/">Scrape Instacart grocery prices</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

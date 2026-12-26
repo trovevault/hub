@@ -1,56 +1,105 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>RE/MAX Portugal Property Scraper — TroveVault Apify Actor</title>
-  <meta name="description" content="Discover public RE/MAX Portugal property listings by location, operation, and property type. Extract prices, areas, rooms, features, images, and URLs." />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/remax-portugal-property-scraper/" />
-  <meta property="og:title" content="RE/MAX Portugal Property Scraper" />
-  <meta property="og:description" content="Discover public RE/MAX Portugal property listings by location, operation, and property type. Extract prices, areas, rooms, features, images, and URLs." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/remax-portugal-property-scraper/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"RE/MAX Portugal Property Scraper","applicationCategory":"Specialized Scrapers & Market Intelligence","operatingSystem":"Cloud / Apify","description":"Discover public RE/MAX Portugal property listings by location, operation, and property type. Extract prices, areas, rooms, features, images, and URLs.","url":"https://apify.com/trovevault/remax-portugal-property-scraper?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=remax-portugal-property-scraper","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Scrape RE/MAX Portugal property listings | TroveVault</title>
+<meta name="description" content="Discover public RE/MAX Portugal property listings by location, operation, and property type. Extract prices, areas, rooms, features, images, and URLs." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/remax-portugal-property-scraper/" />
+<meta property="og:title" content="Scrape RE/MAX Portugal property listings" />
+<meta property="og:description" content="Discover public RE/MAX Portugal property listings by location, operation, and property type. Extract prices, areas, rooms, features, images, and URLs." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/remax-portugal-property-scraper/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"RE/MAX Portugal Property Scraper","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Discover public RE/MAX Portugal property listings by location, operation, and property type. Extract prices, areas, rooms, features, images, and URLs.","url":"https://trovevault.github.io/hub/actors/remax-portugal-property-scraper/","sameAs":"https://apify.com/trovevault/remax-portugal-property-scraper","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"RE/MAX Portugal Property Scraper","item":"https://trovevault.github.io/hub/actors/remax-portugal-property-scraper/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Specialized Scrapers &amp; Market Intelligence</div>
-  <div class="card">
-    <div>
-      <span class="badge">scrapers-intelligence</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>RE/MAX Portugal Property Scraper</h1>
-    <p>Discover public RE/MAX Portugal property listings by location, operation, and property type. Extract prices, areas, rooms, features, images, and URLs.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/remax-portugal-property-scraper</code></p>
-    <a class="cta" href="https://apify.com/trovevault/remax-portugal-property-scraper?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=remax-portugal-property-scraper" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-remax-portugal-property-scraper": {
-      "url": "https://mcp.apify.com/?actors=trovevault/remax-portugal-property-scraper"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~remax-portugal-property-scraper/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Specialized Scrapers &amp; Market Intelligence</nav>
+<main>
+<section class="card">
+<h1>Scrape RE/MAX Portugal property listings</h1>
+<p>Discover public RE/MAX Portugal property listings by location, operation, and property type. Extract prices, areas, rooms, features, images, and URLs.</p>
+<p>RE/MAX Portugal Property Scraper runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/remax-portugal-property-scraper?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=remax-portugal-property-scraper" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Know what rent to expect</h3>
+<p>You’re moving to Lisbon for work. Friends quote rents from years ago. Set a monthly budget.</p>
+<h3>Rent something on your own</h3>
+<p>You’re starting a master’s in Lisbon. You’ve only seen shared rooms. Live alone, or find a roommate.</p>
+<h3>Know what’s there before you promise</h3>
+<p>You relocate employees. New hires ask for homes you can’t find. Give honest advice.</p>
+<h3>Know if the sofa will fit</h3>
+<p>You’re shipping furniture from abroad. Photos make every room look big. Decide what to ship.</p>
+<h3>Set a rent that makes sense</h3>
+<p>You rent out two apartments. One is tiny, the other is huge. Price each one by its size.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>What’s the median rent in Lisbon by number of bedrooms?</li>
+<li>What’s the cheapest apartment to rent in Lisbon right now?</li>
+<li>How many rentals does RE/MAX have in Lisbon, by size?</li>
+<li>How big are rental apartments in Lisbon?</li>
+<li>What’s the rent per square meter in Lisbon, by size?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Monthly rent</td><td><code>price</code></td></tr>
+<tr><td>Bedrooms</td><td><code>bedrooms</code></td></tr>
+<tr><td>Bathrooms</td><td><code>bathrooms</code></td></tr>
+<tr><td>Area</td><td><code>areaM2</code></td></tr>
+<tr><td>City</td><td><code>city</code></td></tr>
+<tr><td>First feature</td><td><code>features.0</code></td></tr>
+<tr><td>Rent per m²</td><td><code>pricePerM2</code></td></tr>
+<tr><td>Listed for</td><td><code>operation</code></td></tr>
+<tr><td>Type</td><td><code>propertyType</code></td></tr>
+<tr><td>Currency</td><td><code>currency</code></td></tr>
+<tr><td>Title</td><td><code>title</code></td></tr>
+<tr><td>URL</td><td><code>url</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Get Lisbon rentals within your budget <span class="muted">(every day)</span></li>
+<li>Watch one-bedroom rentals in Lisbon <span class="muted">(every day)</span></li>
+<li>Get family rentals in Lisbon, weekly <span class="muted">(every week)</span></li>
+<li>Get larger rentals in Lisbon <span class="muted">(every week)</span></li>
+<li>Watch rentals below a price per m² <span class="muted">(every week)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+<li>Listing: $1.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~remax-portugal-property-scraper/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -58,43 +107,38 @@
   &quot;operation&quot;: &quot;sale&quot;,
   &quot;propertyType&quot;: &quot;apartment&quot;
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>location</code> <span class="badge">required</span></td>
-        <td>string</td>
-        <td>City, region, or country to search. Use English names when possible, for example Lisbon, Portugal; Porto; Madrid; United States. City-level searches are usually more precise and stable than whole-country searches.</td>
-      </tr>
-<tr>
-        <td><code>operation</code> <span class="badge">required</span></td>
-        <td>string</td>
-        <td>Choose whether to discover properties offered for sale or for rent.</td>
-      </tr>
-<tr>
-        <td><code>propertyType</code> <span class="badge">required</span></td>
-        <td>string</td>
-        <td>Choose the type of property to discover. Use Any to return the broadest listing set supported by RE/MAX Portugal.</td>
-      </tr>
-<tr>
-        <td><code>maxItems</code></td>
-        <td>integer</td>
-        <td>Maximum number of property listings to return. Use smaller values for quick checks and higher values for broader market discovery.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>Optional Apify dataset ID to append each saved listing to, in addition to this run&#39;s default dataset. Use this when chaining multiple discovery actors into one shared dataset.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Optional external or Apify run ID copied into each output row and RUN_SUMMARY. Use this to trace listings back to a parent workflow run.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>location</code> <span class="badge">required</span></td><td>string</td><td>City, region, or country to search. Use English names when possible, for example Lisbon, Portugal; Porto; Madrid; United States. City-level searches are usually more precise and stable than whole-country searches.</td></tr>
+<tr><td><code>operation</code> <span class="badge">required</span></td><td>string</td><td>Choose whether to discover properties offered for sale or for rent.</td></tr>
+<tr><td><code>propertyType</code> <span class="badge">required</span></td><td>string</td><td>Choose the type of property to discover. Use Any to return the broadest listing set supported by RE/MAX Portugal.</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>Maximum number of property listings to return. Use smaller values for quick checks and higher values for broader market discovery.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/remax-portugal-property-scraper</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/scrapers-intelligence/remax-portugal-property-scraper" rel="noopener">Scrape RE/MAX Portugal property listings with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/scrapers-intelligence/remax-portugal-property-scraper" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/remax-portugal-property-scraper" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../century21-portugal-property-scraper/">Scrape Century 21 Portugal property listings</a></li>
+<li><a href="../era-portugal-property-scraper/">Scrape ERA Portugal property listings</a></li>
+<li><a href="../olx-portugal-property-scraper/">Scrape OLX Portugal property listings</a></li>
+<li><a href="../portugal-emergency-wait-times-tracker/">Get hospital emergency wait times in Portugal</a></li>
+<li><a href="../portugal-football-results-tables/">Get Portuguese football results and Primeira Liga tables</a></li>
+<li><a href="../rightmove-property-discovery-scraper/">Scrape Rightmove property listings</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

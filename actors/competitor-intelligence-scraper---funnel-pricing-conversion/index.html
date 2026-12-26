@@ -1,56 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Competitor Intelligence Scraper – Funnel, Pricing &amp; Conversion — TroveVault Apify Actor</title>
-  <meta name="description" content="Scrape any competitor&#39;s public website and extract full conversion intelligence - sales funnel structure, lead magnets, CTAs at every stage, pricing model, upse" />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/competitor-intelligence-scraper---funnel-pricing-conversion/" />
-  <meta property="og:title" content="Competitor Intelligence Scraper – Funnel, Pricing &amp; Conversion" />
-  <meta property="og:description" content="Scrape any competitor&#39;s public website and extract full conversion intelligence - sales funnel structure, lead magnets, CTAs at every stage, pricing model, upse" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/competitor-intelligence-scraper---funnel-pricing-conversion/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Competitor Intelligence Scraper – Funnel, Pricing & Conversion","applicationCategory":"Specialized Scrapers & Market Intelligence","operatingSystem":"Cloud / Apify","description":"Scrape any competitor's public website and extract full conversion intelligence - sales funnel structure, lead magnets, CTAs at every stage, pricing model, upsells, cross-sells, social proof signals, and conversion tactics - all in one structured JSON report per competitor.","url":"https://apify.com/trovevault/competitor-intelligence-scraper---funnel-pricing-conversion?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=competitor-intelligence-scraper---funnel-pricing-conversion","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Analyze competitor websites, pricing, and funnels | TroveVault</title>
+<meta name="description" content="Scrape any competitor&#39;s public website and extract full conversion intelligence - sales funnel structure, lead magnets, CTAs at every stage, pricing..." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/competitor-intelligence-scraper---funnel-pricing-conversion/" />
+<meta property="og:title" content="Analyze competitor websites, pricing, and funnels" />
+<meta property="og:description" content="Scrape any competitor&#39;s public website and extract full conversion intelligence - sales funnel structure, lead magnets, CTAs at every stage, pricing..." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/competitor-intelligence-scraper---funnel-pricing-conversion/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Competitor Intelligence Scraper – Funnel, Pricing & Conversion","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Scrape any competitor's public website and extract full conversion intelligence - sales funnel structure, lead magnets, CTAs at every stage, pricing model, upsells, cross-sells, social proof signals, and conversion tactics - all in one structured JSON report per competitor.","url":"https://trovevault.github.io/hub/actors/competitor-intelligence-scraper---funnel-pricing-conversion/","sameAs":"https://apify.com/trovevault/competitor-intelligence-scraper---funnel-pricing-conversion","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Competitor Intelligence Scraper – Funnel, Pricing & Conversion","item":"https://trovevault.github.io/hub/actors/competitor-intelligence-scraper---funnel-pricing-conversion/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Specialized Scrapers &amp; Market Intelligence</div>
-  <div class="card">
-    <div>
-      <span class="badge">scrapers-intelligence</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Competitor Intelligence Scraper – Funnel, Pricing &amp; Conversion</h1>
-    <p>Scrape any competitor&#39;s public website and extract full conversion intelligence - sales funnel structure, lead magnets, CTAs at every stage, pricing model, upsells, cross-sells, social proof signals, and conversion tactics - all in one structured JSON report per competitor.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/competitor-intelligence-scraper---funnel-pricing-conversion</code></p>
-    <a class="cta" href="https://apify.com/trovevault/competitor-intelligence-scraper---funnel-pricing-conversion?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=competitor-intelligence-scraper---funnel-pricing-conversion" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-competitor-intelligence-scraper---funnel-pricing-conversion": {
-      "url": "https://mcp.apify.com/?actors=trovevault/competitor-intelligence-scraper---funnel-pricing-conversion"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~competitor-intelligence-scraper---funnel-pricing-conversion/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Specialized Scrapers &amp; Market Intelligence</nav>
+<main>
+<section class="card">
+<h1>Analyze competitor websites, pricing, and funnels</h1>
+<p>Scrape any competitor&#39;s public website and extract full conversion intelligence - sales funnel structure, lead magnets, CTAs at every stage, pricing model, upsells, cross-sells, social proof signals, and conversion tactics - all in one structured JSON report per competitor.</p>
+<p>Competitor Intelligence Scraper – Funnel, Pricing &amp; Conversion runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/competitor-intelligence-scraper---funnel-pricing-conversion?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=competitor-intelligence-scraper---funnel-pricing-conversion" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Decide which pages to write</h3>
+<p>You’re planning a website for your app. A blank page, and too many ideas. Write the most useful pages first.</p>
+<h3>Choose how many buttons to use</h3>
+<p>You design landing pages. Everyone wants their own button on the page. Agree on a number with the team.</p>
+<h3>Match the page to its goal</h3>
+<p>You write pages for a software company. The same three buttons on every page. Plan the buttons for each page type.</p>
+<h3>Pick your first free offer</h3>
+<p>You do marketing for a new app. An e-book takes weeks to write. Start with something small.</p>
+<h3>Compare them with real numbers</h3>
+<p>You’re preparing a talk about rivals. Slides full of opinions. Show the numbers side by side.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>What types of pages do Notion and Airtable have?</li>
+<li>How many buttons do these software sites put on a page?</li>
+<li>Which page types have the most buttons?</li>
+<li>What free offers do Notion and Airtable mention?</li>
+<li>Compare the buttons on notion.so and airtable.com.</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Company</td><td><code>competitor</code></td></tr>
+<tr><td>Pages read</td><td><code>pages_analysed</code></td></tr>
+<tr><td>How it earns</td><td><code>monetization_model</code></td></tr>
+<tr><td>Careers page</td><td><code>has_career_page</code></td></tr>
+<tr><td>Read on</td><td><code>scraped_at</code></td></tr>
+<tr><td>Chat tool</td><td><code>chatbot_vendor</code></td></tr>
+<tr><td>Conversion Tactics</td><td><code>conversion_tactics</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Keep a monthly record of a rival’s site <span class="muted">(every month)</span></li>
+<li>See which rivals have a careers page <span class="muted">(every week)</span></li>
+<li>Note when a rival’s site mentions add-ons <span class="muted">(every month)</span></li>
+<li>Find rivals that offer templates <span class="muted">(every month)</span></li>
+<li>Save a summary of each rival <span class="muted">(every week)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Store Details: $5.00 per 1,000</li>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~competitor-intelligence-scraper---funnel-pricing-conversion/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -59,38 +103,37 @@
     &quot;https://airtable.com&quot;
   ]
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>competitorUrls</code> <span class="badge">required</span></td>
-        <td>array</td>
-        <td>List of competitor website URLs to analyse. The actor will crawl each site and reconstruct its sales funnel — including lead magnets, CTAs, pricing model, upsells, and conversion tactics. Add one or more competitors to compare side by side.</td>
-      </tr>
-<tr>
-        <td><code>maxPagesPerSite</code></td>
-        <td>integer</td>
-        <td>Maximum number of pages to crawl per competitor website. Higher values give a more complete funnel picture but take longer. Recommended: 15–30 for most SaaS sites.</td>
-      </tr>
-<tr>
-        <td><code>language</code></td>
-        <td>string</td>
-        <td>Language header sent with requests. Affects the language of content returned by the competitor&#39;s server if they serve localised versions.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>ID of an existing Apify dataset to push results into in addition to the default dataset. Useful for combining results from multiple runs or integrating with downstream actors.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>ID of a previous actor run to associate this run with. Used for chaining actors in multi-step pipelines.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>competitorUrls</code> <span class="badge">required</span></td><td>array</td><td>List of competitor website URLs to analyse. The actor will crawl each site and reconstruct its sales funnel — including lead magnets, CTAs, pricing model, upsells, and conversion tactics. Add one or more competitors to compare side by side.</td></tr>
+<tr><td><code>maxPagesPerSite</code></td><td>integer</td><td>Maximum number of pages to crawl per competitor website. Higher values give a more complete funnel picture but take longer. Recommended: 15–30 for most SaaS sites.</td></tr>
+<tr><td><code>language</code></td><td>string</td><td>Language header sent with requests. Affects the language of content returned by the competitor&#39;s server if they serve localised versions.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/competitor-intelligence-scraper---funnel-pricing-conversion</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/scrapers-intelligence/competitor-intelligence-scraper---funnel-pricing-conversion" rel="noopener">Analyze competitor websites, pricing, and funnels with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/scrapers-intelligence/competitor-intelligence-scraper---funnel-pricing-conversion" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/competitor-intelligence-scraper-funnel-pricing-conversion" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../competitor-ads-scraper/">Find competitor ads on Google, Meta, TikTok, and LinkedIn</a></li>
+<li><a href="../influencer-pricing-calculator/">Calculate influencer rates by platform</a></li>
+<li><a href="../competitor-battle-card-generator/">Create sales battle cards for competitors</a></li>
+<li><a href="../cost-of-living-scraper/">Compare cost of living between cities</a></li>
+<li><a href="../encar-scraper/">Scrape Encar used car listings in Korea</a></li>
+<li><a href="../era-portugal-property-scraper/">Scrape ERA Portugal property listings</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

@@ -1,56 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Mobile Apps Reviews, Downloads and Data — TroveVault Apify Actor</title>
-  <meta name="description" content="Extracts mobile app reviews, ratings, installs, metadata, versions, sentiment, themes, and competitor signals. Export data, run via API, schedule and monitor ru" />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/mobile-apps-reviews-downloads-data-scraper/" />
-  <meta property="og:title" content="Mobile Apps Reviews, Downloads and Data" />
-  <meta property="og:description" content="Extracts mobile app reviews, ratings, installs, metadata, versions, sentiment, themes, and competitor signals. Export data, run via API, schedule and monitor ru" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/mobile-apps-reviews-downloads-data-scraper/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Mobile Apps Reviews, Downloads and Data","applicationCategory":"Specialized Scrapers & Market Intelligence","operatingSystem":"Cloud / Apify","description":"Extracts mobile app reviews, ratings, installs, metadata, versions, sentiment, themes, and competitor signals. Export data, run via API, schedule and monitor runs, or integrate with other tools.","url":"https://apify.com/trovevault/mobile-apps-reviews-downloads-data-scraper?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=mobile-apps-reviews-downloads-data-scraper","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Scrape mobile app reviews, ratings, and installs | TroveVault</title>
+<meta name="description" content="Extracts mobile app reviews, ratings, installs, metadata, versions, sentiment, themes, and competitor signals." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/mobile-apps-reviews-downloads-data-scraper/" />
+<meta property="og:title" content="Scrape mobile app reviews, ratings, and installs" />
+<meta property="og:description" content="Extracts mobile app reviews, ratings, installs, metadata, versions, sentiment, themes, and competitor signals." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/mobile-apps-reviews-downloads-data-scraper/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Mobile Apps Reviews, Downloads and Data","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Extracts mobile app reviews, ratings, installs, metadata, versions, sentiment, themes, and competitor signals. Export data, run via API, schedule and monitor runs, or integrate with other tools.","url":"https://trovevault.github.io/hub/actors/mobile-apps-reviews-downloads-data-scraper/","sameAs":"https://apify.com/trovevault/mobile-apps-reviews-downloads-data-scraper","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Mobile Apps Reviews, Downloads and Data","item":"https://trovevault.github.io/hub/actors/mobile-apps-reviews-downloads-data-scraper/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Specialized Scrapers &amp; Market Intelligence</div>
-  <div class="card">
-    <div>
-      <span class="badge">scrapers-intelligence</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Mobile Apps Reviews, Downloads and Data</h1>
-    <p>Extracts mobile app reviews, ratings, installs, metadata, versions, sentiment, themes, and competitor signals. Export data, run via API, schedule and monitor runs, or integrate with other tools.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/mobile-apps-reviews-downloads-data-scraper</code></p>
-    <a class="cta" href="https://apify.com/trovevault/mobile-apps-reviews-downloads-data-scraper?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=mobile-apps-reviews-downloads-data-scraper" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-mobile-apps-reviews-downloads-data-scraper": {
-      "url": "https://mcp.apify.com/?actors=trovevault/mobile-apps-reviews-downloads-data-scraper"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~mobile-apps-reviews-downloads-data-scraper/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Specialized Scrapers &amp; Market Intelligence</nav>
+<main>
+<section class="card">
+<h1>Scrape mobile app reviews, ratings, and installs</h1>
+<p>Extracts mobile app reviews, ratings, installs, metadata, versions, sentiment, themes, and competitor signals. Export data, run via API, schedule and monitor runs, or integrate with other tools.</p>
+<p>Mobile Apps Reviews, Downloads and Data runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/mobile-apps-reviews-downloads-data-scraper?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=mobile-apps-reviews-downloads-data-scraper" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Know where you stand</h3>
+<p>You build a learning app. You check the store page by hand. Set a rating goal for the next release.</p>
+<h3>See how big an app really is</h3>
+<p>You invest in small app companies. Founders show you only the rating. Compare size before you meet.</p>
+<h3>Decide what to build next</h3>
+<p>You’re a product manager. Reading reviews takes all Friday. Bring the top topics to planning.</p>
+<h3>Know what a normal week looks like</h3>
+<p>You answer app reviews. A bad day feels like a disaster. Compare your week with the market.</p>
+<h3>Know what users notice</h3>
+<p>You design a new app. Your team argues about taste. Test the top topic with users.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Compare the ratings of Duolingo, Babbel, Memrise and Busuu.</li>
+<li>Which of these language apps has the most ratings?</li>
+<li>What do users of language apps write about in their reviews?</li>
+<li>How do people rate language apps in recent reviews?</li>
+<li>Do happy app users write more about design or reliability?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>App</td><td><code>appName</code></td></tr>
+<tr><td>Rating</td><td><code>rating</code></td></tr>
+<tr><td>Ratings</td><td><code>ratingCount</code></td></tr>
+<tr><td>Installs</td><td><code>installsText</code></td></tr>
+<tr><td>Developer</td><td><code>developerName</code></td></tr>
+<tr><td>Price</td><td><code>priceText</code></td></tr>
+<tr><td>Category</td><td><code>category</code></td></tr>
+<tr><td>Reviews</td><td><code>reviewCount</code></td></tr>
+<tr><td>Stars</td><td><code>reviewRating</code></td></tr>
+<tr><td>Tone</td><td><code>sentiment</code></td></tr>
+<tr><td>Date</td><td><code>reviewDate</code></td></tr>
+<tr><td>Review</td><td><code>reviewText</code></td></tr>
+<tr><td>Store</td><td><code>store</code></td></tr>
+<tr><td>Type</td><td><code>entityType</code></td></tr>
+<tr><td>Country</td><td><code>country</code></td></tr>
+<tr><td>Downloads Public</td><td><code>downloadsAvailable</code></td></tr>
+<tr><td>Version</td><td><code>version</code></td></tr>
+<tr><td>Updated</td><td><code>updatedAtStore</code></td></tr>
+<tr><td>Review Title</td><td><code>reviewTitle</code></td></tr>
+<tr><td>Themes</td><td><code>themes</code></td></tr>
+<tr><td>Complaints</td><td><code>complaintSignals</code></td></tr>
+<tr><td>Praise</td><td><code>positiveSignals</code></td></tr>
+<tr><td>Sampled Reviews</td><td><code>sampledReviewCount</code></td></tr>
+<tr><td>Negative Share</td><td><code>negativeReviewShare</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Follow new versions of other apps <span class="muted">(every day)</span></li>
+<li>Read what people say after an update <span class="muted">(every week)</span></li>
+<li>Read the reviews about payments <span class="muted">(every day)</span></li>
+<li>Collect happy reviews for the team <span class="muted">(every day)</span></li>
+<li>Read what users say about design <span class="muted">(every week)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+<li>App or Review: $1.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~mobile-apps-reviews-downloads-data-scraper/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -63,68 +124,43 @@
   ],
   &quot;maxReviewsPerApp&quot;: 5
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>apps</code> <span class="badge">required</span></td>
-        <td>array</td>
-        <td>One or more mobile apps to analyze. The actor detects the store from each value and accepts Google Play URLs such as `https://play.google.com/store/apps/details?id=com.duolingo`, App Store URLs such as `https://apps.apple.com/us/app/duolingo-language-lessons/id570060128`, Google Play package IDs such as `com.duolingo`, or Apple numeric app IDs such as `570060128`. Use exact app URLs when possible because they remove ambiguity and keep large runs more reliable. For 500 apps, keep `maxReviewsPerApp` modest unless you need deep review sampling.</td>
-      </tr>
-<tr>
-        <td><code>countries</code></td>
-        <td>array</td>
-        <td>Country codes to query for store-specific ratings, rankings, metadata, and reviews. The actor uses ISO 3166-1 alpha-2 codes such as `us`, `gb`, `de`, or `br` and creates app-country rows so you can compare market differences. Start with one country for smoke tests, then add priority markets for competitor analysis. More countries multiply the number of requests and increase runtime.</td>
-      </tr>
-<tr>
-        <td><code>maxReviewsPerApp</code></td>
-        <td>integer</td>
-        <td>Maximum number of public review rows to collect for each app and country. The actor uses this cap separately for each detected store-country pair and also uses the sampled reviews for sentiment, complaint themes, and opportunity signals. Use 5 to 20 for fast monitoring, 50 to 200 for practical competitor research, and higher values only when you need broader review evidence. Higher values improve theme coverage but take longer and make 500-app runs more expensive.</td>
-      </tr>
-<tr>
-        <td><code>includeReviews</code></td>
-        <td>boolean</td>
-        <td>When enabled, the actor collects public written reviews for each app and country. Reviews are useful for sentiment, theme clustering, complaint monitoring, and support triage. Disable this when you only need app metadata, ratings, and install ranges for a very large app list.</td>
-      </tr>
-<tr>
-        <td><code>includeAppMetadata</code></td>
-        <td>boolean</td>
-        <td>When enabled, the actor emits one app-level row per app and country with rating, rating count, approximate Play Store installs, category, developer, price, version, and update metadata. Keep this enabled for competitor benchmarking and scheduled monitoring. Disable it only when you want review rows without app-level summaries.</td>
-      </tr>
-<tr>
-        <td><code>analysisMode</code></td>
-        <td>string</td>
-        <td>Controls how much interpretation is added to the raw store data. `basic` returns store fields and simple review sentiment. `sentiment` adds app-level rating health and review sentiment summaries. `themes` adds lightweight complaint and praise themes from review text. Use `themes` for product research and `basic` for the cheapest large runs.</td>
-      </tr>
-<tr>
-        <td><code>maxConcurrency</code></td>
-        <td>integer</td>
-        <td>Maximum number of app-country jobs processed in parallel. The actor uses this to keep 500-app runs fast without opening browsers. Use 3 to 8 for stable public scraping and lower it if stores throttle requests. Higher values can finish faster but may increase rate-limit errors.</td>
-      </tr>
-<tr>
-        <td><code>requestDelayMillis</code></td>
-        <td>integer</td>
-        <td>Small delay before each app-country job starts. The actor uses this to reduce request bursts against public store endpoints. Use `0` for small tests, 100 to 500 for larger competitor lists, and higher values if you see temporary throttling. Larger delays improve politeness but increase total runtime.</td>
-      </tr>
-<tr>
-        <td><code>proxyConfiguration</code></td>
-        <td>object</td>
-        <td>Proxy settings for public store requests. The actor passes this setting to supported HTTP clients when available and still soft-fails individual blocked app-country jobs. Enable Apify Proxy only if Google Play or App Store requests return HTTP 403, 429, CAPTCHA, or region-specific blocks. Leave it disabled for normal runs to keep costs lower.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>ID of an existing Apify dataset to append results to, in addition to the default run dataset. Use this for scheduled mobile app monitoring pipelines that combine several runs into one long-term dataset. Leave blank to write only to the default run dataset.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>ID of an existing Apify actor run to associate results with. The actor copies this value into each dataset row so external workflows can connect app intelligence to an upstream job, client account, or monitoring batch. Leave blank for standalone runs.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>apps</code> <span class="badge">required</span></td><td>array</td><td>One or more mobile apps to analyze. The actor detects the store from each value and accepts Google Play URLs such as `https://play.google.com/store/apps/details?id=com.duolingo`, App Store URLs such as...</td></tr>
+<tr><td><code>countries</code></td><td>array</td><td>Country codes to query for store-specific ratings, rankings, metadata, and reviews. The actor uses ISO 3166-1 alpha-2 codes such as `us`, `gb`, `de`, or `br` and creates app-country rows so you can compare market differences.</td></tr>
+<tr><td><code>maxReviewsPerApp</code></td><td>integer</td><td>Maximum number of public review rows to collect for each app and country. The actor uses this cap separately for each detected store-country pair and also uses the sampled reviews for sentiment, complaint themes, and opportunity signals.</td></tr>
+<tr><td><code>includeReviews</code></td><td>boolean</td><td>When enabled, the actor collects public written reviews for each app and country. Reviews are useful for sentiment, theme clustering, complaint monitoring, and support triage.</td></tr>
+<tr><td><code>includeAppMetadata</code></td><td>boolean</td><td>When enabled, the actor emits one app-level row per app and country with rating, rating count, approximate Play Store installs, category, developer, price, version, and update metadata. Keep this enabled for competitor benchmarking and scheduled monitoring.</td></tr>
+<tr><td><code>analysisMode</code></td><td>string</td><td>Controls how much interpretation is added to the raw store data. `basic` returns store fields and simple review sentiment. `sentiment` adds app-level rating health and review sentiment summaries.</td></tr>
+<tr><td><code>maxConcurrency</code></td><td>integer</td><td>Maximum number of app-country jobs processed in parallel. The actor uses this to keep 500-app runs fast without opening browsers. Use 3 to 8 for stable public scraping and lower it if stores throttle requests.</td></tr>
+<tr><td><code>requestDelayMillis</code></td><td>integer</td><td>Small delay before each app-country job starts. The actor uses this to reduce request bursts against public store endpoints. Use `0` for small tests, 100 to 500 for larger competitor lists, and higher values if you see temporary throttling.</td></tr>
+<tr><td><code>proxyConfiguration</code></td><td>object</td><td>Proxy settings for public store requests. The actor passes this setting to supported HTTP clients when available and still soft-fails individual blocked app-country jobs.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/mobile-apps-reviews-downloads-data-scraper</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/scrapers-intelligence/mobile-apps-reviews-downloads-data-scraper" rel="noopener">Scrape mobile app reviews, ratings, and installs with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/scrapers-intelligence/mobile-apps-reviews-downloads-data-scraper" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/mobile-apps-reviews-downloads-data-scraper" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../olx-marketplace-listings-scraper/">Scrape OLX marketplace listings and prices</a></li>
+<li><a href="../olx-portugal-property-scraper/">Scrape OLX Portugal property listings</a></li>
+<li><a href="../redfin-property-discovery-scraper/">Scrape Redfin property listings</a></li>
+<li><a href="../remax-portugal-property-scraper/">Scrape RE/MAX Portugal property listings</a></li>
+<li><a href="../rightmove-property-discovery-scraper/">Scrape Rightmove property listings</a></li>
+<li><a href="../royal-lepage-property-discovery-scraper/">Scrape Royal LePage property listings in Canada</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

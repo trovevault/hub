@@ -1,56 +1,101 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Eurovision Results &amp; Scoreboards — TroveVault Apify Actor</title>
-  <meta name="description" content="Extract Eurovision Song Contest rankings, running order, total points, jury points, public points, and optional country-by-country vote details." />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/eurovision-results-scoreboards/" />
-  <meta property="og:title" content="Eurovision Results &amp; Scoreboards" />
-  <meta property="og:description" content="Extract Eurovision Song Contest rankings, running order, total points, jury points, public points, and optional country-by-country vote details." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/eurovision-results-scoreboards/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Eurovision Results & Scoreboards","applicationCategory":"RegTech, Legal & EU Compliance","operatingSystem":"Cloud / Apify","description":"Extract Eurovision Song Contest rankings, running order, total points, jury points, public points, and optional country-by-country vote details.","url":"https://apify.com/trovevault/eurovision-results-scoreboards?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=eurovision-results-scoreboards","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Get Eurovision results and scoreboards | TroveVault</title>
+<meta name="description" content="Extract Eurovision Song Contest rankings, running order, total points, jury points, public points, and optional country-by-country vote details." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/eurovision-results-scoreboards/" />
+<meta property="og:title" content="Get Eurovision results and scoreboards" />
+<meta property="og:description" content="Extract Eurovision Song Contest rankings, running order, total points, jury points, public points, and optional country-by-country vote details." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/eurovision-results-scoreboards/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Eurovision Results & Scoreboards","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Extract Eurovision Song Contest rankings, running order, total points, jury points, public points, and optional country-by-country vote details.","url":"https://trovevault.github.io/hub/actors/eurovision-results-scoreboards/","sameAs":"https://apify.com/trovevault/eurovision-results-scoreboards","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Eurovision Results & Scoreboards","item":"https://trovevault.github.io/hub/actors/eurovision-results-scoreboards/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / RegTech, Legal &amp; EU Compliance</div>
-  <div class="card">
-    <div>
-      <span class="badge">regtech-compliance</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Eurovision Results &amp; Scoreboards</h1>
-    <p>Extract Eurovision Song Contest rankings, running order, total points, jury points, public points, and optional country-by-country vote details.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/eurovision-results-scoreboards</code></p>
-    <a class="cta" href="https://apify.com/trovevault/eurovision-results-scoreboards?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=eurovision-results-scoreboards" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-eurovision-results-scoreboards": {
-      "url": "https://mcp.apify.com/?actors=trovevault/eurovision-results-scoreboards"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~eurovision-results-scoreboards/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / RegTech, Legal &amp; EU Compliance</nav>
+<main>
+<section class="card">
+<h1>Get Eurovision results and scoreboards</h1>
+<p>Extract Eurovision Song Contest rankings, running order, total points, jury points, public points, and optional country-by-country vote details.</p>
+<p>Eurovision Results &amp; Scoreboards runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/eurovision-results-scoreboards?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=eurovision-results-scoreboards" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Build a playlist guests will know</h3>
+<p>You’re the DJ at a theme party. You don’t follow the contest yourself. Play the top songs at the right time.</p>
+<h3>See which acts a crowd goes for</h3>
+<p>You plan live shows. The final ranking mixes in the juries. Study the acts the public picked.</p>
+<h3>Find a question fans will argue about</h3>
+<p>You write pop culture quizzes. Everyone already knows the winners. Ask about top 10 finishes instead.</p>
+<h3>Pick songs the professionals rated</h3>
+<p>You teach singing. Popular isn’t always what you teach. Use the jury favorites in class.</p>
+<h3>Rank the winners by their score</h3>
+<p>You host a music podcast. Each year sits on a different page. Do an episode on the biggest wins.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>What were the top songs at Eurovision 2026?</li>
+<li>Who got the most public points at Eurovision 2026?</li>
+<li>Which country had the most Eurovision top 10 finishes from 2016 to 2026?</li>
+<li>Who got the most jury points at Eurovision 2026?</li>
+<li>Which Eurovision winner got the most points since 2016?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Song</td><td><code>songTitle</code></td></tr>
+<tr><td>Artist</td><td><code>artistName</code></td></tr>
+<tr><td>Country</td><td><code>countryName</code></td></tr>
+<tr><td>Place</td><td><code>place</code></td></tr>
+<tr><td>Total points</td><td><code>totalPoints</code></td></tr>
+<tr><td>Jury points</td><td><code>juryPoints</code></td></tr>
+<tr><td>Public points</td><td><code>publicPoints</code></td></tr>
+<tr><td>Running order</td><td><code>runningOrder</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>List the top five of the final <span class="muted">(every month)</span></li>
+<li>List the acts with a big public vote <span class="muted">(every month)</span></li>
+<li>List every top 10 finish since 2016 <span class="muted">(every month)</span></li>
+<li>List the songs the juries rated highly <span class="muted">(every month)</span></li>
+<li>List every winner since 2016 <span class="muted">(every month)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+<li>Country or Vote: $1.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~eurovision-results-scoreboards/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -60,43 +105,38 @@
     &quot;final&quot;
   ]
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>startYear</code> <span class="badge">required</span></td>
-        <td>integer</td>
-        <td>Set the first Eurovision Song Contest year to retrieve. Range: 1956 to 2030. Examples: 2025 for a compact current-year run or 1956 for a full historical export. Default: 2025.</td>
-      </tr>
-<tr>
-        <td><code>endYear</code> <span class="badge">required</span></td>
-        <td>integer</td>
-        <td>Set the last Eurovision Song Contest year to retrieve. Range: 1956 to 2030. Use the same value as Start Year for one contest; wider ranges return more rows. Default: 2025.</td>
-      </tr>
-<tr>
-        <td><code>stages</code></td>
-        <td>array</td>
-        <td>Choose which contest stages to include in result rows. Use final-only for the cleanest one-row-per-finalist export, or all stages for semi-final plus final analysis. Default: final.</td>
-      </tr>
-<tr>
-        <td><code>includeVoteDetails</code></td>
-        <td>boolean</td>
-        <td>Set to true to write individual country-by-country scoreboard rows for score types such as total, public, and jury. Default: false, which keeps only compact result rows in the main dataset.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>Optional existing Apify dataset ID where default result rows are also appended. Leave empty to write only to the Actor&#39;s default dataset and optional Vote Details dataset.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Optional workflow identifier copied into output rows for joins, audits, and parent runs. Examples: eurovision-2025-final or weekly-song-contest-report. Leave empty for null.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>startYear</code> <span class="badge">required</span></td><td>integer</td><td>Set the first Eurovision Song Contest year to retrieve. Range: 1956 to 2030. Examples: 2025 for a compact current-year run or 1956 for a full historical export. Default: 2025.</td></tr>
+<tr><td><code>endYear</code> <span class="badge">required</span></td><td>integer</td><td>Set the last Eurovision Song Contest year to retrieve. Range: 1956 to 2030. Use the same value as Start Year for one contest; wider ranges return more rows. Default: 2025.</td></tr>
+<tr><td><code>stages</code></td><td>array</td><td>Choose which contest stages to include in result rows. Use final-only for the cleanest one-row-per-finalist export, or all stages for semi-final plus final analysis. Default: final.</td></tr>
+<tr><td><code>includeVoteDetails</code></td><td>boolean</td><td>Set to true to write individual country-by-country scoreboard rows for score types such as total, public, and jury. Default: false, which keeps only compact result rows in the main dataset.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/eurovision-results-scoreboards</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/regtech-compliance/eurovision-results-scoreboards" rel="noopener">Get Eurovision results and scoreboards with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/regtech-compliance/eurovision-results-scoreboards" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/eurovision-results-scoreboards" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../uefa-euro-results-tables/">Get UEFA Euro results and tables</a></li>
+<li><a href="../europa-league-results-tables/">Get Europa League results and tables</a></li>
+<li><a href="../france-football-results-tables/">Get French football results and Ligue 1 tables</a></li>
+<li><a href="../german-football-results-tables/">Get German football results and Bundesliga tables</a></li>
+<li><a href="../gold-cup-results-tables/">Get CONCACAF Gold Cup results and tables</a></li>
+<li><a href="../italy-football-results-tables/">Get Italian football results and Serie A tables</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

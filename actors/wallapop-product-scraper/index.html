@@ -1,56 +1,108 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Wallapop Product Scraper — TroveVault Apify Actor</title>
-  <meta name="description" content="Extract Wallapop listings, prices, coordinates, shipping flags, images, and seller info across Spain, Italy, Portugal, UK, and France by keyword or direct URL. " />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/wallapop-product-scraper/" />
-  <meta property="og:title" content="Wallapop Product Scraper" />
-  <meta property="og:description" content="Extract Wallapop listings, prices, coordinates, shipping flags, images, and seller info across Spain, Italy, Portugal, UK, and France by keyword or direct URL. " />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/wallapop-product-scraper/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Wallapop Product Scraper","applicationCategory":"Specialized Scrapers & Market Intelligence","operatingSystem":"Cloud / Apify","description":"Extract Wallapop listings, prices, coordinates, shipping flags, images, and seller info across Spain, Italy, Portugal, UK, and France by keyword or direct URL. Export data, run via API, schedule and monitor runs, or integrate with other tools.","url":"https://apify.com/trovevault/wallapop-product-scraper?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=wallapop-product-scraper","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Scrape Wallapop listings and prices | TroveVault</title>
+<meta name="description" content="Extract Wallapop listings, prices, coordinates, shipping flags, images, and seller info across Spain, Italy, Portugal, UK, and France by keyword or direct..." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/wallapop-product-scraper/" />
+<meta property="og:title" content="Scrape Wallapop listings and prices" />
+<meta property="og:description" content="Extract Wallapop listings, prices, coordinates, shipping flags, images, and seller info across Spain, Italy, Portugal, UK, and France by keyword or direct..." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/wallapop-product-scraper/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Wallapop Product Scraper","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Extract Wallapop listings, prices, coordinates, shipping flags, images, and seller info across Spain, Italy, Portugal, UK, and France by keyword or direct URL. Export data, run via API, schedule and monitor runs, or integrate with other tools.","url":"https://trovevault.github.io/hub/actors/wallapop-product-scraper/","sameAs":"https://apify.com/trovevault/wallapop-product-scraper","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Wallapop Product Scraper","item":"https://trovevault.github.io/hub/actors/wallapop-product-scraper/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Specialized Scrapers &amp; Market Intelligence</div>
-  <div class="card">
-    <div>
-      <span class="badge">scrapers-intelligence</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Wallapop Product Scraper</h1>
-    <p>Extract Wallapop listings, prices, coordinates, shipping flags, images, and seller info across Spain, Italy, Portugal, UK, and France by keyword or direct URL. Export data, run via API, schedule and monitor runs, or integrate with other tools.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/wallapop-product-scraper</code></p>
-    <a class="cta" href="https://apify.com/trovevault/wallapop-product-scraper?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=wallapop-product-scraper" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-wallapop-product-scraper": {
-      "url": "https://mcp.apify.com/?actors=trovevault/wallapop-product-scraper"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~wallapop-product-scraper/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Specialized Scrapers &amp; Market Intelligence</nav>
+<main>
+<section class="card">
+<h1>Scrape Wallapop listings and prices</h1>
+<p>Extract Wallapop listings, prices, coordinates, shipping flags, images, and seller info across Spain, Italy, Portugal, UK, and France by keyword or direct URL. Export data, run via API, schedule and monitor runs, or integrate with other tools.</p>
+<p>Wallapop Product Scraper runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/wallapop-product-scraper?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=wallapop-product-scraper" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Choose a used console</h3>
+<p>You’re buying a gift. Models get mixed up in the results. Pick the model that fits your budget.</p>
+<h3>Set your buying prices</h3>
+<p>You run a used game store. Prices change while you check by hand. Make offers with numbers behind them.</p>
+<h3>Find listings close to home</h3>
+<p>You prefer to pick things up. The app shows one item at a time. Plan one trip, not five.</p>
+<h3>See if a second market pays</h3>
+<p>You sell used games online. You only know prices at home. Decide where to list next.</p>
+<h3>Write a listing that looks complete</h3>
+<p>You’re selling your old console. No idea what others include. Take the right number of photos.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>What do used Switch models cost on Wallapop in Spain?</li>
+<li>Compare used PS5, Xbox, Steam Deck and Switch 2 on Wallapop.</li>
+<li>Where near Madrid can I pick up a used Nintendo Switch?</li>
+<li>Is a used Switch OLED cheaper in Spain or in Italy?</li>
+<li>How many photos do console listings on Wallapop have?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Listing</td><td><code>title</code></td></tr>
+<tr><td>Asking price</td><td><code>price</code></td></tr>
+<tr><td>City</td><td><code>locationCity</code></td></tr>
+<tr><td>Can be shipped</td><td><code>shippingAllowed</code></td></tr>
+<tr><td>Reserved</td><td><code>reserved</code></td></tr>
+<tr><td>Photos</td><td><code>images.length</code></td></tr>
+<tr><td>Country</td><td><code>locationCountryCode</code></td></tr>
+<tr><td>Currency</td><td><code>currency</code></td></tr>
+<tr><td>Free shipping</td><td><code>freeShipping</code></td></tr>
+<tr><td>Image</td><td><code>featuredImage</code></td></tr>
+<tr><td>URL</td><td><code>url</code></td></tr>
+<tr><td>Description</td><td><code>description</code></td></tr>
+<tr><td>Country</td><td><code>country</code></td></tr>
+<tr><td>Location</td><td><code>location</code></td></tr>
+<tr><td>Scraped At</td><td><code>scrapedAt</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Find bundles that include Mario Kart <span class="muted">(every day)</span></li>
+<li>List high-end console offers each week <span class="muted">(every week)</span></li>
+<li>Get listings you can pick up in your town <span class="muted">(every day)</span></li>
+<li>Follow listings from Italy each week <span class="muted">(every week)</span></li>
+<li>Collect well-documented listings <span class="muted">(every day)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Product: $1.00 per 1,000</li>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~wallapop-product-scraper/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -62,63 +114,42 @@
   ],
   &quot;maxResultsPerSearch&quot;: 50
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>searchTerms</code></td>
-        <td>array</td>
-        <td>Keywords to search on Wallapop across each selected country market. What it does: runs a keyword search for each term in every selected country. Format: one keyword or phrase per line. Examples: iphone 15 pro, nintendo switch, vespa 125, or macbook air. Default: [&quot;iphone 15&quot;] when both searchTerms and searchUrls are empty.</td>
-      </tr>
-<tr>
-        <td><code>searchUrls</code></td>
-        <td>array</td>
-        <td>Direct Wallapop search URLs or individual item detail URLs to scrape alongside or instead of keyword searches. What it does: extracts listings directly from pasted Wallapop URLs while preserving URL filters. Format: full https:// URLs on wallapop.com domains. Examples: https://es.wallapop.com/app/search?keywords=ps5, https://it.wallapop.com/app/search?keywords=bicicletta, or https://es.wallapop.com/item/iphone-15-pro-1042891234. Default: empty.</td>
-      </tr>
-<tr>
-        <td><code>countries</code></td>
-        <td>array</td>
-        <td>Wallapop country markets to query for each search term. What it does: runs every keyword against all selected markets with localized currency and headers. Format: select one or more countries. Examples: Spain, Italy, Portugal, United Kingdom, or France. Default: [&quot;es&quot;].</td>
-      </tr>
-<tr>
-        <td><code>minPrice</code></td>
-        <td>integer</td>
-        <td>Lower bound for listing sale price in the local market currency (EUR or GBP). What it does: excludes listings priced below this threshold on keyword searches. Format: non-negative integer. Examples: 50, 150, 300, or leave empty for no minimum. Default: unset.</td>
-      </tr>
-<tr>
-        <td><code>maxPrice</code></td>
-        <td>integer</td>
-        <td>Upper bound for listing sale price in the local market currency (EUR or GBP). What it does: excludes listings priced above this threshold on keyword searches. Format: positive integer greater than or equal to minPrice. Examples: 100, 400, 800, or leave empty for no maximum. Default: unset.</td>
-      </tr>
-<tr>
-        <td><code>sortBy</code></td>
-        <td>string</td>
-        <td>Sort order applied to Wallapop keyword search results. What it does: controls how Wallapop ranks returned listings. Format: enum value. Examples: most_relevance, newest, price_low_to_high, or price_high_to_low. Default: most_relevance.</td>
-      </tr>
-<tr>
-        <td><code>maxResultsPerSearch</code></td>
-        <td>integer</td>
-        <td>Maximum number of unique listings to collect per keyword and country or per direct search URL. What it does: caps pagination to control runtime and cost. Format: positive integer between 1 and 2000. Examples: 20, 50, 100, or 500. Default: 50.</td>
-      </tr>
-<tr>
-        <td><code>proxyConfiguration</code></td>
-        <td>object</td>
-        <td>Optional Apify Proxy settings used as an automatic fallback when direct requests receive HTTP 403 or 429. What it does: routes blocked requests through Apify Proxy. Format: standard Apify proxyConfiguration JSON object. Examples: disabled by default, or Residential proxies if a market blocks cloud IPs. Default: {&quot;useApifyProxy&quot;: false}.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>Optional Apify dataset ID that receives a copy of every output row in addition to the default run dataset. What it does: appends scraped listings to an existing dataset. Format: 17-character Apify dataset ID. Examples: aBcD1234efGh5678i, xYz9876abCd5432e, or leave blank to skip. Default: empty.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Optional parent run or workflow identifier copied into every output row as runId. What it does: links output records back to an upstream pipeline. Format: alphanumeric string or 17-character Apify run ID. Examples: aBcD1234efGh5678i, daily-es-01, or leave blank to skip. Default: empty.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>searchTerms</code></td><td>array</td><td>Keywords to search on Wallapop across each selected country market. What it does: runs a keyword search for each term in every selected country. Format: one keyword or phrase per line. Examples: iphone 15 pro, nintendo switch, vespa 125, or macbook air.</td></tr>
+<tr><td><code>searchUrls</code></td><td>array</td><td>Direct Wallapop search URLs or individual item detail URLs to scrape alongside or instead of keyword searches. What it does: extracts listings directly from pasted Wallapop URLs while preserving URL filters. Format: full https:// URLs on wallapop.com domains.</td></tr>
+<tr><td><code>countries</code></td><td>array</td><td>Wallapop country markets to query for each search term. What it does: runs every keyword against all selected markets with localized currency and headers. Format: select one or more countries. Examples: Spain, Italy, Portugal, United Kingdom, or France.</td></tr>
+<tr><td><code>minPrice</code></td><td>integer</td><td>Lower bound for listing sale price in the local market currency (EUR or GBP). What it does: excludes listings priced below this threshold on keyword searches. Format: non-negative integer. Examples: 50, 150, 300, or leave empty for no minimum. Default: unset.</td></tr>
+<tr><td><code>maxPrice</code></td><td>integer</td><td>Upper bound for listing sale price in the local market currency (EUR or GBP). What it does: excludes listings priced above this threshold on keyword searches. Format: positive integer greater than or equal to minPrice.</td></tr>
+<tr><td><code>sortBy</code></td><td>string</td><td>Sort order applied to Wallapop keyword search results. What it does: controls how Wallapop ranks returned listings. Format: enum value. Examples: most_relevance, newest, price_low_to_high, or price_high_to_low. Default: most_relevance.</td></tr>
+<tr><td><code>maxResultsPerSearch</code></td><td>integer</td><td>Maximum number of unique listings to collect per keyword and country or per direct search URL. What it does: caps pagination to control runtime and cost. Format: positive integer between 1 and 2000. Examples: 20, 50, 100, or 500. Default: 50.</td></tr>
+<tr><td><code>proxyConfiguration</code></td><td>object</td><td>Optional Apify Proxy settings used as an automatic fallback when direct requests receive HTTP 403 or 429. What it does: routes blocked requests through Apify Proxy. Format: standard Apify proxyConfiguration JSON object.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/wallapop-product-scraper</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/scrapers-intelligence/wallapop-product-scraper" rel="noopener">Scrape Wallapop listings and prices with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/scrapers-intelligence/wallapop-product-scraper" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/wallapop-product-scraper" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../bestbuy-product-scraper/">Scrape Best Buy product data and prices</a></li>
+<li><a href="../gumtree-product-scraper/">Scrape Gumtree listings and prices</a></li>
+<li><a href="../idealo-product-scraper/">Scrape idealo product prices</a></li>
+<li><a href="../kleinanzeigen-product-scraper/">Scrape Kleinanzeigen listings and prices</a></li>
+<li><a href="../marktplaats-product-scraper/">Scrape Marktplaats listings and prices</a></li>
+<li><a href="../subito-product-scraper/">Scrape Subito.it listings and prices</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

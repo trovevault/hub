@@ -1,56 +1,102 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>City Event Feed Scraper — TroveVault Apify Actor</title>
-  <meta name="description" content="Scrape upcoming events across any city simultaneously, no API key, no registration, no credit card. Returns event schedules, venue data, ticket price ranges, an" />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/city-event-feed-scraper/" />
-  <meta property="og:title" content="City Event Feed Scraper" />
-  <meta property="og:description" content="Scrape upcoming events across any city simultaneously, no API key, no registration, no credit card. Returns event schedules, venue data, ticket price ranges, an" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/city-event-feed-scraper/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"City Event Feed Scraper","applicationCategory":"Specialized Scrapers & Market Intelligence","operatingSystem":"Cloud / Apify","description":"Scrape upcoming events across any city simultaneously, no API key, no registration, no credit card. Returns event schedules, venue data, ticket price ranges, and demand signals in structured JSON ready to feed hotel revenue management systems, hospitality workflows, and transport planning tools.","url":"https://apify.com/trovevault/city-event-feed-scraper?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=city-event-feed-scraper","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Find local events in any city | TroveVault</title>
+<meta name="description" content="Scrape upcoming events across any city simultaneously, no API key, no registration, no credit card." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/city-event-feed-scraper/" />
+<meta property="og:title" content="Find local events in any city" />
+<meta property="og:description" content="Scrape upcoming events across any city simultaneously, no API key, no registration, no credit card." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/city-event-feed-scraper/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"City Event Feed Scraper","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Scrape upcoming events across any city simultaneously, no API key, no registration, no credit card. Returns event schedules, venue data, ticket price ranges, and demand signals in structured JSON ready to feed hotel revenue management systems, hospitality workflows, and transport planning tools.","url":"https://trovevault.github.io/hub/actors/city-event-feed-scraper/","sameAs":"https://apify.com/trovevault/city-event-feed-scraper","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"City Event Feed Scraper","item":"https://trovevault.github.io/hub/actors/city-event-feed-scraper/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Specialized Scrapers &amp; Market Intelligence</div>
-  <div class="card">
-    <div>
-      <span class="badge">scrapers-intelligence</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>City Event Feed Scraper</h1>
-    <p>Scrape upcoming events across any city simultaneously, no API key, no registration, no credit card. Returns event schedules, venue data, ticket price ranges, and demand signals in structured JSON ready to feed hotel revenue management systems, hospitality workflows, and transport planning tools.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/city-event-feed-scraper</code></p>
-    <a class="cta" href="https://apify.com/trovevault/city-event-feed-scraper?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=city-event-feed-scraper" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-city-event-feed-scraper": {
-      "url": "https://mcp.apify.com/?actors=trovevault/city-event-feed-scraper"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~city-event-feed-scraper/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Specialized Scrapers &amp; Market Intelligence</nav>
+<main>
+<section class="card">
+<h1>Find local events in any city</h1>
+<p>Scrape upcoming events across any city simultaneously, no API key, no registration, no credit card. Returns event schedules, venue data, ticket price ranges, and demand signals in structured JSON ready to feed hotel revenue management systems, hospitality workflows, and transport planning tools.</p>
+<p>City Event Feed Scraper runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/city-event-feed-scraper?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=city-event-feed-scraper" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Find venues that book often</h3>
+<p>You play in a band. Every venue has its own calendar. Write to the busiest ones first.</p>
+<h3>Spot the busy nights early</h3>
+<p>You run a small hotel. You find out when rooms are gone. Plan staff and rooms for those days.</p>
+<h3>Park where people go out</h3>
+<p>You run a food truck. You guess where the crowds are. Choose the area for the evening.</p>
+<h3>Set better opening hours</h3>
+<p>You manage a café. You close before the crowd arrives. Match your hours to the shows.</p>
+<h3>List what’s on this week</h3>
+<p>You write a city newsletter. Two sites, two formats, copy and paste. Fill the events page in one go.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Which London venues have the most events coming up?</li>
+<li>Which days have the most events in London?</li>
+<li>Which London areas have events coming up?</li>
+<li>When do events in London usually start?</li>
+<li>What’s on in London, on Songkick and Eventbrite?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Event</td><td><code>eventName</code></td></tr>
+<tr><td>Venue</td><td><code>venueName</code></td></tr>
+<tr><td>Date</td><td><code>startDate</code></td></tr>
+<tr><td>Time</td><td><code>startTime</code></td></tr>
+<tr><td>Area</td><td><code>venueCity</code></td></tr>
+<tr><td>Type</td><td><code>category</code></td></tr>
+<tr><td>Address</td><td><code>venueAddress</code></td></tr>
+<tr><td>Listed on</td><td><code>source</code></td></tr>
+<tr><td>Status</td><td><code>statusCode</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Follow the city’s jazz clubs <span class="muted">(every day)</span></li>
+<li>Get events with a start time, each morning <span class="muted">(every day)</span></li>
+<li>Hear about events in your area <span class="muted">(every day)</span></li>
+<li>Get a list of evening shows at eight <span class="muted">(every day)</span></li>
+<li>Watch Eventbrite events in your city <span class="muted">(every day)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Event: $1.00 per 1,000</li>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~city-event-feed-scraper/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -63,48 +109,39 @@
   ],
   &quot;maxEventsPerCity&quot;: 25
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>cities</code></td>
-        <td>array</td>
-        <td>Select one or more cities to monitor for upcoming events. Both Eventbrite and Songkick are scraped for each city selected.</td>
-      </tr>
-<tr>
-        <td><code>startDate</code></td>
-        <td>string</td>
-        <td>Start of the date range to monitor (YYYY-MM-DD). Defaults to today if left blank.</td>
-      </tr>
-<tr>
-        <td><code>endDate</code></td>
-        <td>string</td>
-        <td>End of the date range to monitor (YYYY-MM-DD). Defaults to 30 days from today if left blank.</td>
-      </tr>
-<tr>
-        <td><code>sources</code></td>
-        <td>array</td>
-        <td>Which sources to scrape. Leave empty or include both to scrape all sources (recommended).</td>
-      </tr>
-<tr>
-        <td><code>maxEventsPerCity</code></td>
-        <td>integer</td>
-        <td>Maximum number of events to return per city (after deduplication across sources). Set to 0 for no limit.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>ID of an existing Apify dataset to push results into in addition to the default dataset. Useful for combining results from multiple runs or integrating with downstream actors.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>ID of a previous actor run to associate this run with. Used for chaining actors in multi-step pipelines.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>cities</code></td><td>array</td><td>Select one or more cities to monitor for upcoming events. Both Eventbrite and Songkick are scraped for each city selected.</td></tr>
+<tr><td><code>startDate</code></td><td>string</td><td>Start of the date range to monitor (YYYY-MM-DD). Defaults to today if left blank.</td></tr>
+<tr><td><code>endDate</code></td><td>string</td><td>End of the date range to monitor (YYYY-MM-DD). Defaults to 30 days from today if left blank.</td></tr>
+<tr><td><code>sources</code></td><td>array</td><td>Which sources to scrape. Leave empty or include both to scrape all sources (recommended).</td></tr>
+<tr><td><code>maxEventsPerCity</code></td><td>integer</td><td>Maximum number of events to return per city (after deduplication across sources). Set to 0 for no limit.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/city-event-feed-scraper</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/scrapers-intelligence/city-event-feed-scraper" rel="noopener">Find local events in any city with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/scrapers-intelligence/city-event-feed-scraper" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/city-event-feed-scraper" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../event-sponsorship-finder/">Find event sponsorship opportunities</a></li>
+<li><a href="../shazam-charts-by-country-city/">Get Shazam charts by country, city, and genre</a></li>
+<li><a href="../olympic-medal-event-results-tables/">Get Olympic medal tables and event results</a></li>
+<li><a href="../competitor-ads-scraper/">Find competitor ads on Google, Meta, TikTok, and LinkedIn</a></li>
+<li><a href="../competitor-intelligence-scraper---funnel-pricing-conversion/">Analyze competitor websites, pricing, and funnels</a></li>
+<li><a href="../cost-of-living-scraper/">Compare cost of living between cities</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

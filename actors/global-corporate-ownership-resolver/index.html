@@ -1,56 +1,111 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Global Corporate Ownership &amp; UBO Graph Resolver — TroveVault Apify Actor</title>
-  <meta name="description" content="Resolve LEI records, legal status, direct/ultimate parents, and subsidiaries from the official GLEIF registry with zero-charge on miss." />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/global-corporate-ownership-resolver/" />
-  <meta property="og:title" content="Global Corporate Ownership &amp; UBO Graph Resolver" />
-  <meta property="og:description" content="Resolve LEI records, legal status, direct/ultimate parents, and subsidiaries from the official GLEIF registry with zero-charge on miss." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/global-corporate-ownership-resolver/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Global Corporate Ownership & UBO Graph Resolver","applicationCategory":"Sales Ops & Revenue Intelligence","operatingSystem":"Cloud / Apify","description":"Resolve LEI records, legal status, direct/ultimate parents, and subsidiaries from the official GLEIF registry with zero-charge on miss.","url":"https://apify.com/trovevault/global-corporate-ownership-resolver?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=global-corporate-ownership-resolver","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Look up company ownership and beneficial owners | TroveVault</title>
+<meta name="description" content="Resolve LEI records, legal status, direct/ultimate parents, and subsidiaries from the official GLEIF registry with zero-charge on miss." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/global-corporate-ownership-resolver/" />
+<meta property="og:title" content="Look up company ownership and beneficial owners" />
+<meta property="og:description" content="Resolve LEI records, legal status, direct/ultimate parents, and subsidiaries from the official GLEIF registry with zero-charge on miss." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/global-corporate-ownership-resolver/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Global Corporate Ownership & UBO Graph Resolver","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Resolve LEI records, legal status, direct/ultimate parents, and subsidiaries from the official GLEIF registry with zero-charge on miss.","url":"https://trovevault.github.io/hub/actors/global-corporate-ownership-resolver/","sameAs":"https://apify.com/trovevault/global-corporate-ownership-resolver","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Global Corporate Ownership & UBO Graph Resolver","item":"https://trovevault.github.io/hub/actors/global-corporate-ownership-resolver/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Sales Ops &amp; Revenue Intelligence</div>
-  <div class="card">
-    <div>
-      <span class="badge">sales-revops</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Global Corporate Ownership &amp; UBO Graph Resolver</h1>
-    <p>Resolve LEI records, legal status, direct/ultimate parents, and subsidiaries from the official GLEIF registry with zero-charge on miss.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/global-corporate-ownership-resolver</code></p>
-    <a class="cta" href="https://apify.com/trovevault/global-corporate-ownership-resolver?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=global-corporate-ownership-resolver" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-global-corporate-ownership-resolver": {
-      "url": "https://mcp.apify.com/?actors=trovevault/global-corporate-ownership-resolver"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~global-corporate-ownership-resolver/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Sales Ops &amp; Revenue Intelligence</nav>
+<main>
+<section class="card">
+<h1>Look up company ownership and beneficial owners</h1>
+<p>Resolve LEI records, legal status, direct/ultimate parents, and subsidiaries from the official GLEIF registry with zero-charge on miss.</p>
+<p>Global Corporate Ownership &amp; UBO Graph Resolver runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/global-corporate-ownership-resolver?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=global-corporate-ownership-resolver" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Know which company you’re dealing with</h3>
+<p>You sell parts to large groups. One brand, dozens of legal names. Put the right name on the contract.</p>
+<h3>Find suppliers with the same owner</h3>
+<p>You manage suppliers at a factory. Different names can hide one group. Negotiate once for the whole group.</p>
+<h3>See where others set up a company</h3>
+<p>You plan a brand’s next market. Company pages don’t list everything. Look at the top places first.</p>
+<h3>Get the country right in a contract</h3>
+<p>You write contracts for a sales team. The brand’s home isn’t the legal one. Fill in the contract from the register.</p>
+<h3>Pick a state with good reasons</h3>
+<p>You’re opening a US company. Everyone says the same state. Why? Ask your lawyer about that state.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>How many registered subsidiaries do these groups have?</li>
+<li>Which groups own these ten companies?</li>
+<li>Where are the subsidiaries of these brands registered?</li>
+<li>In which country is each of these groups registered?</li>
+<li>Which US states do these European groups register in?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Legal name</td><td><code>legalName</code></td></tr>
+<tr><td>Subsidiaries</td><td><code>subsidiariesCount</code></td></tr>
+<tr><td>Registered in</td><td><code>jurisdiction</code></td></tr>
+<tr><td>Status</td><td><code>status</code></td></tr>
+<tr><td>Company ID (LEI)</td><td><code>lei</code></td></tr>
+<tr><td>Headquarters</td><td><code>headquartersAddress</code></td></tr>
+<tr><td>Ultimate parent</td><td><code>ultimateParentName</code></td></tr>
+<tr><td>Direct parent</td><td><code>directParentName</code></td></tr>
+<tr><td>Legal address</td><td><code>legalAddress</code></td></tr>
+<tr><td>Query</td><td><code>query</code></td></tr>
+<tr><td>Found</td><td><code>found</code></td></tr>
+<tr><td>Category</td><td><code>category</code></td></tr>
+<tr><td>Direct Parent LEI</td><td><code>directParentLei</code></td></tr>
+<tr><td>Ultimate Parent LEI</td><td><code>ultimateParentLei</code></td></tr>
+<tr><td>Graph Nodes</td><td><code>nodes</code></td></tr>
+<tr><td>Graph Edges</td><td><code>edges</code></td></tr>
+<tr><td>Retrieved At</td><td><code>retrievedAt</code></td></tr>
+<tr><td>Run ID</td><td><code>runId</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Keep an eye on large supplier groups <span class="muted">(every month)</span></li>
+<li>Match new suppliers to their parent group <span class="muted">(every week)</span></li>
+<li>List the groups registered in one country <span class="muted">(every month)</span></li>
+<li>Confirm a customer’s company is active <span class="muted">(every week)</span></li>
+<li>Build a list of groups to learn from <span class="muted">(every month)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor start: $0.001 per run for each GB of memory</li>
+<li>Corporate Entity Resolved: $1.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~global-corporate-ownership-resolver/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -59,48 +114,39 @@
     &quot;Spotify Technology&quot;
   ]
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>queries</code></td>
-        <td>array</td>
-        <td>List of company names (e.g. Apple Inc) or 20-character LEI codes (e.g. HWUPKR0MPOU8FGXBT394).</td>
-      </tr>
-<tr>
-        <td><code>jurisdiction</code></td>
-        <td>string</td>
-        <td>Optional 2-letter ISO country code filter for name searches (e.g. US, SE, GB, DE).</td>
-      </tr>
-<tr>
-        <td><code>includeSubsidiaries</code></td>
-        <td>boolean</td>
-        <td>When enabled, fetches up to 25 direct child entities for each resolved company.</td>
-      </tr>
-<tr>
-        <td><code>items</code></td>
-        <td>array</td>
-        <td>Optional array of objects: [{&quot;query&quot;: &quot;Apple Inc&quot;, &quot;jurisdiction&quot;: &quot;US&quot;, &quot;includeSubsidiaries&quot;: true}]. Overrides the simple queries list when provided.</td>
-      </tr>
-<tr>
-        <td><code>maxItems</code></td>
-        <td>integer</td>
-        <td>Safety cap on how many entities to resolve in a single batch run (1 to 10000).</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>Optional Apify dataset ID to also push resolved ownership records into.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Optional correlation run ID attached to every output record as runId.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>queries</code></td><td>array</td><td>List of company names (e.g. Apple Inc) or 20-character LEI codes (e.g. HWUPKR0MPOU8FGXBT394).</td></tr>
+<tr><td><code>jurisdiction</code></td><td>string</td><td>Optional 2-letter ISO country code filter for name searches (e.g. US, SE, GB, DE).</td></tr>
+<tr><td><code>includeSubsidiaries</code></td><td>boolean</td><td>When enabled, fetches up to 25 direct child entities for each resolved company.</td></tr>
+<tr><td><code>items</code></td><td>array</td><td>Optional array of objects: [{&quot;query&quot;: &quot;Apple Inc&quot;, &quot;jurisdiction&quot;: &quot;US&quot;, &quot;includeSubsidiaries&quot;: true}]. Overrides the simple queries list when provided.</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>Safety cap on how many entities to resolve in a single batch run (1 to 10000).</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/global-corporate-ownership-resolver</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/sales-revops/global-corporate-ownership-resolver" rel="noopener">Look up company ownership and beneficial owners with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/sales-revops/global-corporate-ownership-resolver" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/global-corporate-ownership-resolver" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../domain-ownership-checker/">Look up domain owners in bulk</a></li>
+<li><a href="../job-posting-age-anomaly-detector/">Find old and reposted job ads</a></li>
+<li><a href="../luma-attendee-profile-exporter/">Export Luma event attendees</a></li>
+<li><a href="../rumble-creator-video-signal-monitor/">Track Rumble creators and videos</a></li>
+<li><a href="../sanctions-pep-kyb-screener/">Screen companies and people for sanctions and PEPs</a></li>
+<li><a href="../unified-ats-job-board-aggregator/">Collect jobs from Greenhouse, Lever, Ashby, and Workable</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

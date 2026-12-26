@@ -1,56 +1,113 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Ranked MBA &amp; EMBA Deadline Finder — TroveVault Apify Actor</title>
-  <meta name="description" content="Finds current MBA and EMBA application deadlines from official business school pages. Filter by region, country, and program type for applicant and admissions c" />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/ranked-mba-emba-deadline-finder/" />
-  <meta property="og:title" content="Ranked MBA &amp; EMBA Deadline Finder" />
-  <meta property="og:description" content="Finds current MBA and EMBA application deadlines from official business school pages. Filter by region, country, and program type for applicant and admissions c" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/ranked-mba-emba-deadline-finder/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Ranked MBA & EMBA Deadline Finder","applicationCategory":"Specialized Scrapers & Market Intelligence","operatingSystem":"Cloud / Apify","description":"Finds current MBA and EMBA application deadlines from official business school pages. Filter by region, country, and program type for applicant and admissions consulting workflows.","url":"https://apify.com/trovevault/ranked-mba-emba-deadline-finder?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=ranked-mba-emba-deadline-finder","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Find MBA and EMBA application deadlines | TroveVault</title>
+<meta name="description" content="Finds current MBA and EMBA application deadlines from official business school pages." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/ranked-mba-emba-deadline-finder/" />
+<meta property="og:title" content="Find MBA and EMBA application deadlines" />
+<meta property="og:description" content="Finds current MBA and EMBA application deadlines from official business school pages." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/ranked-mba-emba-deadline-finder/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Ranked MBA & EMBA Deadline Finder","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Finds current MBA and EMBA application deadlines from official business school pages. Filter by region, country, and program type for applicant and admissions consulting workflows.","url":"https://trovevault.github.io/hub/actors/ranked-mba-emba-deadline-finder/","sameAs":"https://apify.com/trovevault/ranked-mba-emba-deadline-finder","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Ranked MBA & EMBA Deadline Finder","item":"https://trovevault.github.io/hub/actors/ranked-mba-emba-deadline-finder/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Specialized Scrapers &amp; Market Intelligence</div>
-  <div class="card">
-    <div>
-      <span class="badge">scrapers-intelligence</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Ranked MBA &amp; EMBA Deadline Finder</h1>
-    <p>Finds current MBA and EMBA application deadlines from official business school pages. Filter by region, country, and program type for applicant and admissions consulting workflows.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/ranked-mba-emba-deadline-finder</code></p>
-    <a class="cta" href="https://apify.com/trovevault/ranked-mba-emba-deadline-finder?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=ranked-mba-emba-deadline-finder" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-ranked-mba-emba-deadline-finder": {
-      "url": "https://mcp.apify.com/?actors=trovevault/ranked-mba-emba-deadline-finder"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~ranked-mba-emba-deadline-finder/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Specialized Scrapers &amp; Market Intelligence</nav>
+<main>
+<section class="card">
+<h1>Find MBA and EMBA application deadlines</h1>
+<p>Finds current MBA and EMBA application deadlines from official business school pages. Filter by region, country, and program type for applicant and admissions consulting workflows.</p>
+<p>Ranked MBA &amp; EMBA Deadline Finder runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/ranked-mba-emba-deadline-finder?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=ranked-mba-emba-deadline-finder" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Know which application comes first</h3>
+<p>You’re applying to business school. Every school has its own calendar. Write the most urgent essays first.</p>
+<h3>Keep one calendar for all clients</h3>
+<p>You advise MBA applicants. Rounds and dates on many pages. One calendar for every client.</p>
+<h3>Plan your letters in time</h3>
+<p>You write reference letters. Five people ask you in the same week. Ask for requests a month ahead.</p>
+<h3>Find schools that still take applications</h3>
+<p>You decided late. You think you missed your chance. Aim for a later round.</p>
+<h3>Study without quitting</h3>
+<p>You manage a team full time. Search results mix both programs. Compare only executive programs.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Which US MBA application deadline comes next?</li>
+<li>How many application rounds do top US MBA programs list?</li>
+<li>On which day are the most MBA applications due?</li>
+<li>Which US MBA programs still accept applications?</li>
+<li>Which schools have Executive MBA deadlines?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>School</td><td><code>schoolName</code></td></tr>
+<tr><td>Program</td><td><code>programName</code></td></tr>
+<tr><td>Round</td><td><code>roundName</code></td></tr>
+<tr><td>Deadline</td><td><code>applicationDeadline</code></td></tr>
+<tr><td>Days left</td><td><code>daysUntilDeadline</code></td></tr>
+<tr><td>Decision</td><td><code>decisionDate</code></td></tr>
+<tr><td>City</td><td><code>city</code></td></tr>
+<tr><td>Ranking</td><td><code>rankingBand</code></td></tr>
+<tr><td>Program</td><td><code>programType</code></td></tr>
+<tr><td>Status</td><td><code>deadlineStatus</code></td></tr>
+<tr><td>Cohort</td><td><code>rankingCohort</code></td></tr>
+<tr><td>Country</td><td><code>country</code></td></tr>
+<tr><td>Region</td><td><code>region</code></td></tr>
+<tr><td>Intake</td><td><code>intakeYear</code></td></tr>
+<tr><td>Deposit</td><td><code>depositDeadline</code></td></tr>
+<tr><td>Verification</td><td><code>verificationStatus</code></td></tr>
+<tr><td>Change</td><td><code>changeStatus</code></td></tr>
+<tr><td>Changed Fields</td><td><code>changedFields</code></td></tr>
+<tr><td>Format</td><td><code>programFormat</code></td></tr>
+<tr><td>Run ID</td><td><code>runId</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Get a nudge before MBA deadlines <span class="muted">(every day)</span></li>
+<li>Collect deadlines in the second round <span class="muted">(every week)</span></li>
+<li>Know when schools send their decisions <span class="muted">(every week)</span></li>
+<li>List MBA dates more than two months away <span class="muted">(every week)</span></li>
+<li>Follow Executive MBA dates only <span class="muted">(every week)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+<li>MBA: $1.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~ranked-mba-emba-deadline-finder/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -62,38 +119,37 @@
     &quot;EMBA&quot;
   ]
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>regions</code> <span class="badge">required</span></td>
-        <td>array</td>
-        <td>Regions to search for MBA and Executive MBA deadlines. Choose the geography you care about; the actor decides which ranked and accredited business schools to check inside that region.</td>
-      </tr>
-<tr>
-        <td><code>programTypes</code> <span class="badge">required</span></td>
-        <td>array</td>
-        <td>Program types to include. Use MBA for full-time MBA programs, EMBA for Executive MBA programs, or both when building a regional admissions calendar.</td>
-      </tr>
-<tr>
-        <td><code>countries</code></td>
-        <td>array</td>
-        <td>Optional country filter using country names such as Portugal, Czech Republic, France, Spain, United Kingdom, or United States. Leave empty to search every supported country in the selected regions.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>ID of an existing Apify dataset to append results to in addition to the default run dataset. Use this for scheduled monitoring pipelines that combine several runs.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Optional workflow identifier copied into each output row so downstream tools can connect deadline rows to a client, campaign, or monitoring batch.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>regions</code> <span class="badge">required</span></td><td>array</td><td>Regions to search for MBA and Executive MBA deadlines. Choose the geography you care about; the actor decides which ranked and accredited business schools to check inside that region.</td></tr>
+<tr><td><code>programTypes</code> <span class="badge">required</span></td><td>array</td><td>Program types to include. Use MBA for full-time MBA programs, EMBA for Executive MBA programs, or both when building a regional admissions calendar.</td></tr>
+<tr><td><code>countries</code></td><td>array</td><td>Optional country filter using country names such as Portugal, Czech Republic, France, Spain, United Kingdom, or United States. Leave empty to search every supported country in the selected regions.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/ranked-mba-emba-deadline-finder</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/scrapers-intelligence/ranked-mba-emba-deadline-finder" rel="noopener">Find MBA and EMBA application deadlines with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/scrapers-intelligence/ranked-mba-emba-deadline-finder" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/ranked-mba-emba-deadline-finder" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../event-sponsorship-finder/">Find event sponsorship opportunities</a></li>
+<li><a href="../ryanair-fare-finder/">Find cheap Ryanair flights</a></li>
+<li><a href="../artist-public-collection-finder/">Find public collection records for any artist</a></li>
+<li><a href="../keyword-opportunity-finder/">Find keyword ideas from People Also Ask questions</a></li>
+<li><a href="../michelin-restaurant-finder/">Find Michelin Guide restaurants by location</a></li>
+<li><a href="../online-course-finder-comparator/">Compare Coursera and Skillshare courses by topic</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

@@ -1,56 +1,101 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Freelancer Rate Calculator - Hourly, Daily &amp; Retainer — TroveVault Apify Actor</title>
-  <meta name="description" content="The only freelancer rate calculator that shows what you actually need to charge to hit your net income goal - after taxes, overhead, and non-billable time. Retu" />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/freelancer-rate-calculator/" />
-  <meta property="og:title" content="Freelancer Rate Calculator - Hourly, Daily &amp; Retainer" />
-  <meta property="og:description" content="The only freelancer rate calculator that shows what you actually need to charge to hit your net income goal - after taxes, overhead, and non-billable time. Retu" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/freelancer-rate-calculator/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Freelancer Rate Calculator - Hourly, Daily & Retainer","applicationCategory":"Data Validation & Stateless ETL","operatingSystem":"Cloud / Apify","description":"The only freelancer rate calculator that shows what you actually need to charge to hit your net income goal - after taxes, overhead, and non-billable time. Returns 5 billing models: hourly, daily, weekly, monthly retainer, and project minimum.","url":"https://apify.com/trovevault/freelancer-rate-calculator?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=freelancer-rate-calculator","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Calculate freelance hourly, daily, and retainer rates | TroveVault</title>
+<meta name="description" content="The only freelancer rate calculator that shows what you actually need to charge to hit your net income goal - after taxes, overhead, and non-billable..." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/freelancer-rate-calculator/" />
+<meta property="og:title" content="Calculate freelance hourly, daily, and retainer rates" />
+<meta property="og:description" content="The only freelancer rate calculator that shows what you actually need to charge to hit your net income goal - after taxes, overhead, and non-billable..." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/freelancer-rate-calculator/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Freelancer Rate Calculator - Hourly, Daily & Retainer","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"The only freelancer rate calculator that shows what you actually need to charge to hit your net income goal - after taxes, overhead, and non-billable time. Returns 5 billing models: hourly, daily, weekly, monthly retainer, and project minimum.","url":"https://trovevault.github.io/hub/actors/freelancer-rate-calculator/","sameAs":"https://apify.com/trovevault/freelancer-rate-calculator","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Freelancer Rate Calculator - Hourly, Daily & Retainer","item":"https://trovevault.github.io/hub/actors/freelancer-rate-calculator/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Data Validation &amp; Stateless ETL</div>
-  <div class="card">
-    <div>
-      <span class="badge">data-etl</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Freelancer Rate Calculator - Hourly, Daily &amp; Retainer</h1>
-    <p>The only freelancer rate calculator that shows what you actually need to charge to hit your net income goal - after taxes, overhead, and non-billable time. Returns 5 billing models: hourly, daily, weekly, monthly retainer, and project minimum.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/freelancer-rate-calculator</code></p>
-    <a class="cta" href="https://apify.com/trovevault/freelancer-rate-calculator?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=freelancer-rate-calculator" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-freelancer-rate-calculator": {
-      "url": "https://mcp.apify.com/?actors=trovevault/freelancer-rate-calculator"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~freelancer-rate-calculator/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Data Validation &amp; Stateless ETL</nav>
+<main>
+<section class="card">
+<h1>Calculate freelance hourly, daily, and retainer rates</h1>
+<p>The only freelancer rate calculator that shows what you actually need to charge to hit your net income goal - after taxes, overhead, and non-billable time. Returns 5 billing models: hourly, daily, weekly, monthly retainer, and project minimum.</p>
+<p>Freelancer Rate Calculator - Hourly, Daily &amp; Retainer runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/freelancer-rate-calculator?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=freelancer-rate-calculator" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Stop charging too little</h3>
+<p>You’re in your first year as a freelancer. Emails and calls don’t get paid. Charge for the hours nobody sees.</p>
+<h3>Keep the same income after you move</h3>
+<p>You freelance, and you want to move. Taxes change with the country. Update your rate before you go.</p>
+<h3>Turn a yearly goal into a rate</h3>
+<p>You plan next year’s freelance income. A yearly goal doesn’t fit in a quote. Raise your price step by step.</p>
+<h3>Take time off without losing income</h3>
+<p>You haven’t had a real break in years. No work means no pay. Add the break to your rate.</p>
+<h3>Answer any price question fast</h3>
+<p>You write quotes for new clients. Every client wants another format. Send the format they asked for.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>What hourly rate do I need if I can’t bill every hour?</li>
+<li>What should I charge in each country to keep $60,000?</li>
+<li>What hourly rate gets me to each income goal?</li>
+<li>How much more should I charge to take more days off?</li>
+<li>Give me my price per hour, per day and per month.</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Rate</td><td><code>rate</code></td></tr>
+<tr><td>Billing model</td><td><code>billingModel</code></td></tr>
+<tr><td>Billable hours a year</td><td><code>effectiveBillableHoursPerYear</code></td></tr>
+<tr><td>Yearly revenue needed</td><td><code>annualRevenueNeeded</code></td></tr>
+<tr><td>Tax used</td><td><code>taxBurden</code></td></tr>
+<tr><td>Country</td><td><code>country</code></td></tr>
+<tr><td>Currency</td><td><code>currency</code></td></tr>
+<tr><td>Breakdown Summary</td><td><code>breakdownSummary</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Recheck your rate against your real hours <span class="muted">(every month)</span></li>
+<li>Compare rates before you pick a country <span class="muted">(every month)</span></li>
+<li>Plan your next price increase <span class="muted">(every month)</span></li>
+<li>Fit your vacation into your yearly rate <span class="muted">(every month)</span></li>
+<li>Keep your price list up to date <span class="muted">(every month)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Rate: $1.00 per 1,000</li>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~freelancer-rate-calculator/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -72,68 +117,43 @@
   &quot;annualOverheadCosts&quot;: 5000,
   &quot;desiredProfitMargin&quot;: 15
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>desiredAnnualIncome</code> <span class="badge">required</span></td>
-        <td>integer</td>
-        <td>Target net income per year in your local currency — what you want to actually take home after taxes and expenses.</td>
-      </tr>
-<tr>
-        <td><code>countries</code> <span class="badge">required</span></td>
-        <td>array</td>
-        <td>One or more countries to calculate rates for. Each country uses its own estimated self-employed tax rate. You&#39;ll get one set of results per country.</td>
-      </tr>
-<tr>
-        <td><code>billingModels</code></td>
-        <td>array</td>
-        <td>Select which billing models to include in the output. All five are selected by default — deselect any you don&#39;t need.</td>
-      </tr>
-<tr>
-        <td><code>currency</code></td>
-        <td>string</td>
-        <td>Currency symbol to display in results. All input values should be in this currency.</td>
-      </tr>
-<tr>
-        <td><code>weeklyWorkingHours</code></td>
-        <td>integer</td>
-        <td>Total hours you work per week — including admin, sales, and learning, not just billable client work.</td>
-      </tr>
-<tr>
-        <td><code>billableTimePercent</code></td>
-        <td>integer</td>
-        <td>Percentage of your working hours that are billable to clients. Most freelancers bill 60–70%. The rest goes to admin, sales, and learning.</td>
-      </tr>
-<tr>
-        <td><code>annualVacationDays</code></td>
-        <td>integer</td>
-        <td>Total days off per year (paid and unpaid). Used to calculate your actual working weeks per year.</td>
-      </tr>
-<tr>
-        <td><code>annualOverheadCosts</code></td>
-        <td>integer</td>
-        <td>Yearly business expenses — software subscriptions, equipment, accountant fees, health insurance, marketing. Enter 0 if unsure.</td>
-      </tr>
-<tr>
-        <td><code>desiredProfitMargin</code></td>
-        <td>integer</td>
-        <td>Extra margin on top of all costs to reinvest in your business or build a buffer. 10–20% is typical for freelancers.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>ID of an existing Apify dataset to push results into in addition to the default dataset. Useful for combining results from multiple runs or integrating with downstream actors.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>ID of a previous actor run to associate this run with. Used for chaining actors in multi-step pipelines.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>desiredAnnualIncome</code> <span class="badge">required</span></td><td>integer</td><td>Target net income per year in your local currency — what you want to actually take home after taxes and expenses.</td></tr>
+<tr><td><code>countries</code> <span class="badge">required</span></td><td>array</td><td>One or more countries to calculate rates for. Each country uses its own estimated self-employed tax rate. You&#39;ll get one set of results per country.</td></tr>
+<tr><td><code>billingModels</code></td><td>array</td><td>Select which billing models to include in the output. All five are selected by default — deselect any you don&#39;t need.</td></tr>
+<tr><td><code>currency</code></td><td>string</td><td>Currency symbol to display in results. All input values should be in this currency.</td></tr>
+<tr><td><code>weeklyWorkingHours</code></td><td>integer</td><td>Total hours you work per week — including admin, sales, and learning, not just billable client work.</td></tr>
+<tr><td><code>billableTimePercent</code></td><td>integer</td><td>Percentage of your working hours that are billable to clients. Most freelancers bill 60–70%. The rest goes to admin, sales, and learning.</td></tr>
+<tr><td><code>annualVacationDays</code></td><td>integer</td><td>Total days off per year (paid and unpaid). Used to calculate your actual working weeks per year.</td></tr>
+<tr><td><code>annualOverheadCosts</code></td><td>integer</td><td>Yearly business expenses — software subscriptions, equipment, accountant fees, health insurance, marketing. Enter 0 if unsure.</td></tr>
+<tr><td><code>desiredProfitMargin</code></td><td>integer</td><td>Extra margin on top of all costs to reinvest in your business or build a buffer. 10–20% is typical for freelancers.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/freelancer-rate-calculator</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/data-etl/freelancer-rate-calculator" rel="noopener">Calculate freelance hourly, daily, and retainer rates with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/data-etl/freelancer-rate-calculator" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/freelancer-rate-calculator" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../uk-salary-calculator/">Calculate UK take-home pay by region</a></li>
+<li><a href="../influencer-pricing-calculator/">Calculate influencer rates by platform</a></li>
+<li><a href="../marketplace-fee-calculator/">Calculate marketplace fees and seller profit</a></li>
+<li><a href="../us-ca-salary-calculator/">Calculate take-home pay in the US and Canada</a></li>
+<li><a href="../eu-salary-calculator/">Calculate net salary in all 27 EU countries</a></li>
+<li><a href="../german-football-results-tables/">Get German football results and Bundesliga tables</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

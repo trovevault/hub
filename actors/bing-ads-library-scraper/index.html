@@ -1,56 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Microsoft Bing Ads Library Scraper — TroveVault Apify Actor</title>
-  <meta name="description" content="Extract public Microsoft and Bing ad creatives with advertiser IDs, titles, descriptions, landing pages, display URLs, and image assets." />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/bing-ads-library-scraper/" />
-  <meta property="og:title" content="Microsoft Bing Ads Library Scraper" />
-  <meta property="og:description" content="Extract public Microsoft and Bing ad creatives with advertiser IDs, titles, descriptions, landing pages, display URLs, and image assets." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/bing-ads-library-scraper/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Microsoft Bing Ads Library Scraper","applicationCategory":"Specialized Scrapers & Market Intelligence","operatingSystem":"Cloud / Apify","description":"Extract public Microsoft and Bing ad creatives with advertiser IDs, titles, descriptions, landing pages, display URLs, and image assets.","url":"https://apify.com/trovevault/bing-ads-library-scraper?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=bing-ads-library-scraper","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Scrape competitor ads from the Microsoft Bing Ads Library | TroveVault</title>
+<meta name="description" content="Extract public Microsoft and Bing ad creatives with advertiser IDs, titles, descriptions, landing pages, display URLs, and image assets." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/bing-ads-library-scraper/" />
+<meta property="og:title" content="Scrape competitor ads from the Microsoft Bing Ads Library" />
+<meta property="og:description" content="Extract public Microsoft and Bing ad creatives with advertiser IDs, titles, descriptions, landing pages, display URLs, and image assets." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/bing-ads-library-scraper/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Microsoft Bing Ads Library Scraper","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Extract public Microsoft and Bing ad creatives with advertiser IDs, titles, descriptions, landing pages, display URLs, and image assets.","url":"https://trovevault.github.io/hub/actors/bing-ads-library-scraper/","sameAs":"https://apify.com/trovevault/bing-ads-library-scraper","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Microsoft Bing Ads Library Scraper","item":"https://trovevault.github.io/hub/actors/bing-ads-library-scraper/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Specialized Scrapers &amp; Market Intelligence</div>
-  <div class="card">
-    <div>
-      <span class="badge">scrapers-intelligence</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Microsoft Bing Ads Library Scraper</h1>
-    <p>Extract public Microsoft and Bing ad creatives with advertiser IDs, titles, descriptions, landing pages, display URLs, and image assets.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/bing-ads-library-scraper</code></p>
-    <a class="cta" href="https://apify.com/trovevault/bing-ads-library-scraper?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=bing-ads-library-scraper" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-bing-ads-library-scraper": {
-      "url": "https://mcp.apify.com/?actors=trovevault/bing-ads-library-scraper"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~bing-ads-library-scraper/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Specialized Scrapers &amp; Market Intelligence</nav>
+<main>
+<section class="card">
+<h1>Scrape competitor ads from the Microsoft Bing Ads Library</h1>
+<p>Extract public Microsoft and Bing ad creatives with advertiser IDs, titles, descriptions, landing pages, display URLs, and image assets.</p>
+<p>Microsoft Bing Ads Library Scraper runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/bing-ads-library-scraper?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=bing-ads-library-scraper" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>See who bids on the brands you sell</h3>
+<p>You buy ads for a shoe retailer. Searching by hand shows a few ads at a time. Pick the retailers to watch.</p>
+<h3>Know your foreign rivals</h3>
+<p>You plan a launch in France. Local searches don’t say who is behind an ad. Study the shops that already sell there.</p>
+<h3>Decide if delivery belongs in your ad</h3>
+<p>You write ads for an online shop. You can’t read hundreds of ads by hand. Test a delivery line in your next ad.</p>
+<h3>See which shops advertise your brand</h3>
+<p>You run a brand’s retail program. Shops don’t report every ad they run. Talk to the shops that show up most.</p>
+<h3>See how others talk about sales</h3>
+<p>You plan promotions for a shop. Sale ads come and go in days. Choose the wording of your next promo.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Who runs Microsoft ads for Nike, adidas and Puma in France?</li>
+<li>Which countries do sneaker advertisers in France come from?</li>
+<li>How many sneaker ads in France mention delivery?</li>
+<li>Which shops advertise for adidas on Bing in France?</li>
+<li>Which sneaker ads in France have “sale” in the headline?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Advertiser</td><td><code>advertiserName</code></td></tr>
+<tr><td>Headline</td><td><code>title</code></td></tr>
+<tr><td>Shown link</td><td><code>displayUrl</code></td></tr>
+<tr><td>Country</td><td><code>advertiserCountry</code></td></tr>
+<tr><td>Search term</td><td><code>target</code></td></tr>
+<tr><td>Verified</td><td><code>isVerifiedAdvertiser</code></td></tr>
+<tr><td>Ads seen in</td><td><code>countryName</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Get the Bing ads of one retailer <span class="muted">(every day)</span></li>
+<li>Spot German shops that advertise in France <span class="muted">(every week)</span></li>
+<li>Collect new ads that promise delivery <span class="muted">(every day)</span></li>
+<li>Watch the ads around one brand <span class="muted">(every week)</span></li>
+<li>Get a message about ads with a sale <span class="muted">(every day)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+<li>Ad: $1.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~bing-ads-library-scraper/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -59,43 +103,38 @@
   ],
   &quot;country&quot;: &quot;FR&quot;
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>targets</code> <span class="badge">required</span></td>
-        <td>array</td>
-        <td>Advertiser names, search phrases, domains, or numeric advertiser IDs. Examples: Nike, nike.com, running shoes, 4295000966. Numeric IDs are used directly for stable scheduled runs.</td>
-      </tr>
-<tr>
-        <td><code>country</code> <span class="badge">required</span></td>
-        <td>string</td>
-        <td>Country whose public Microsoft Ad Library results should be checked. The public library currently focuses on EU and EEA countries. Default: FR.</td>
-      </tr>
-<tr>
-        <td><code>maxAds</code></td>
-        <td>integer</td>
-        <td>Maximum number of ad creatives to return per target. Use 5-24 for quick checks and higher values for deeper monitoring. Default: 24; maximum: 1000. The actor paginates internally because Microsoft limits each public request to 24 ads.</td>
-      </tr>
-<tr>
-        <td><code>shownSince</code></td>
-        <td>string</td>
-        <td>Only request ads on or after this date when the source accepts date filtering. Use YYYY-MM-DD, for example 2026-07-01. Leave empty for the default source range.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>Optional existing Apify dataset ID for pipeline runs. Rows are appended there in addition to the default run dataset. Leave empty for normal one-off runs.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Optional external run or workflow ID to include in output rows and RUN_SUMMARY. Use it to join scheduled runs with your own monitoring jobs; leave empty when not needed.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>targets</code> <span class="badge">required</span></td><td>array</td><td>Advertiser names, search phrases, domains, or numeric advertiser IDs. Examples: Nike, nike.com, running shoes, 4295000966. Numeric IDs are used directly for stable scheduled runs.</td></tr>
+<tr><td><code>country</code> <span class="badge">required</span></td><td>string</td><td>Country whose public Microsoft Ad Library results should be checked. The public library currently focuses on EU and EEA countries. Default: FR.</td></tr>
+<tr><td><code>maxAds</code></td><td>integer</td><td>Maximum number of ad creatives to return per target. Use 5-24 for quick checks and higher values for deeper monitoring. Default: 24; maximum: 1000. The actor paginates internally because Microsoft limits each public request to 24 ads.</td></tr>
+<tr><td><code>shownSince</code></td><td>string</td><td>Only request ads on or after this date when the source accepts date filtering. Use YYYY-MM-DD, for example 2026-07-01. Leave empty for the default source range.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/bing-ads-library-scraper</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/scrapers-intelligence/bing-ads-library-scraper" rel="noopener">Scrape competitor ads from the Microsoft Bing Ads Library with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/scrapers-intelligence/bing-ads-library-scraper" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/bing-ads-library-scraper" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../competitor-ads-scraper/">Find competitor ads on Google, Meta, TikTok, and LinkedIn</a></li>
+<li><a href="../google-ads-transparency-scraper/">Scrape competitor ads from Google Ads Transparency Center</a></li>
+<li><a href="../casa-sapo-property-discovery-scraper/">Scrape CASA SAPO property listings in Portugal</a></li>
+<li><a href="../century21-portugal-property-scraper/">Scrape Century 21 Portugal property listings</a></li>
+<li><a href="../city-event-feed-scraper/">Find local events in any city</a></li>
+<li><a href="../competitor-intelligence-scraper---funnel-pricing-conversion/">Analyze competitor websites, pricing, and funnels</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

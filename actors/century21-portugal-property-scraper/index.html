@@ -1,56 +1,106 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Century 21 Portugal Property Scraper — TroveVault Apify Actor</title>
-  <meta name="description" content="Discover public Century 21 Portugal property listings by location, operation, and property type. Extract descriptions, prices, areas, rooms, features, images, a" />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/century21-portugal-property-scraper/" />
-  <meta property="og:title" content="Century 21 Portugal Property Scraper" />
-  <meta property="og:description" content="Discover public Century 21 Portugal property listings by location, operation, and property type. Extract descriptions, prices, areas, rooms, features, images, a" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/century21-portugal-property-scraper/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Century 21 Portugal Property Scraper","applicationCategory":"Specialized Scrapers & Market Intelligence","operatingSystem":"Cloud / Apify","description":"Discover public Century 21 Portugal property listings by location, operation, and property type. Extract descriptions, prices, areas, rooms, features, images, agency names, and URLs.","url":"https://apify.com/trovevault/century21-portugal-property-scraper?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=century21-portugal-property-scraper","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Scrape Century 21 Portugal property listings | TroveVault</title>
+<meta name="description" content="Discover public Century 21 Portugal property listings by location, operation, and property type." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/century21-portugal-property-scraper/" />
+<meta property="og:title" content="Scrape Century 21 Portugal property listings" />
+<meta property="og:description" content="Discover public Century 21 Portugal property listings by location, operation, and property type." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/century21-portugal-property-scraper/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Century 21 Portugal Property Scraper","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Discover public Century 21 Portugal property listings by location, operation, and property type. Extract descriptions, prices, areas, rooms, features, images, agency names, and URLs.","url":"https://trovevault.github.io/hub/actors/century21-portugal-property-scraper/","sameAs":"https://apify.com/trovevault/century21-portugal-property-scraper","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Century 21 Portugal Property Scraper","item":"https://trovevault.github.io/hub/actors/century21-portugal-property-scraper/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Specialized Scrapers &amp; Market Intelligence</div>
-  <div class="card">
-    <div>
-      <span class="badge">scrapers-intelligence</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Century 21 Portugal Property Scraper</h1>
-    <p>Discover public Century 21 Portugal property listings by location, operation, and property type. Extract descriptions, prices, areas, rooms, features, images, agency names, and URLs.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/century21-portugal-property-scraper</code></p>
-    <a class="cta" href="https://apify.com/trovevault/century21-portugal-property-scraper?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=century21-portugal-property-scraper" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-century21-portugal-property-scraper": {
-      "url": "https://mcp.apify.com/?actors=trovevault/century21-portugal-property-scraper"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~century21-portugal-property-scraper/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Specialized Scrapers &amp; Market Intelligence</nav>
+<main>
+<section class="card">
+<h1>Scrape Century 21 Portugal property listings</h1>
+<p>Discover public Century 21 Portugal property listings by location, operation, and property type. Extract descriptions, prices, areas, rooms, features, images, agency names, and URLs.</p>
+<p>Century 21 Portugal Property Scraper runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/century21-portugal-property-scraper?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=century21-portugal-property-scraper" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>See what a big network lists</h3>
+<p>You’re opening a real estate office. You don’t know the local mix. Pick your specialty.</p>
+<h3>Compare a house with an apartment</h3>
+<p>You’re torn between city and suburbs. Two searches, two sets of tabs. Choose what to look for.</p>
+<h3>Plan your week by town</h3>
+<p>You photograph homes for agencies. Jobs are spread across the region. Group visits by area.</p>
+<h3>Write an ad that says something new</h3>
+<p>You write property ads. Every ad uses the same words. Lead with what others leave out.</p>
+<h3>Compare apartments of every size</h3>
+<p>You manage a small property fund. Total prices don’t line up. Rank homes on one measure.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>What kinds of property does Century 21 list around Lisbon?</li>
+<li>Compare house and apartment prices around Lisbon.</li>
+<li>Which towns around Lisbon have the most Century 21 listings?</li>
+<li>What features do Century 21 ads near Lisbon mention most?</li>
+<li>Which apartment size near Lisbon costs most per square meter?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Type</td><td><code>propertyType</code></td></tr>
+<tr><td>Price</td><td><code>price</code></td></tr>
+<tr><td>Area</td><td><code>areaM2</code></td></tr>
+<tr><td>Bedrooms</td><td><code>bedrooms</code></td></tr>
+<tr><td>Price per m²</td><td><code>pricePerM2</code></td></tr>
+<tr><td>Listed for</td><td><code>operation</code></td></tr>
+<tr><td>Bathrooms</td><td><code>bathrooms</code></td></tr>
+<tr><td>City</td><td><code>city</code></td></tr>
+<tr><td>First feature</td><td><code>features.0</code></td></tr>
+<tr><td>Second feature</td><td><code>features.1</code></td></tr>
+<tr><td>Third feature</td><td><code>features.2</code></td></tr>
+<tr><td>Title</td><td><code>title</code></td></tr>
+<tr><td>URL</td><td><code>url</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Get land plots around Lisbon every week <span class="muted">(every week)</span></li>
+<li>Get houses for sale around Lisbon, daily <span class="muted">(every day)</span></li>
+<li>See listings in Lisbon city only <span class="muted">(every day)</span></li>
+<li>Get listings near green spaces <span class="muted">(every week)</span></li>
+<li>Get listings under a price per m² <span class="muted">(every day)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+<li>Listing: $1.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~century21-portugal-property-scraper/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -58,43 +108,38 @@
   &quot;operation&quot;: &quot;sale&quot;,
   &quot;propertyType&quot;: &quot;apartment&quot;
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>location</code> <span class="badge">required</span></td>
-        <td>string</td>
-        <td>City, region, or country to search. Use English names when possible, for example Lisbon, Portugal; Porto; Madrid; United States. City-level searches are usually more precise and stable than whole-country searches.</td>
-      </tr>
-<tr>
-        <td><code>operation</code> <span class="badge">required</span></td>
-        <td>string</td>
-        <td>Choose whether to discover properties offered for sale or for rent.</td>
-      </tr>
-<tr>
-        <td><code>propertyType</code> <span class="badge">required</span></td>
-        <td>string</td>
-        <td>Choose the type of property to discover. Use Any to return the broadest listing set supported by Century 21 Portugal.</td>
-      </tr>
-<tr>
-        <td><code>maxItems</code></td>
-        <td>integer</td>
-        <td>Maximum number of property listings to return. Use smaller values for quick checks and higher values for broader market discovery.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>Optional Apify dataset ID to append each saved listing to, in addition to this run&#39;s default dataset. Use this when chaining multiple discovery actors into one shared dataset.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Optional external or Apify run ID copied into each output row and RUN_SUMMARY. Use this to trace listings back to a parent workflow run.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>location</code> <span class="badge">required</span></td><td>string</td><td>City, region, or country to search. Use English names when possible, for example Lisbon, Portugal; Porto; Madrid; United States. City-level searches are usually more precise and stable than whole-country searches.</td></tr>
+<tr><td><code>operation</code> <span class="badge">required</span></td><td>string</td><td>Choose whether to discover properties offered for sale or for rent.</td></tr>
+<tr><td><code>propertyType</code> <span class="badge">required</span></td><td>string</td><td>Choose the type of property to discover. Use Any to return the broadest listing set supported by Century 21 Portugal.</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>Maximum number of property listings to return. Use smaller values for quick checks and higher values for broader market discovery.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/century21-portugal-property-scraper</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/scrapers-intelligence/century21-portugal-property-scraper" rel="noopener">Scrape Century 21 Portugal property listings with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/scrapers-intelligence/century21-portugal-property-scraper" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/century21-portugal-property-scraper" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../era-portugal-property-scraper/">Scrape ERA Portugal property listings</a></li>
+<li><a href="../olx-portugal-property-scraper/">Scrape OLX Portugal property listings</a></li>
+<li><a href="../remax-portugal-property-scraper/">Scrape RE/MAX Portugal property listings</a></li>
+<li><a href="../portugal-emergency-wait-times-tracker/">Get hospital emergency wait times in Portugal</a></li>
+<li><a href="../portugal-football-results-tables/">Get Portuguese football results and Primeira Liga tables</a></li>
+<li><a href="../continente-portugal-prices/">Scrape Continente Portugal grocery prices</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

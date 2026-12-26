@@ -1,56 +1,110 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Artist Public Collection Finder — TroveVault Apify Actor</title>
-  <meta name="description" content="Find public collection records for artists with normalized institutions, creation dates, catalog details, links, images, rights statements, and evidence tiers." />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/artist-public-collection-finder/" />
-  <meta property="og:title" content="Artist Public Collection Finder" />
-  <meta property="og:description" content="Find public collection records for artists with normalized institutions, creation dates, catalog details, links, images, rights statements, and evidence tiers." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/artist-public-collection-finder/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Artist Public Collection Finder","applicationCategory":"E-Commerce Ops, Catalog & Margin","operatingSystem":"Cloud / Apify","description":"Find public collection records for artists with normalized institutions, creation dates, catalog details, links, images, rights statements, and evidence tiers.","url":"https://apify.com/trovevault/artist-public-collection-finder?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=artist-public-collection-finder","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Find public collection records for any artist | TroveVault</title>
+<meta name="description" content="Find public collection records for artists with normalized institutions, creation dates, catalog details, links, images, rights statements, and evidence..." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/artist-public-collection-finder/" />
+<meta property="og:title" content="Find public collection records for any artist" />
+<meta property="og:description" content="Find public collection records for artists with normalized institutions, creation dates, catalog details, links, images, rights statements, and evidence..." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/artist-public-collection-finder/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Artist Public Collection Finder","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Find public collection records for artists with normalized institutions, creation dates, catalog details, links, images, rights statements, and evidence tiers.","url":"https://trovevault.github.io/hub/actors/artist-public-collection-finder/","sameAs":"https://apify.com/trovevault/artist-public-collection-finder","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Artist Public Collection Finder","item":"https://trovevault.github.io/hub/actors/artist-public-collection-finder/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / E-Commerce Ops, Catalog &amp; Margin</div>
-  <div class="card">
-    <div>
-      <span class="badge">ecommerce-ops</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Artist Public Collection Finder</h1>
-    <p>Find public collection records for artists with normalized institutions, creation dates, catalog details, links, images, rights statements, and evidence tiers.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/artist-public-collection-finder</code></p>
-    <a class="cta" href="https://apify.com/trovevault/artist-public-collection-finder?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=artist-public-collection-finder" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-artist-public-collection-finder": {
-      "url": "https://mcp.apify.com/?actors=trovevault/artist-public-collection-finder"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~artist-public-collection-finder/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / E-Commerce Ops, Catalog &amp; Margin</nav>
+<main>
+<section class="card">
+<h1>Find public collection records for any artist</h1>
+<p>Find public collection records for artists with normalized institutions, creation dates, catalog details, links, images, rights statements, and evidence tiers.</p>
+<p>Artist Public Collection Finder runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/artist-public-collection-finder?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=artist-public-collection-finder" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>See art by your favorite painter</h3>
+<p>You’re planning a trip to New York. You don’t know what the museum owns. Make a list of works to look for.</p>
+<h3>Show one artist over time</h3>
+<p>You teach art history. Dates are on hundreds of pages. Build a timeline for the class.</p>
+<h3>Find the story behind a collection</h3>
+<p>You write about art. Credit lines are easy to overlook. Follow the gifts, then write.</p>
+<h3>Know when a work changed hands</h3>
+<p>You research old art sales. Arrival years aren’t in one list. Look closer at the big years.</p>
+<h3>Compare artists side by side</h3>
+<p>You make a podcast about art. You check one artist at a time. Tell the story in the right order.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Which van Gogh works are in the MoMA collection?</li>
+<li>In which years did Picasso make the works at MoMA?</li>
+<li>Who gave the Louise Bourgeois works to MoMA?</li>
+<li>When did MoMA acquire its Picasso works?</li>
+<li>Compare van Gogh, Picasso, Matisse and Bourgeois at MoMA. Who’s first?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Artist</td><td><code>artistName</code></td></tr>
+<tr><td>Work</td><td><code>workTitle</code></td></tr>
+<tr><td>Museum</td><td><code>institution</code></td></tr>
+<tr><td>Date</td><td><code>objectDate</code></td></tr>
+<tr><td>Technique</td><td><code>medium</code></td></tr>
+<tr><td>Department</td><td><code>department</code></td></tr>
+<tr><td>Entered in</td><td><code>acquisitionYear</code></td></tr>
+<tr><td>Credit</td><td><code>creditLine</code></td></tr>
+<tr><td>Country</td><td><code>institutionCountry</code></td></tr>
+<tr><td>Begin</td><td><code>objectBeginYear</code></td></tr>
+<tr><td>End</td><td><code>objectEndYear</code></td></tr>
+<tr><td>Dimensions</td><td><code>dimensions</code></td></tr>
+<tr><td>Record</td><td><code>objectUrl</code></td></tr>
+<tr><td>Image</td><td><code>imageUrl</code></td></tr>
+<tr><td>Rights</td><td><code>rightsStatus</code></td></tr>
+<tr><td>Evidence</td><td><code>evidenceTier</code></td></tr>
+<tr><td>Run ID</td><td><code>runId</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>List the oil paintings of one artist <span class="muted">(every month)</span></li>
+<li>List works from 1960 on <span class="muted">(every month)</span></li>
+<li>Look up works given as a gift <span class="muted">(every month)</span></li>
+<li>Look up works from the design department <span class="muted">(every month)</span></li>
+<li>Look up lithographs by several artists <span class="muted">(every month)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+<li>Work: $1.50 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~artist-public-collection-finder/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -59,48 +113,39 @@
     &quot;Leonardo da Vinci&quot;
   ]
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>artistNames</code> <span class="badge">required</span></td>
-        <td>array</td>
-        <td>One or more artist names to search across public collection data. Use common catalog names, for example `Louise Bourgeois`, `Leonardo da Vinci`, `Pablo Picasso`, or `Georgia O&#39;Keeffe`.</td>
-      </tr>
-<tr>
-        <td><code>dateFrom</code></td>
-        <td>integer</td>
-        <td>Earliest work creation year to include when a machine-readable year is available. Leave blank to include all available dates.</td>
-      </tr>
-<tr>
-        <td><code>dateTo</code></td>
-        <td>integer</td>
-        <td>Latest work creation year to include when a machine-readable year is available. Leave blank to include all available dates.</td>
-      </tr>
-<tr>
-        <td><code>onlyWorksWithImages</code></td>
-        <td>boolean</td>
-        <td>When enabled, only returns records with an image URL or thumbnail. Keep disabled for broader research coverage because many official records do not expose reusable images.</td>
-      </tr>
-<tr>
-        <td><code>maxResults</code></td>
-        <td>integer</td>
-        <td>Maximum number of matching work rows to write for each artist. Use a smaller value for quick checks and a larger value for deeper research exports.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>ID of an existing Apify dataset to append results to, in addition to the default run dataset. Use this for research pipelines that combine many artist searches.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Optional workflow identifier copied into output rows and summaries so downstream systems can trace this artist lookup.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>artistNames</code> <span class="badge">required</span></td><td>array</td><td>One or more artist names to search across public collection data. Use common catalog names, for example `Louise Bourgeois`, `Leonardo da Vinci`, `Pablo Picasso`, or `Georgia O&#39;Keeffe`.</td></tr>
+<tr><td><code>dateFrom</code></td><td>integer</td><td>Earliest work creation year to include when a machine-readable year is available. Leave blank to include all available dates.</td></tr>
+<tr><td><code>dateTo</code></td><td>integer</td><td>Latest work creation year to include when a machine-readable year is available. Leave blank to include all available dates.</td></tr>
+<tr><td><code>onlyWorksWithImages</code></td><td>boolean</td><td>When enabled, only returns records with an image URL or thumbnail. Keep disabled for broader research coverage because many official records do not expose reusable images.</td></tr>
+<tr><td><code>maxResults</code></td><td>integer</td><td>Maximum number of matching work rows to write for each artist. Use a smaller value for quick checks and a larger value for deeper research exports.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/artist-public-collection-finder</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/ecommerce-ops/artist-public-collection-finder" rel="noopener">Find public collection records for any artist with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/ecommerce-ops/artist-public-collection-finder" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/artist-public-collection-finder" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../keyword-opportunity-finder/">Find keyword ideas from People Also Ask questions</a></li>
+<li><a href="../michelin-restaurant-finder/">Find Michelin Guide restaurants by location</a></li>
+<li><a href="../online-course-finder-comparator/">Compare Coursera and Skillshare courses by topic</a></li>
+<li><a href="../ryanair-fare-finder/">Find cheap Ryanair flights</a></li>
+<li><a href="../event-sponsorship-finder/">Find event sponsorship opportunities</a></li>
+<li><a href="../ranked-mba-emba-deadline-finder/">Find MBA and EMBA application deadlines</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

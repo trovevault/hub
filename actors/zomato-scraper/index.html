@@ -1,56 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Zomato Scraper — TroveVault Apify Actor</title>
-  <meta name="description" content="Extract Zomato restaurant listings, INR cost for two, ratings, review counts, cuisines, locality, and images across Indian cities by keyword or direct URL." />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/zomato-scraper/" />
-  <meta property="og:title" content="Zomato Scraper" />
-  <meta property="og:description" content="Extract Zomato restaurant listings, INR cost for two, ratings, review counts, cuisines, locality, and images across Indian cities by keyword or direct URL." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/zomato-scraper/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Zomato Scraper","applicationCategory":"Specialized Scrapers & Market Intelligence","operatingSystem":"Cloud / Apify","description":"Extract Zomato restaurant listings, INR cost for two, ratings, review counts, cuisines, locality, and images across Indian cities by keyword or direct URL.","url":"https://apify.com/trovevault/zomato-scraper?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=zomato-scraper","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Scrape Zomato restaurants and ratings in India | TroveVault</title>
+<meta name="description" content="Extract Zomato restaurant listings, INR cost for two, ratings, review counts, cuisines, locality, and images across Indian cities by keyword or direct URL." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/zomato-scraper/" />
+<meta property="og:title" content="Scrape Zomato restaurants and ratings in India" />
+<meta property="og:description" content="Extract Zomato restaurant listings, INR cost for two, ratings, review counts, cuisines, locality, and images across Indian cities by keyword or direct URL." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/zomato-scraper/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Zomato Scraper","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Extract Zomato restaurant listings, INR cost for two, ratings, review counts, cuisines, locality, and images across Indian cities by keyword or direct URL.","url":"https://trovevault.github.io/hub/actors/zomato-scraper/","sameAs":"https://apify.com/trovevault/zomato-scraper","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Zomato Scraper","item":"https://trovevault.github.io/hub/actors/zomato-scraper/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Specialized Scrapers &amp; Market Intelligence</div>
-  <div class="card">
-    <div>
-      <span class="badge">scrapers-intelligence</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Zomato Scraper</h1>
-    <p>Extract Zomato restaurant listings, INR cost for two, ratings, review counts, cuisines, locality, and images across Indian cities by keyword or direct URL.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/zomato-scraper</code></p>
-    <a class="cta" href="https://apify.com/trovevault/zomato-scraper?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=zomato-scraper" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-zomato-scraper": {
-      "url": "https://mcp.apify.com/?actors=trovevault/zomato-scraper"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~zomato-scraper/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Specialized Scrapers &amp; Market Intelligence</nav>
+<main>
+<section class="card">
+<h1>Scrape Zomato restaurants and ratings in India</h1>
+<p>Extract Zomato restaurant listings, INR cost for two, ratings, review counts, cuisines, locality, and images across Indian cities by keyword or direct URL.</p>
+<p>Zomato Scraper runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/zomato-scraper?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=zomato-scraper" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Add a pizza stop people know</h3>
+<p>You run a food tour in Mumbai. A good rating from ten people says little. Pick a stop with a real crowd.</p>
+<h3>Book somewhere that feels special</h3>
+<p>You plan company dinners. You never know the bill in advance. Send your boss three options.</p>
+<h3>Choose an area in Mumbai</h3>
+<p>You want to open a pizza place. Rents don’t tell you who’s there. Visit two areas this weekend.</p>
+<h3>Eat one really good pizza</h3>
+<p>You’re visiting Mumbai for one night. Every list online says something else. Book a table.</p>
+<h3>Eat out without overspending</h3>
+<p>You just started a new job in Mumbai. Friends always choose the place. Suggest a place you can afford.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Which Mumbai pizza restaurants have the most ratings?</li>
+<li>Where can I book a special pizza dinner in Mumbai?</li>
+<li>Which areas of Mumbai have the most pizza restaurants?</li>
+<li>Where can I eat the best rated pizza in Mumbai?</li>
+<li>Where can two people eat pizza in Mumbai for less?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Restaurant</td><td><code>title</code></td></tr>
+<tr><td>Ratings</td><td><code>ratingCount</code></td></tr>
+<tr><td>Rating</td><td><code>rating</code></td></tr>
+<tr><td>Area</td><td><code>locality</code></td></tr>
+<tr><td>First cuisine</td><td><code>cuisines.0</code></td></tr>
+<tr><td>Cost for two</td><td><code>price</code></td></tr>
+<tr><td>Open now</td><td><code>isOpen</code></td></tr>
+<tr><td>City</td><td><code>city</code></td></tr>
+<tr><td>Search</td><td><code>searchTerm</code></td></tr>
+<tr><td>Currency</td><td><code>currency</code></td></tr>
+<tr><td>Cost For Two</td><td><code>costForTwo</code></td></tr>
+<tr><td>URL</td><td><code>url</code></td></tr>
+<tr><td>Image</td><td><code>featuredImage</code></td></tr>
+<tr><td>Country</td><td><code>country</code></td></tr>
+<tr><td>Cuisines</td><td><code>cuisines</code></td></tr>
+<tr><td>Delivery Time</td><td><code>deliveryTime</code></td></tr>
+<tr><td>ID</td><td><code>id</code></td></tr>
+<tr><td>Platform</td><td><code>platform</code></td></tr>
+<tr><td>Scraped At</td><td><code>scrapedAt</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>List restaurants with over 3,000 ratings <span class="muted">(every month)</span></li>
+<li>Get restaurants for special dinners <span class="muted">(every month)</span></li>
+<li>Watch the restaurants in one area <span class="muted">(every week)</span></li>
+<li>Get the top rated pizza places <span class="muted">(every week)</span></li>
+<li>Find dinners for two under ₹2,000 <span class="muted">(every week)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Product: $1.00 per 1,000</li>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~zomato-scraper/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -59,53 +115,41 @@
   ],
   &quot;maxResultsPerSearch&quot;: 20
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>searchTerms</code></td>
-        <td>array</td>
-        <td>Optional keywords or cuisine names to search on Zomato. What it does: searches matching cuisine or restaurant listings in the selected city, or leaves empty to browse top restaurants in that city. Format: one keyword or phrase per line. Examples: pizza, biryani, north indian, or cafe.</td>
-      </tr>
-<tr>
-        <td><code>searchUrls</code></td>
-        <td>array</td>
-        <td>Direct Zomato city, cuisine, delivery, or restaurant URLs to scrape alongside or instead of keyword searches. What it does: extracts restaurant listings directly from pasted Zomato URLs. Format: full https:// URLs on zomato.com. Examples: https://www.zomato.com/mumbai/restaurants or https://www.zomato.com/bangalore/restaurants/pizza. Default: empty.</td>
-      </tr>
-<tr>
-        <td><code>city</code></td>
-        <td>string</td>
-        <td>Indian city to search when using search terms or browsing top restaurants. What it does: targets Zomato listings for the chosen metropolitan area. Format: full city name. Default: Mumbai.</td>
-      </tr>
-<tr>
-        <td><code>minRating</code></td>
-        <td>number</td>
-        <td>Lower bound for restaurant rating between 0 and 5. What it does: excludes restaurants rated below this threshold. Format: decimal or integer between 0 and 5. Examples: 3.5, 4.0, or 4.5. Default: unset.</td>
-      </tr>
-<tr>
-        <td><code>maxResultsPerSearch</code></td>
-        <td>integer</td>
-        <td>Maximum number of unique restaurants to collect per keyword or per direct Zomato URL. What it does: caps pagination to control runtime and cost. Format: positive integer between 1 and 2000. Examples: 20, 60, 100, or 500. Default: 60.</td>
-      </tr>
-<tr>
-        <td><code>proxyConfiguration</code></td>
-        <td>object</td>
-        <td>Apify Proxy settings for Zomato requests. Residential proxies are enabled by default for reliable Cloud extraction. Format: standard Apify proxyConfiguration JSON object.</td>
-      </tr>
-<tr>
-        <td><code>maxConcurrency</code></td>
-        <td>integer</td>
-        <td>Maximum number of concurrent search tasks to process in parallel. Format: integer between 1 and 20. Default: 5.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Optional parent run or workflow identifier copied into every output row as runId. What it does: links output records back to an upstream pipeline. Format: alphanumeric string or 17-character Apify run ID. Default: empty.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>searchTerms</code></td><td>array</td><td>Optional keywords or cuisine names to search on Zomato. What it does: searches matching cuisine or restaurant listings in the selected city, or leaves empty to browse top restaurants in that city. Format: one keyword or phrase per line.</td></tr>
+<tr><td><code>searchUrls</code></td><td>array</td><td>Direct Zomato city, cuisine, delivery, or restaurant URLs to scrape alongside or instead of keyword searches. What it does: extracts restaurant listings directly from pasted Zomato URLs. Format: full https:// URLs on zomato.com.</td></tr>
+<tr><td><code>city</code></td><td>string</td><td>Indian city to search when using search terms or browsing top restaurants. What it does: targets Zomato listings for the chosen metropolitan area. Format: full city name. Default: Mumbai.</td></tr>
+<tr><td><code>minRating</code></td><td>number</td><td>Lower bound for restaurant rating between 0 and 5. What it does: excludes restaurants rated below this threshold. Format: decimal or integer between 0 and 5. Examples: 3.5, 4.0, or 4.5. Default: unset.</td></tr>
+<tr><td><code>maxResultsPerSearch</code></td><td>integer</td><td>Maximum number of unique restaurants to collect per keyword or per direct Zomato URL. What it does: caps pagination to control runtime and cost. Format: positive integer between 1 and 2000. Examples: 20, 60, 100, or 500. Default: 60.</td></tr>
+<tr><td><code>proxyConfiguration</code></td><td>object</td><td>Apify Proxy settings for Zomato requests. Residential proxies are enabled by default for reliable Cloud extraction. Format: standard Apify proxyConfiguration JSON object.</td></tr>
+<tr><td><code>maxConcurrency</code></td><td>integer</td><td>Maximum number of concurrent search tasks to process in parallel. Format: integer between 1 and 20. Default: 5.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/zomato-scraper</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/scrapers-intelligence/zomato-scraper" rel="noopener">Scrape Zomato restaurants and ratings in India with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/scrapers-intelligence/zomato-scraper" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/zomato-scraper" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../autoscout24-scraper/">Scrape AutoScout24 car listings and prices</a></li>
+<li><a href="../bestbuy-product-scraper/">Scrape Best Buy product data and prices</a></li>
+<li><a href="../bing-ads-library-scraper/">Scrape competitor ads from the Microsoft Bing Ads Library</a></li>
+<li><a href="../casa-sapo-property-discovery-scraper/">Scrape CASA SAPO property listings in Portugal</a></li>
+<li><a href="../century21-portugal-property-scraper/">Scrape Century 21 Portugal property listings</a></li>
+<li><a href="../city-event-feed-scraper/">Find local events in any city</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

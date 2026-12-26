@@ -1,56 +1,104 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>GitHub Emerging Repositories Radar — TroveVault Apify Actor</title>
-  <meta name="description" content="Find and prioritize public GitHub repositories using topic fit, adoption, activity, maintenance, license, and momentum signals." />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/github-emerging-repositories-radar/" />
-  <meta property="og:title" content="GitHub Emerging Repositories Radar" />
-  <meta property="og:description" content="Find and prioritize public GitHub repositories using topic fit, adoption, activity, maintenance, license, and momentum signals." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/github-emerging-repositories-radar/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"GitHub Emerging Repositories Radar","applicationCategory":"Sales Ops & Revenue Intelligence","operatingSystem":"Cloud / Apify","description":"Find and prioritize public GitHub repositories using topic fit, adoption, activity, maintenance, license, and momentum signals.","url":"https://apify.com/trovevault/github-emerging-repositories-radar?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=github-emerging-repositories-radar","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Find fast-growing GitHub repositories | TroveVault</title>
+<meta name="description" content="Find and prioritize public GitHub repositories using topic fit, adoption, activity, maintenance, license, and momentum signals." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/github-emerging-repositories-radar/" />
+<meta property="og:title" content="Find fast-growing GitHub repositories" />
+<meta property="og:description" content="Find and prioritize public GitHub repositories using topic fit, adoption, activity, maintenance, license, and momentum signals." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/github-emerging-repositories-radar/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"GitHub Emerging Repositories Radar","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Find and prioritize public GitHub repositories using topic fit, adoption, activity, maintenance, license, and momentum signals.","url":"https://trovevault.github.io/hub/actors/github-emerging-repositories-radar/","sameAs":"https://apify.com/trovevault/github-emerging-repositories-radar","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"GitHub Emerging Repositories Radar","item":"https://trovevault.github.io/hub/actors/github-emerging-repositories-radar/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Sales Ops &amp; Revenue Intelligence</div>
-  <div class="card">
-    <div>
-      <span class="badge">sales-revops</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>GitHub Emerging Repositories Radar</h1>
-    <p>Find and prioritize public GitHub repositories using topic fit, adoption, activity, maintenance, license, and momentum signals.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/github-emerging-repositories-radar</code></p>
-    <a class="cta" href="https://apify.com/trovevault/github-emerging-repositories-radar?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=github-emerging-repositories-radar" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-github-emerging-repositories-radar": {
-      "url": "https://mcp.apify.com/?actors=trovevault/github-emerging-repositories-radar"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~github-emerging-repositories-radar/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Sales Ops &amp; Revenue Intelligence</nav>
+<main>
+<section class="card">
+<h1>Find fast-growing GitHub repositories</h1>
+<p>Find and prioritize public GitHub repositories using topic fit, adoption, activity, maintenance, license, and momentum signals.</p>
+<p>GitHub Emerging Repositories Radar runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/github-emerging-repositories-radar?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=github-emerging-repositories-radar" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Choose an open source tool</h3>
+<p>You’re starting a new project. Every blog post picks a different one. Try the top two this afternoon.</p>
+<h3>Choose a first language</h3>
+<p>You’re learning to code. Everyone tells you something else. Pick one, and build something.</p>
+<h3>Avoid license trouble later</h3>
+<p>You lead a small dev team. Nobody checks until the contract. Shortlist tools your lawyer accepts.</p>
+<h3>Replace a tool nobody updates</h3>
+<p>You maintain an old system. You find out when it breaks. Move to a project that’s alive.</p>
+<h3>Find a topic for next week</h3>
+<p>You write a tech newsletter. You see the same news as everyone. Write about what people build.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>What are the most starred browser automation projects on GitHub?</li>
+<li>Which programming language is most used for browser automation?</li>
+<li>Which licenses do browser automation projects use?</li>
+<li>Which browser automation projects are still maintained?</li>
+<li>Which topics do browser automation projects list on GitHub?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Repository</td><td><code>repository</code></td></tr>
+<tr><td>Stars</td><td><code>stars</code></td></tr>
+<tr><td>Forks</td><td><code>forks</code></td></tr>
+<tr><td>Language</td><td><code>language</code></td></tr>
+<tr><td>License</td><td><code>license</code></td></tr>
+<tr><td>Status</td><td><code>maintenanceStatus</code></td></tr>
+<tr><td>Last activity</td><td><code>lastActivity</code></td></tr>
+<tr><td>Description</td><td><code>description</code></td></tr>
+<tr><td>Created</td><td><code>createdAt</code></td></tr>
+<tr><td>Fit score</td><td><code>opportunityScore</code></td></tr>
+<tr><td>Adoption</td><td><code>adoptionTier</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>See which big projects are on the move <span class="muted">(every week)</span></li>
+<li>Discover Python projects every week <span class="muted">(every week)</span></li>
+<li>Find projects with an MIT license <span class="muted">(every week)</span></li>
+<li>Keep a list of well-kept projects <span class="muted">(every week)</span></li>
+<li>Hear about projects for AI agents <span class="muted">(every week)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+<li>Repo: $1.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~github-emerging-repositories-radar/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -60,48 +108,40 @@
   &quot;timeWindow&quot;: &quot;weekly&quot;,
   &quot;maxResults&quot;: 10
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>query</code> <span class="badge">required</span></td>
-        <td>string</td>
-        <td>Searches repository names, descriptions, and README-relevant metadata. Examples: browser automation, ecommerce scraping, LLM evaluation, privacy analytics.</td>
-      </tr>
-<tr>
-        <td><code>language</code></td>
-        <td>string</td>
-        <td>Limits results to one primary programming language. Examples: JavaScript, Python, Go, and Rust. If omitted, repositories in any language are eligible.</td>
-      </tr>
-<tr>
-        <td><code>businessGoal</code></td>
-        <td>string</td>
-        <td>Changes each repository&#39;s recommended action: integrate, partner, sponsor, or monitor. Default: integrate.</td>
-      </tr>
-<tr>
-        <td><code>timeWindow</code></td>
-        <td>string</td>
-        <td>Period used for the internal GitHub Trending signal. Use daily for fresh signals, weekly for a balanced scan, monthly for broader trends, or yearly for durable projects. Default: weekly.</td>
-      </tr>
-<tr>
-        <td><code>createdAfter</code></td>
-        <td>string</td>
-        <td>Keeps repositories created on or after an ISO 8601 date such as 2025-01-01. If omitted, no creation-date filter is applied.</td>
-      </tr>
-<tr>
-        <td><code>maxResults</code></td>
-        <td>integer</td>
-        <td>Maximum number of ranked repositories to return, from 1 to 100. Use 10 for a quick shortlist or 100 for wider mapping. Default: 25.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>External workflow identifier copied into RUN_SUMMARY for reconciliation. If omitted, no external run identifier is recorded.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>query</code> <span class="badge">required</span></td><td>string</td><td>Searches repository names, descriptions, and README-relevant metadata. Examples: browser automation, ecommerce scraping, LLM evaluation, privacy analytics.</td></tr>
+<tr><td><code>language</code></td><td>string</td><td>Limits results to one primary programming language. Examples: JavaScript, Python, Go, and Rust. If omitted, repositories in any language are eligible.</td></tr>
+<tr><td><code>businessGoal</code></td><td>string</td><td>Changes each repository&#39;s recommended action: integrate, partner, sponsor, or monitor. Default: integrate.</td></tr>
+<tr><td><code>timeWindow</code></td><td>string</td><td>Period used for the internal GitHub Trending signal. Use daily for fresh signals, weekly for a balanced scan, monthly for broader trends, or yearly for durable projects. Default: weekly.</td></tr>
+<tr><td><code>createdAfter</code></td><td>string</td><td>Keeps repositories created on or after an ISO 8601 date such as 2025-01-01. If omitted, no creation-date filter is applied.</td></tr>
+<tr><td><code>maxResults</code></td><td>integer</td><td>Maximum number of ranked repositories to return, from 1 to 100. Use 10 for a quick shortlist or 100 for wider mapping. Default: 25.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/github-emerging-repositories-radar</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/sales-revops/github-emerging-repositories-radar" rel="noopener">Find fast-growing GitHub repositories with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/sales-revops/github-emerging-repositories-radar" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/github-emerging-repositories-radar" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../global-corporate-ownership-resolver/">Look up company ownership and beneficial owners</a></li>
+<li><a href="../job-posting-age-anomaly-detector/">Find old and reposted job ads</a></li>
+<li><a href="../luma-attendee-profile-exporter/">Export Luma event attendees</a></li>
+<li><a href="../rumble-creator-video-signal-monitor/">Track Rumble creators and videos</a></li>
+<li><a href="../sanctions-pep-kyb-screener/">Screen companies and people for sanctions and PEPs</a></li>
+<li><a href="../unified-ats-job-board-aggregator/">Collect jobs from Greenhouse, Lever, Ashby, and Workable</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

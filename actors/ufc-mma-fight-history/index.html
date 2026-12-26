@@ -1,56 +1,114 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>UFC &amp; MMA Fight History: Fighter Records &amp; Results — TroveVault Apify Actor</title>
-  <meta name="description" content="Get the fight history of any UFC or MMA fighter: date, event, opponent, weight class, result, method, round and time. Built for AI agents, bettors and analysts." />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/ufc-mma-fight-history/" />
-  <meta property="og:title" content="UFC &amp; MMA Fight History: Fighter Records &amp; Results" />
-  <meta property="og:description" content="Get the fight history of any UFC or MMA fighter: date, event, opponent, weight class, result, method, round and time. Built for AI agents, bettors and analysts." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/ufc-mma-fight-history/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"UFC & MMA Fight History: Fighter Records & Results","applicationCategory":"Agent-to-Agent & MCP Infrastructure","operatingSystem":"Cloud / Apify","description":"Get the fight history of any UFC or MMA fighter: date, event, opponent, weight class, result, method, round and time. Built for AI agents, bettors and analysts.","url":"https://apify.com/trovevault/ufc-mma-fight-history?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=ufc-mma-fight-history","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Get UFC and MMA fight records by fighter | TroveVault</title>
+<meta name="description" content="Get the fight history of any UFC or MMA fighter: date, event, opponent, weight class, result, method, round and time." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/ufc-mma-fight-history/" />
+<meta property="og:title" content="Get UFC and MMA fight records by fighter" />
+<meta property="og:description" content="Get the fight history of any UFC or MMA fighter: date, event, opponent, weight class, result, method, round and time." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/ufc-mma-fight-history/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"UFC & MMA Fight History: Fighter Records & Results","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Get the fight history of any UFC or MMA fighter: date, event, opponent, weight class, result, method, round and time. Built for AI agents, bettors and analysts.","url":"https://trovevault.github.io/hub/actors/ufc-mma-fight-history/","sameAs":"https://apify.com/trovevault/ufc-mma-fight-history","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"UFC & MMA Fight History: Fighter Records & Results","item":"https://trovevault.github.io/hub/actors/ufc-mma-fight-history/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Agent-to-Agent &amp; MCP Infrastructure</div>
-  <div class="card">
-    <div>
-      <span class="badge">agent-infra</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>UFC &amp; MMA Fight History: Fighter Records &amp; Results</h1>
-    <p>Get the fight history of any UFC or MMA fighter: date, event, opponent, weight class, result, method, round and time. Built for AI agents, bettors and analysts.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/ufc-mma-fight-history</code></p>
-    <a class="cta" href="https://apify.com/trovevault/ufc-mma-fight-history?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=ufc-mma-fight-history" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-ufc-mma-fight-history": {
-      "url": "https://mcp.apify.com/?actors=trovevault/ufc-mma-fight-history"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~ufc-mma-fight-history/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Agent-to-Agent &amp; MCP Infrastructure</nav>
+<main>
+<section class="card">
+<h1>Get UFC and MMA fight records by fighter</h1>
+<p>Get the fight history of any UFC or MMA fighter: date, event, opponent, weight class, result, method, round and time. Built for AI agents, bettors and analysts.</p>
+<p>UFC &amp; MMA Fight History: Fighter Records &amp; Results runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/ufc-mma-fight-history?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=ufc-mma-fight-history" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Explain how a fighter wins</h3>
+<p>You write previews for fight fans. Records only show wins and losses. Describe the style with numbers.</p>
+<h3>Tell guests when to be on the couch</h3>
+<p>You host fight nights at home. People arrive late and miss the end. Start the snacks earlier.</p>
+<h3>Choose a fighter to study in class</h3>
+<p>You run a boxing and MMA gym. Opinions, and not much evidence. Build the class around one style.</p>
+<h3>Choose what to drill this month</h3>
+<p>You teach Brazilian jiu-jitsu. Students ask what works in real fights. Drill the one that shows up most.</p>
+<h3>Pick the city for a UFC weekend</h3>
+<p>You plan trips for sports fans. Fight cards are announced late. Build the trip around the arena.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>How do these six UFC fighters usually win?</li>
+<li>When these UFC fights end early, which round is it?</li>
+<li>Who has the most knockout wins among these UFC fighters?</li>
+<li>Which submissions show up most in these fighters’ records?</li>
+<li>In which arenas have these UFC stars fought the most?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Fighter</td><td><code>entityName</code></td></tr>
+<tr><td>Opponent</td><td><code>opponent</code></td></tr>
+<tr><td>Result</td><td><code>result</code></td></tr>
+<tr><td>Method</td><td><code>method</code></td></tr>
+<tr><td>Detail</td><td><code>methodDetail</code></td></tr>
+<tr><td>Round</td><td><code>round</code></td></tr>
+<tr><td>Time</td><td><code>time</code></td></tr>
+<tr><td>Event</td><td><code>event</code></td></tr>
+<tr><td>Rounds planned</td><td><code>scheduledRounds</code></td></tr>
+<tr><td>Weight class</td><td><code>weightClass</code></td></tr>
+<tr><td>Venue</td><td><code>venue</code></td></tr>
+<tr><td>Query</td><td><code>query</code></td></tr>
+<tr><td>Sport</td><td><code>sport</code></td></tr>
+<tr><td>Entity type</td><td><code>entityType</code></td></tr>
+<tr><td>ESPN entity ID</td><td><code>entityId</code></td></tr>
+<tr><td>Date</td><td><code>date</code></td></tr>
+<tr><td>Organization</td><td><code>organization</code></td></tr>
+<tr><td>ESPN event ID</td><td><code>eventId</code></td></tr>
+<tr><td>ESPN opponent ID</td><td><code>opponentId</code></td></tr>
+<tr><td>Retrieved at</td><td><code>scrapedAt</code></td></tr>
+<tr><td>Workflow run ID</td><td><code>runId</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Look up every submission in a fighter’s record <span class="muted">(every month)</span></li>
+<li>List the fights that ended in round one <span class="muted">(every month)</span></li>
+<li>Look up the knockouts in a fighter’s record <span class="muted">(every month)</span></li>
+<li>Look up every rear naked choke <span class="muted">(every month)</span></li>
+<li>List the fights held at T-Mobile Arena <span class="muted">(every month)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Fight: $1.00 per 1,000</li>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~ufc-mma-fight-history/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -59,33 +117,36 @@
   ],
   &quot;maxItems&quot;: 10
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>fighters</code></td>
-        <td>array</td>
-        <td>UFC or MMA fighters by name, ESPN fighter URL or ESPN id. Format: one name per line. Examples: Jon Jones, Islam Makhachev, Alex Pereira, Valentina Shevchenko.</td>
-      </tr>
-<tr>
-        <td><code>maxItems</code></td>
-        <td>integer</td>
-        <td>How many of the most recent fights to return for each name, newest first. Example: 10 for recent form, 82 for a full NBA regular season. Each fight is one dataset row.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>Existing Apify dataset to append the same rows to, in addition to this run&#39;s default dataset. Useful when several runs feed one dataset.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Your own workflow identifier, copied into every output row as runId. Example: weekly-report-2026-10-12.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>fighters</code></td><td>array</td><td>UFC or MMA fighters by name, ESPN fighter URL or ESPN id. Format: one name per line. Examples: Jon Jones, Islam Makhachev, Alex Pereira, Valentina Shevchenko.</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>How many of the most recent fights to return for each name, newest first. Example: 10 for recent form, 82 for a full NBA regular season. Each fight is one dataset row.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/ufc-mma-fight-history</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/agent-infra/ufc-mma-fight-history" rel="noopener">Get UFC and MMA fight records by fighter with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/agent-infra/ufc-mma-fight-history" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/ufc-mma-fight-history" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../f1-race-history/">Get Formula 1 race results by driver or team</a></li>
+<li><a href="../golf-tournament-history/">Get golf results from PGA, LPGA, DP World, and LIV</a></li>
+<li><a href="../motogp-race-history/">Get MotoGP race and sprint results by rider</a></li>
+<li><a href="../soccer-match-history/">Get soccer match history by player or team</a></li>
+<li><a href="../tennis-match-history/">Get ATP and WTA tennis match history by player</a></li>
+<li><a href="../domain-history-checker/">Check domain history and age in bulk</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

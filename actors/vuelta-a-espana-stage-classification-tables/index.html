@@ -1,103 +1,141 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Vuelta a Espana Stage &amp; Classification Tables — TroveVault Apify Actor</title>
-  <meta name="description" content="Returns Vuelta a Espana stage results and stage-by-stage GC, points, mountains, young rider, and team standings." />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/vuelta-a-espana-stage-classification-tables/" />
-  <meta property="og:title" content="Vuelta a Espana Stage &amp; Classification Tables" />
-  <meta property="og:description" content="Returns Vuelta a Espana stage results and stage-by-stage GC, points, mountains, young rider, and team standings." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/vuelta-a-espana-stage-classification-tables/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vuelta a Espana Stage & Classification Tables","applicationCategory":"Data Validation & Stateless ETL","operatingSystem":"Cloud / Apify","description":"Returns Vuelta a Espana stage results and stage-by-stage GC, points, mountains, young rider, and team standings.","url":"https://apify.com/trovevault/vuelta-a-espana-stage-classification-tables?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=vuelta-a-espana-stage-classification-tables","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Get Vuelta a España stage results and standings | TroveVault</title>
+<meta name="description" content="Returns Vuelta a Espana stage results and stage-by-stage GC, points, mountains, young rider, and team standings." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/vuelta-a-espana-stage-classification-tables/" />
+<meta property="og:title" content="Get Vuelta a España stage results and standings" />
+<meta property="og:description" content="Returns Vuelta a Espana stage results and stage-by-stage GC, points, mountains, young rider, and team standings." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/vuelta-a-espana-stage-classification-tables/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vuelta a Espana Stage & Classification Tables","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Returns Vuelta a Espana stage results and stage-by-stage GC, points, mountains, young rider, and team standings.","url":"https://trovevault.github.io/hub/actors/vuelta-a-espana-stage-classification-tables/","sameAs":"https://apify.com/trovevault/vuelta-a-espana-stage-classification-tables","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Vuelta a Espana Stage & Classification Tables","item":"https://trovevault.github.io/hub/actors/vuelta-a-espana-stage-classification-tables/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Data Validation &amp; Stateless ETL</div>
-  <div class="card">
-    <div>
-      <span class="badge">data-etl</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Vuelta a Espana Stage &amp; Classification Tables</h1>
-    <p>Returns Vuelta a Espana stage results and stage-by-stage GC, points, mountains, young rider, and team standings.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/vuelta-a-espana-stage-classification-tables</code></p>
-    <a class="cta" href="https://apify.com/trovevault/vuelta-a-espana-stage-classification-tables?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=vuelta-a-espana-stage-classification-tables" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-vuelta-a-espana-stage-classification-tables": {
-      "url": "https://mcp.apify.com/?actors=trovevault/vuelta-a-espana-stage-classification-tables"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~vuelta-a-espana-stage-classification-tables/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Data Validation &amp; Stateless ETL</nav>
+<main>
+<section class="card">
+<h1>Get Vuelta a España stage results and standings</h1>
+<p>Returns Vuelta a Espana stage results and stage-by-stage GC, points, mountains, young rider, and team standings.</p>
+<p>Vuelta a Espana Stage &amp; Classification Tables runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/vuelta-a-espana-stage-classification-tables?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=vuelta-a-espana-stage-classification-tables" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Look back at a race with a twist</h3>
+<p>You host a cycling podcast. You remember the end, not the middle. Go through the race stage by stage.</p>
+<h3>Sell a week in the mountains</h3>
+<p>You plan cycling trips in Spain. Every brochure looks the same. Tell the story of a close contest.</p>
+<h3>Choose who to paint next</h3>
+<p>You paint portraits of cyclists. Winners already have many portraits. Paint the one who’s always there.</p>
+<h3>Give a talk about steady work</h3>
+<p>You manage a sales team. Success stories are only about winners. Use a team that stayed near the top.</p>
+<h3>Find young riders before prices go up</h3>
+<p>You trade cycling cards. Everyone collects the big winners. Look at who led the young riders.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Who led the 2024 Vuelta after the most stages?</li>
+<li>Who led the climbers at the 2024 Vuelta after stage 20?</li>
+<li>Who had the most top-five stage finishes at the 2024 Vuelta?</li>
+<li>Which team had the most riders in the overall top five in 2024?</li>
+<li>Who led the young riders at the 2024 Vuelta?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>After stage</td><td><code>stageNumber</code></td></tr>
+<tr><td>Place</td><td><code>rank</code></td></tr>
+<tr><td>Rider</td><td><code>riderName</code></td></tr>
+<tr><td>Team</td><td><code>teamName</code></td></tr>
+<tr><td>Total time</td><td><code>time</code></td></tr>
+<tr><td>Behind</td><td><code>timeBehind</code></td></tr>
+<tr><td>Classification</td><td><code>classificationType</code></td></tr>
+<tr><td>Points</td><td><code>points</code></td></tr>
+<tr><td>Country</td><td><code>riderNationality</code></td></tr>
+<tr><td>Route</td><td><code>stageName</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>List the red jersey standings by stage <span class="muted">(every month)</span></li>
+<li>Look up the results of Spanish riders <span class="muted">(every month)</span></li>
+<li>Look up one rider through a whole Vuelta <span class="muted">(every month)</span></li>
+<li>Look up one team at the Vuelta <span class="muted">(every month)</span></li>
+<li>List the young rider standings by stage <span class="muted">(every month)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+<li>Result: $1.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~vuelta-a-espana-stage-classification-tables/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
   &quot;year&quot;: 2024
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>year</code> <span class="badge">required</span></td>
-        <td>integer</td>
-        <td>Vuelta a Espana edition to return. The archive covers 1935, 1936, 1941, 1942, 1945 to 1948, 1950, and 1955 to 2025. Any other year returns no rows and a message with the available years. Recent editions have the most complete tables.</td>
-      </tr>
-<tr>
-        <td><code>stage</code></td>
-        <td>string</td>
-        <td>Use all for every stage of the edition, or enter a stage number such as 1, 12, or 21. Stage-specific classification rows represent standings after that stage.</td>
-      </tr>
-<tr>
-        <td><code>classifications</code></td>
-        <td>array</td>
-        <td>Result tables to return. Stage gives the stage result. General, points, mountains, young rider, and team give the standing after each selected stage. Older editions do not have every table. Tables that are missing or known to be wrong are listed in the run summary.</td>
-      </tr>
-<tr>
-        <td><code>maxRank</code></td>
-        <td>integer</td>
-        <td>Highest rank returned for each selected table. Use 1 for winners/leaders, 10 to 25 for compact analysis, or a higher value for fuller tables.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>Optional existing Apify dataset ID. When provided, the actor writes the same rows to the default dataset and appends them to this dataset for pipeline workflows.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Optional workflow identifier copied to output rows so scheduled runs or external systems can group exports.</td>
-      </tr>
-<tr>
-        <td><code>proxyConfiguration</code></td>
-        <td>object</td>
-        <td>Not used. The Actor reads a bundled archive and makes no requests to other websites. The field is kept so that saved inputs keep working.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>year</code> <span class="badge">required</span></td><td>integer</td><td>Vuelta a Espana edition to return. The archive covers 1935, 1936, 1941, 1942, 1945 to 1948, 1950, and 1955 to 2025. Any other year returns no rows and a message with the available years. Recent editions have the most complete tables.</td></tr>
+<tr><td><code>stage</code></td><td>string</td><td>Use all for every stage of the edition, or enter a stage number such as 1, 12, or 21. Stage-specific classification rows represent standings after that stage.</td></tr>
+<tr><td><code>classifications</code></td><td>array</td><td>Result tables to return. Stage gives the stage result. General, points, mountains, young rider, and team give the standing after each selected stage. Older editions do not have every table.</td></tr>
+<tr><td><code>maxRank</code></td><td>integer</td><td>Highest rank returned for each selected table. Use 1 for winners/leaders, 10 to 25 for compact analysis, or a higher value for fuller tables.</td></tr>
+<tr><td><code>proxyConfiguration</code></td><td>object</td><td>Not used. The Actor reads a bundled archive and makes no requests to other websites. The field is kept so that saved inputs keep working.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/vuelta-a-espana-stage-classification-tables</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/data-etl/vuelta-a-espana-stage-classification-tables" rel="noopener">Get Vuelta a España stage results and standings with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/data-etl/vuelta-a-espana-stage-classification-tables" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/vuelta-a-espana-stage-classification-tables" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../giro-ditalia-stage-classification-tables/">Get Giro d&#39;Italia stage results and standings</a></li>
+<li><a href="../tour-de-france-stage-classification-tables/">Get Tour de France stage results and standings</a></li>
+<li><a href="../world-cup-results-tables/">Get World Cup results and tables</a></li>
+<li><a href="../champions-league-results-tables/">Get Champions League results and tables</a></li>
+<li><a href="../club-world-cup-results-tables/">Get Club World Cup results and tables</a></li>
+<li><a href="../copa-america-results-tables/">Get Copa America results and tables</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

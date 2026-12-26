@@ -1,56 +1,104 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Rightmove Property Discovery Scraper — TroveVault Apify Actor</title>
-  <meta name="description" content="Discover public Rightmove property listings by location, sale or rent, and property type. Extract prices, descriptions, areas, rooms, images, agents, and URLs." />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/rightmove-property-discovery-scraper/" />
-  <meta property="og:title" content="Rightmove Property Discovery Scraper" />
-  <meta property="og:description" content="Discover public Rightmove property listings by location, sale or rent, and property type. Extract prices, descriptions, areas, rooms, images, agents, and URLs." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/rightmove-property-discovery-scraper/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Rightmove Property Discovery Scraper","applicationCategory":"Specialized Scrapers & Market Intelligence","operatingSystem":"Cloud / Apify","description":"Discover public Rightmove property listings by location, sale or rent, and property type. Extract prices, descriptions, areas, rooms, images, agents, and URLs.","url":"https://apify.com/trovevault/rightmove-property-discovery-scraper?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=rightmove-property-discovery-scraper","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Scrape Rightmove property listings | TroveVault</title>
+<meta name="description" content="Discover public Rightmove property listings by location, sale or rent, and property type." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/rightmove-property-discovery-scraper/" />
+<meta property="og:title" content="Scrape Rightmove property listings" />
+<meta property="og:description" content="Discover public Rightmove property listings by location, sale or rent, and property type." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/rightmove-property-discovery-scraper/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Rightmove Property Discovery Scraper","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Discover public Rightmove property listings by location, sale or rent, and property type. Extract prices, descriptions, areas, rooms, images, agents, and URLs.","url":"https://trovevault.github.io/hub/actors/rightmove-property-discovery-scraper/","sameAs":"https://apify.com/trovevault/rightmove-property-discovery-scraper","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Rightmove Property Discovery Scraper","item":"https://trovevault.github.io/hub/actors/rightmove-property-discovery-scraper/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Specialized Scrapers &amp; Market Intelligence</div>
-  <div class="card">
-    <div>
-      <span class="badge">scrapers-intelligence</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Rightmove Property Discovery Scraper</h1>
-    <p>Discover public Rightmove property listings by location, sale or rent, and property type. Extract prices, descriptions, areas, rooms, images, agents, and URLs.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/rightmove-property-discovery-scraper</code></p>
-    <a class="cta" href="https://apify.com/trovevault/rightmove-property-discovery-scraper?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=rightmove-property-discovery-scraper" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-rightmove-property-discovery-scraper": {
-      "url": "https://mcp.apify.com/?actors=trovevault/rightmove-property-discovery-scraper"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~rightmove-property-discovery-scraper/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Specialized Scrapers &amp; Market Intelligence</nav>
+<main>
+<section class="card">
+<h1>Scrape Rightmove property listings</h1>
+<p>Discover public Rightmove property listings by location, sale or rent, and property type. Extract prices, descriptions, areas, rooms, images, agents, and URLs.</p>
+<p>Rightmove Property Discovery Scraper runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/rightmove-property-discovery-scraper?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=rightmove-property-discovery-scraper" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Work out your share of the rent</h3>
+<p>You’re looking for a flatshare. Big flats look too expensive. Pick the size that suits the group.</p>
+<h3>Be the first to call</h3>
+<p>You missed three flats this month. Good flats go before lunch. Check the right ones first.</p>
+<h3>Avoid the 8 a.m. bathroom line</h3>
+<p>You’re sharing with a colleague. You can’t tell if it’s worth it. Decide together.</p>
+<h3>Stock the right furniture</h3>
+<p>You’re furnishing rental flats. You don’t know which sizes to plan for. Order for the common sizes.</p>
+<h3>Downsize without surprises</h3>
+<p>You’re moving out of a big house. Many ads leave out the size. Ask about size before you visit.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>What’s the median rent in Manchester, by bedrooms?</li>
+<li>How many Manchester flats are new, or have a reduced rent?</li>
+<li>Compare Manchester rents for one and two bathrooms.</li>
+<li>What sizes of flats are for rent in Manchester?</li>
+<li>How big are rental flats in Manchester?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Monthly rent</td><td><code>price</code></td></tr>
+<tr><td>Bedrooms</td><td><code>bedrooms</code></td></tr>
+<tr><td>Bathrooms</td><td><code>bathrooms</code></td></tr>
+<tr><td>Type</td><td><code>propertyType</code></td></tr>
+<tr><td>Status</td><td><code>listedAtText</code></td></tr>
+<tr><td>Country</td><td><code>country</code></td></tr>
+<tr><td>Listed for</td><td><code>operation</code></td></tr>
+<tr><td>Area</td><td><code>areaM2</code></td></tr>
+<tr><td>Rent per m²</td><td><code>pricePerM2</code></td></tr>
+<tr><td>Title</td><td><code>title</code></td></tr>
+<tr><td>URL</td><td><code>url</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Get Manchester flats under your budget <span class="muted">(every day)</span></li>
+<li>Get flats with a reduced rent in Manchester <span class="muted">(every day)</span></li>
+<li>Get flats with two bathrooms <span class="muted">(every day)</span></li>
+<li>Get one-bedroom flats in Manchester <span class="muted">(every day)</span></li>
+<li>Get flats that list a larger floor area <span class="muted">(every week)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+<li>Listing: $1.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~rightmove-property-discovery-scraper/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -58,43 +106,38 @@
   &quot;operation&quot;: &quot;sale&quot;,
   &quot;propertyType&quot;: &quot;apartment&quot;
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>location</code> <span class="badge">required</span></td>
-        <td>string</td>
-        <td>Major UK city to search. Examples: London, Manchester, Birmingham, Leeds, Liverpool, Bristol, Edinburgh, Glasgow. Default: London. City-level searches are more stable than broad regions.</td>
-      </tr>
-<tr>
-        <td><code>operation</code> <span class="badge">required</span></td>
-        <td>string</td>
-        <td>Choose the listing operation to discover. Use sale for properties offered for purchase or rent for rental listings. Default: sale.</td>
-      </tr>
-<tr>
-        <td><code>propertyType</code> <span class="badge">required</span></td>
-        <td>string</td>
-        <td>Choose the property category to discover. Options: any, apartment, house, land, commercial. Default: apartment. Use any for the broadest listing set supported by Rightmove.</td>
-      </tr>
-<tr>
-        <td><code>maxItems</code></td>
-        <td>integer</td>
-        <td>Maximum number of property listings to save, from 1 to 1000. Default: 3. Use small values for quick checks and higher values for broader city-level market discovery.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>Optional existing Apify dataset ID to append each saved listing to, in addition to this run&#39;s default dataset. Leave empty to write only to the default dataset. Use this when chaining multiple discovery actors into one shared dataset.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Optional external or Apify run ID copied into each output row and RUN_SUMMARY. Leave empty to omit run tracing. Use this to connect listings back to a parent workflow run.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>location</code> <span class="badge">required</span></td><td>string</td><td>Major UK city to search. Examples: London, Manchester, Birmingham, Leeds, Liverpool, Bristol, Edinburgh, Glasgow. Default: London. City-level searches are more stable than broad regions.</td></tr>
+<tr><td><code>operation</code> <span class="badge">required</span></td><td>string</td><td>Choose the listing operation to discover. Use sale for properties offered for purchase or rent for rental listings. Default: sale.</td></tr>
+<tr><td><code>propertyType</code> <span class="badge">required</span></td><td>string</td><td>Choose the property category to discover. Options: any, apartment, house, land, commercial. Default: apartment. Use any for the broadest listing set supported by Rightmove.</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>Maximum number of property listings to save, from 1 to 1000. Default: 3. Use small values for quick checks and higher values for broader city-level market discovery.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/rightmove-property-discovery-scraper</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/scrapers-intelligence/rightmove-property-discovery-scraper" rel="noopener">Scrape Rightmove property listings with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/scrapers-intelligence/rightmove-property-discovery-scraper" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/rightmove-property-discovery-scraper" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../royal-lepage-property-discovery-scraper/">Scrape Royal LePage property listings in Canada</a></li>
+<li><a href="../casa-sapo-property-discovery-scraper/">Scrape CASA SAPO property listings in Portugal</a></li>
+<li><a href="../finn-eiendom-property-discovery-scraper/">Scrape FINN.no property listings in Norway</a></li>
+<li><a href="../imovirtual-property-discovery-scraper/">Scrape Imovirtual property listings in Portugal</a></li>
+<li><a href="../redfin-property-discovery-scraper/">Scrape Redfin property listings</a></li>
+<li><a href="../century21-portugal-property-scraper/">Scrape Century 21 Portugal property listings</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

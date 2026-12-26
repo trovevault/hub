@@ -1,56 +1,101 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>US Federal Contracts Scraper — TroveVault Apify Actor</title>
-  <meta name="description" content="Search US federal contract awards by keyword, agency, recipient, NAICS code, and date. Export award values, recipients, agencies, and performance details." />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/federal-contracts-scraper/" />
-  <meta property="og:title" content="US Federal Contracts Scraper" />
-  <meta property="og:description" content="Search US federal contract awards by keyword, agency, recipient, NAICS code, and date. Export award values, recipients, agencies, and performance details." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/federal-contracts-scraper/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"US Federal Contracts Scraper","applicationCategory":"Specialized Scrapers & Market Intelligence","operatingSystem":"Cloud / Apify","description":"Search US federal contract awards by keyword, agency, recipient, NAICS code, and date. Export award values, recipients, agencies, and performance details.","url":"https://apify.com/trovevault/federal-contracts-scraper?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=federal-contracts-scraper","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Find US federal contract awards by agency or keyword | TroveVault</title>
+<meta name="description" content="Search US federal contract awards by keyword, agency, recipient, NAICS code, and date. Export award values, recipients, agencies, and performance details." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/federal-contracts-scraper/" />
+<meta property="og:title" content="Find US federal contract awards by agency or keyword" />
+<meta property="og:description" content="Search US federal contract awards by keyword, agency, recipient, NAICS code, and date. Export award values, recipients, agencies, and performance details." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/federal-contracts-scraper/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"US Federal Contracts Scraper","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Search US federal contract awards by keyword, agency, recipient, NAICS code, and date. Export award values, recipients, agencies, and performance details.","url":"https://trovevault.github.io/hub/actors/federal-contracts-scraper/","sameAs":"https://apify.com/trovevault/federal-contracts-scraper","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"US Federal Contracts Scraper","item":"https://trovevault.github.io/hub/actors/federal-contracts-scraper/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Specialized Scrapers &amp; Market Intelligence</div>
-  <div class="card">
-    <div>
-      <span class="badge">scrapers-intelligence</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>US Federal Contracts Scraper</h1>
-    <p>Search US federal contract awards by keyword, agency, recipient, NAICS code, and date. Export award values, recipients, agencies, and performance details.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/federal-contracts-scraper</code></p>
-    <a class="cta" href="https://apify.com/trovevault/federal-contracts-scraper?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=federal-contracts-scraper" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-federal-contracts-scraper": {
-      "url": "https://mcp.apify.com/?actors=trovevault/federal-contracts-scraper"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~federal-contracts-scraper/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Specialized Scrapers &amp; Market Intelligence</nav>
+<main>
+<section class="card">
+<h1>Find US federal contract awards by agency or keyword</h1>
+<p>Search US federal contract awards by keyword, agency, recipient, NAICS code, and date. Export award values, recipients, agencies, and performance details.</p>
+<p>US Federal Contracts Scraper runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/federal-contracts-scraper?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=federal-contracts-scraper" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Find companies with new contracts</h3>
+<p>You sell parts to drone makers. You guess who’s growing. Offer parts to the winners.</p>
+<h3>Be close to the work</h3>
+<p>You choose where to open an office. Big headlines don’t tell you where. Visit the top two states.</p>
+<h3>Find a buyer outside the military</h3>
+<p>You run a small drone startup. The big agency gets all the attention. Meet the smaller buyers.</p>
+<h3>Find partners who win often</h3>
+<p>You want to work as a subcontractor. You can’t bid on your own yet. Ask to join their next bid.</p>
+<h3>Learn how agencies really buy</h3>
+<p>You’re new to government sales. The rules fill hundreds of pages. Prepare for the most common type.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Which companies won the most in drone contracts?</li>
+<li>Which states have the most drone contract work?</li>
+<li>Which US agencies buy drones?</li>
+<li>Which companies win drone contracts most often?</li>
+<li>What types of contracts do agencies use for drones?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Company</td><td><code>recipientName</code></td></tr>
+<tr><td>Award amount</td><td><code>awardAmount</code></td></tr>
+<tr><td>Agency</td><td><code>awardingAgency</code></td></tr>
+<tr><td>Starts</td><td><code>startDate</code></td></tr>
+<tr><td>Ends</td><td><code>endDate</code></td></tr>
+<tr><td>Award ID</td><td><code>awardId</code></td></tr>
+<tr><td>State</td><td><code>placeOfPerformanceStateCode</code></td></tr>
+<tr><td>Contract type</td><td><code>contractAwardType</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>List large contracts in your field <span class="muted">(every month)</span></li>
+<li>List the contracts done in your state <span class="muted">(every month)</span></li>
+<li>List awards from one agency <span class="muted">(every month)</span></li>
+<li>Look up a partner’s past awards <span class="muted">(every month)</span></li>
+<li>List purchase orders in your field <span class="muted">(every month)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Contract: $1.00 per 1,000</li>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~federal-contracts-scraper/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -62,73 +107,44 @@
   &quot;newAwardsOnly&quot;: true,
   &quot;maxResults&quot;: 3
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>keywords</code></td>
-        <td>array</td>
-        <td>Optional award-description search terms, such as cybersecurity or laboratory equipment. Up to 10 terms.</td>
-      </tr>
-<tr>
-        <td><code>recipientSearchText</code></td>
-        <td>string</td>
-        <td>Optional recipient company or organization name. USAspending performs a text search across recipient records.</td>
-      </tr>
-<tr>
-        <td><code>naicsCodes</code></td>
-        <td>array</td>
-        <td>Optional NAICS industry codes, for example 541512 for computer systems design. Up to 25 codes.</td>
-      </tr>
-<tr>
-        <td><code>agencies</code></td>
-        <td>array</td>
-        <td>Optional top-tier awarding agency names, such as Department of Veterans Affairs. Up to 25 names.</td>
-      </tr>
-<tr>
-        <td><code>startDate</code> <span class="badge">required</span></td>
-        <td>string</td>
-        <td>Required beginning of the inclusive search period. USAspending search endpoints cover 2007-10-01 onward.</td>
-      </tr>
-<tr>
-        <td><code>endDate</code> <span class="badge">required</span></td>
-        <td>string</td>
-        <td>Required end of the inclusive search period. The range may cover at most 366 days.</td>
-      </tr>
-<tr>
-        <td><code>newAwardsOnly</code></td>
-        <td>boolean</td>
-        <td>When true, use the award base transaction date so results focus on awards first established in the period. This can exclude later modifications to older awards.</td>
-      </tr>
-<tr>
-        <td><code>dateType</code></td>
-        <td>string</td>
-        <td>Date used by USAspending: action date (latest transaction), signed date, last modified date, or new award base transaction date. Usually leave the default.</td>
-      </tr>
-<tr>
-        <td><code>awardTypeCodes</code></td>
-        <td>array</td>
-        <td>Optional USAspending award codes. The default selects procurement contracts; change only when you intentionally need other award types.</td>
-      </tr>
-<tr>
-        <td><code>maxResults</code></td>
-        <td>integer</td>
-        <td>Maximum rows returned in this run. Larger values increase output size and API work.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>Optional Apify dataset ID. Matching rows are appended there and also written to this run&#39;s default dataset.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Optional client or pipeline reference copied to each row, for example govcon-search-2026-09.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>startDate</code> <span class="badge">required</span></td><td>string</td><td>Required beginning of the inclusive search period. USAspending search endpoints cover 2007-10-01 onward.</td></tr>
+<tr><td><code>endDate</code> <span class="badge">required</span></td><td>string</td><td>Required end of the inclusive search period. The range may cover at most 366 days.</td></tr>
+<tr><td><code>keywords</code></td><td>array</td><td>Optional award-description search terms, such as cybersecurity or laboratory equipment. Up to 10 terms.</td></tr>
+<tr><td><code>recipientSearchText</code></td><td>string</td><td>Optional recipient company or organization name. USAspending performs a text search across recipient records.</td></tr>
+<tr><td><code>naicsCodes</code></td><td>array</td><td>Optional NAICS industry codes, for example 541512 for computer systems design. Up to 25 codes.</td></tr>
+<tr><td><code>agencies</code></td><td>array</td><td>Optional top-tier awarding agency names, such as Department of Veterans Affairs. Up to 25 names.</td></tr>
+<tr><td><code>newAwardsOnly</code></td><td>boolean</td><td>When true, use the award base transaction date so results focus on awards first established in the period. This can exclude later modifications to older awards.</td></tr>
+<tr><td><code>dateType</code></td><td>string</td><td>Date used by USAspending: action date (latest transaction), signed date, last modified date, or new award base transaction date. Usually leave the default.</td></tr>
+<tr><td><code>awardTypeCodes</code></td><td>array</td><td>Optional USAspending award codes. The default selects procurement contracts; change only when you intentionally need other award types.</td></tr>
+<tr><td><code>maxResults</code></td><td>integer</td><td>Maximum rows returned in this run. Larger values increase output size and API work.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/federal-contracts-scraper</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/scrapers-intelligence/federal-contracts-scraper" rel="noopener">Find US federal contract awards by agency or keyword with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/scrapers-intelligence/federal-contracts-scraper" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/federal-contracts-scraper" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../finn-eiendom-property-discovery-scraper/">Scrape FINN.no property listings in Norway</a></li>
+<li><a href="../google-ads-transparency-scraper/">Scrape competitor ads from Google Ads Transparency Center</a></li>
+<li><a href="../gumtree-product-scraper/">Scrape Gumtree listings and prices</a></li>
+<li><a href="../idealo-product-scraper/">Scrape idealo product prices</a></li>
+<li><a href="../imovirtual-property-discovery-scraper/">Scrape Imovirtual property listings in Portugal</a></li>
+<li><a href="../instacart-scraper/">Scrape Instacart grocery prices</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

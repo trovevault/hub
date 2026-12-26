@@ -1,56 +1,111 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Conference Events Scout — TroveVault Apify Actor</title>
-  <meta name="description" content="Discovers conferences and returns opportunityScore, icpMatch, recommendedEngagement, audienceFit, dates, locations, and websites. Export data, run via API, sche" />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/conference-events-scout/" />
-  <meta property="og:title" content="Conference Events Scout" />
-  <meta property="og:description" content="Discovers conferences and returns opportunityScore, icpMatch, recommendedEngagement, audienceFit, dates, locations, and websites. Export data, run via API, sche" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/conference-events-scout/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Conference Events Scout","applicationCategory":"Sales Ops & Revenue Intelligence","operatingSystem":"Cloud / Apify","description":"Discovers conferences and returns opportunityScore, icpMatch, recommendedEngagement, audienceFit, dates, locations, and websites. Export data, run via API, schedule runs, or integrate with tools.","url":"https://apify.com/trovevault/conference-events-scout?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=conference-events-scout","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Find industry conferences and events | TroveVault</title>
+<meta name="description" content="Discovers conferences and returns opportunityScore, icpMatch, recommendedEngagement, audienceFit, dates, locations, and websites." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/conference-events-scout/" />
+<meta property="og:title" content="Find industry conferences and events" />
+<meta property="og:description" content="Discovers conferences and returns opportunityScore, icpMatch, recommendedEngagement, audienceFit, dates, locations, and websites." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/conference-events-scout/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Conference Events Scout","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Discovers conferences and returns opportunityScore, icpMatch, recommendedEngagement, audienceFit, dates, locations, and websites. Export data, run via API, schedule runs, or integrate with tools.","url":"https://trovevault.github.io/hub/actors/conference-events-scout/","sameAs":"https://apify.com/trovevault/conference-events-scout","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Conference Events Scout","item":"https://trovevault.github.io/hub/actors/conference-events-scout/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Sales Ops &amp; Revenue Intelligence</div>
-  <div class="card">
-    <div>
-      <span class="badge">sales-revops</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Conference Events Scout</h1>
-    <p>Discovers conferences and returns opportunityScore, icpMatch, recommendedEngagement, audienceFit, dates, locations, and websites. Export data, run via API, schedule runs, or integrate with tools.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/conference-events-scout</code></p>
-    <a class="cta" href="https://apify.com/trovevault/conference-events-scout?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=conference-events-scout" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-conference-events-scout": {
-      "url": "https://mcp.apify.com/?actors=trovevault/conference-events-scout"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~conference-events-scout/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Sales Ops &amp; Revenue Intelligence</nav>
+<main>
+<section class="card">
+<h1>Find industry conferences and events</h1>
+<p>Discovers conferences and returns opportunityScore, icpMatch, recommendedEngagement, audienceFit, dates, locations, and websites. Export data, run via API, schedule runs, or integrate with tools.</p>
+<p>Conference Events Scout runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/conference-events-scout?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=conference-events-scout" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Plan next year’s trade shows</h3>
+<p>You run events for a software company. Event lists are long and out of date. Choose the countries to visit.</p>
+<h3>Meet AI people in person</h3>
+<p>You’re a startup founder. You can only afford one or two trips. Pick a city with more than one event.</p>
+<h3>Shortlist three events</h3>
+<p>You’re the only marketer on the team. Every event says it’s right for you. Research the top three, skip the rest.</p>
+<h3>Find stages that fit your topic</h3>
+<p>You want to speak at events. Calls for speakers close early. Pitch where your topic fits.</p>
+<h3>Find events you can join online</h3>
+<p>You learn from home. The format is hidden in the details. Save the online ones.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Where are the next e-commerce conferences?</li>
+<li>Which cities have the most AI conferences coming up?</li>
+<li>Which e-commerce events fit a web data company best?</li>
+<li>At which e-commerce events should our company try to speak?</li>
+<li>Which upcoming AI conferences can I join online?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Event</td><td><code>name</code></td></tr>
+<tr><td>City</td><td><code>city</code></td></tr>
+<tr><td>Starts</td><td><code>startDate</code></td></tr>
+<tr><td>Ends</td><td><code>endDate</code></td></tr>
+<tr><td>Format</td><td><code>attendanceMode</code></td></tr>
+<tr><td>Fit score</td><td><code>opportunityScore</code></td></tr>
+<tr><td>Suggestion</td><td><code>recommendedEngagement</code></td></tr>
+<tr><td>Topic</td><td><code>category</code></td></tr>
+<tr><td>ICP</td><td><code>icpMatch</code></td></tr>
+<tr><td>Audience Fit</td><td><code>audienceFit</code></td></tr>
+<tr><td>Rationale</td><td><code>engagementRationale</code></td></tr>
+<tr><td>Talk Topics</td><td><code>suggestedTalkTopics</code></td></tr>
+<tr><td>Use Cases</td><td><code>relevantUseCases</code></td></tr>
+<tr><td>Country</td><td><code>country</code></td></tr>
+<tr><td>Region</td><td><code>region</code></td></tr>
+<tr><td>Description</td><td><code>description</code></td></tr>
+<tr><td>Website</td><td><code>websiteUrl</code></td></tr>
+<tr><td>Run ID</td><td><code>runId</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Hear about new e-commerce events in London <span class="muted">(every week)</span></li>
+<li>Get AI events in Las Vegas <span class="muted">(every week)</span></li>
+<li>Get only the events that fit you <span class="muted">(every week)</span></li>
+<li>Find events where you could give a talk <span class="muted">(every week)</span></li>
+<li>Get AI events you can join from home <span class="muted">(every week)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+<li>Event: $2.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~conference-events-scout/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -62,73 +117,44 @@
   &quot;companyDescription&quot;: &quot;A B2B SaaS company selling web data, scraping automation, and AI data workflows to developers, agencies, and e-commerce teams.&quot;,
   &quot;aiProvider&quot;: &quot;none&quot;
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>categories</code> <span class="badge">required</span></td>
-        <td>array</td>
-        <td>One or more conference markets to search. The actor uses maintained public directories for each category, deduplicates events, then ranks them against your company description. Choose focused categories for cleaner recommendations, or several categories when building a broader event pipeline.</td>
-      </tr>
-<tr>
-        <td><code>region</code> <span class="badge">required</span></td>
-        <td>string</td>
-        <td>Geographic region to keep in the final results. The actor filters by detected country, city, and directory region text. Use Worldwide for discovery, or choose Europe, North America, Asia Pacific, Middle East &amp; Africa, or Latin America when your team can only act in specific markets.</td>
-      </tr>
-<tr>
-        <td><code>dateFrom</code></td>
-        <td>string</td>
-        <td>Start of the event date range in YYYY-MM-DD format. Leave blank to use today&#39;s date. The actor keeps conferences that start on or after this date.</td>
-      </tr>
-<tr>
-        <td><code>dateTo</code></td>
-        <td>string</td>
-        <td>End of the event date range in YYYY-MM-DD format. Leave blank to use one year from today. A 6 to 12 month window usually gives enough lead time for speaking submissions, sponsorship planning, and travel decisions.</td>
-      </tr>
-<tr>
-        <td><code>maxResults</code></td>
-        <td>integer</td>
-        <td>Maximum number of ranked conference opportunities to save. Lower values keep runs cheaper and focus on the strongest matches. Use 5 to 20 for review runs, or 50 to 100 when building a larger event database.</td>
-      </tr>
-<tr>
-        <td><code>companyDescription</code></td>
-        <td>string</td>
-        <td>Short description of the company, product, audience, and commercial goal used for AI scoring. Example: A B2B SaaS company selling web data and automation workflows to developers, agencies, and e-commerce teams. Better context produces more useful ICP match scores, engagement recommendations, and talk ideas.</td>
-      </tr>
-<tr>
-        <td><code>aiProvider</code></td>
-        <td>string</td>
-        <td>AI service used for opportunity scoring. The default uses Apify&#39;s OpenRouter integration and does not require your own LLM token on Apify Cloud. Choose another provider only when you want the actor to use your own API key instead.</td>
-      </tr>
-<tr>
-        <td><code>aiApiKey</code></td>
-        <td>string</td>
-        <td>API key for your selected AI provider. Leave blank when using OpenRouter via Apify or No AI scoring. The key is used only for the scoring request, is stored encrypted by Apify, and is never written to the dataset or logs.</td>
-      </tr>
-<tr>
-        <td><code>aiModel</code></td>
-        <td>string</td>
-        <td>Optional model name for AI scoring. Leave blank to use the actor default for the selected provider. Examples: openai/gpt-4o-mini for OpenRouter, gpt-4o-mini for OpenAI, claude-3-5-haiku-latest for Anthropic, or gemini-1.5-flash for Google.</td>
-      </tr>
-<tr>
-        <td><code>aiBaseUrl</code></td>
-        <td>string</td>
-        <td>Base URL for an OpenAI-compatible provider, such as https://api.your-provider.com/v1. Use this only when AI Provider is OpenAI-compatible endpoint. Leave blank for OpenRouter, OpenAI, Anthropic, Google, or No AI scoring.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>ID of an existing Apify dataset to append the same conference opportunity rows to, in addition to the default run dataset. Use this for pipeline chaining or shared dashboards. Leave blank to use only the default run dataset.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Optional run identifier copied to output rows for downstream tracing. Use this when another actor, scheduler, or workflow needs to link these opportunities back to a larger campaign run. Leave blank for standalone runs.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>categories</code> <span class="badge">required</span></td><td>array</td><td>One or more conference markets to search. The actor uses maintained public directories for each category, deduplicates events, then ranks them against your company description.</td></tr>
+<tr><td><code>region</code> <span class="badge">required</span></td><td>string</td><td>Geographic region to keep in the final results. The actor filters by detected country, city, and directory region text. Use Worldwide for discovery, or choose Europe, North America, Asia Pacific, Middle East &amp; Africa, or Latin America when your team can only...</td></tr>
+<tr><td><code>dateFrom</code></td><td>string</td><td>Start of the event date range in YYYY-MM-DD format. Leave blank to use today&#39;s date. The actor keeps conferences that start on or after this date.</td></tr>
+<tr><td><code>dateTo</code></td><td>string</td><td>End of the event date range in YYYY-MM-DD format. Leave blank to use one year from today. A 6 to 12 month window usually gives enough lead time for speaking submissions, sponsorship planning, and travel decisions.</td></tr>
+<tr><td><code>maxResults</code></td><td>integer</td><td>Maximum number of ranked conference opportunities to save. Lower values keep runs cheaper and focus on the strongest matches. Use 5 to 20 for review runs, or 50 to 100 when building a larger event database.</td></tr>
+<tr><td><code>companyDescription</code></td><td>string</td><td>Short description of the company, product, audience, and commercial goal used for AI scoring. Example: A B2B SaaS company selling web data and automation workflows to developers, agencies, and e-commerce teams.</td></tr>
+<tr><td><code>aiProvider</code></td><td>string</td><td>AI service used for opportunity scoring. The default uses Apify&#39;s OpenRouter integration and does not require your own LLM token on Apify Cloud. Choose another provider only when you want the actor to use your own API key instead.</td></tr>
+<tr><td><code>aiApiKey</code></td><td>string</td><td>API key for your selected AI provider. Leave blank when using OpenRouter via Apify or No AI scoring. The key is used only for the scoring request, is stored encrypted by Apify, and is never written to the dataset or logs.</td></tr>
+<tr><td><code>aiModel</code></td><td>string</td><td>Optional model name for AI scoring. Leave blank to use the actor default for the selected provider. Examples: openai/gpt-4o-mini for OpenRouter, gpt-4o-mini for OpenAI, claude-3-5-haiku-latest for Anthropic, or gemini-1.5-flash for Google.</td></tr>
+<tr><td><code>aiBaseUrl</code></td><td>string</td><td>Base URL for an OpenAI-compatible provider, such as https://api.your-provider.com/v1. Use this only when AI Provider is OpenAI-compatible endpoint. Leave blank for OpenRouter, OpenAI, Anthropic, Google, or No AI scoring.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/conference-events-scout</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/sales-revops/conference-events-scout" rel="noopener">Find industry conferences and events with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/sales-revops/conference-events-scout" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/conference-events-scout" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../conference-league-results-tables/">Get UEFA Conference League results and tables</a></li>
+<li><a href="../academic-conference-cfp-monitor/">Track academic conference deadlines and calls for papers</a></li>
+<li><a href="../crm-account-research-agent/">Research CRM accounts before sales calls</a></li>
+<li><a href="../crm-hygiene-deduplication-engine/">Find and merge duplicate CRM contacts</a></li>
+<li><a href="../email-list-hygiene/">Clean and verify an email list</a></li>
+<li><a href="../github-emerging-repositories-radar/">Find fast-growing GitHub repositories</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

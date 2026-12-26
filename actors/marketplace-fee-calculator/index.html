@@ -1,56 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Marketplace Fee &amp; Profit Calculator — TroveVault Apify Actor</title>
-  <meta name="description" content="Calculates Amazon, eBay, and Etsy seller fees, fulfillment costs, net profit, margin, breakeven price, and pricing recommendations for marketplace products." />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/marketplace-fee-calculator/" />
-  <meta property="og:title" content="Marketplace Fee &amp; Profit Calculator" />
-  <meta property="og:description" content="Calculates Amazon, eBay, and Etsy seller fees, fulfillment costs, net profit, margin, breakeven price, and pricing recommendations for marketplace products." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/marketplace-fee-calculator/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Marketplace Fee & Profit Calculator","applicationCategory":"E-Commerce Ops, Catalog & Margin","operatingSystem":"Cloud / Apify","description":"Calculates Amazon, eBay, and Etsy seller fees, fulfillment costs, net profit, margin, breakeven price, and pricing recommendations for marketplace products.","url":"https://apify.com/trovevault/marketplace-fee-calculator?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=marketplace-fee-calculator","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Calculate marketplace fees and seller profit | TroveVault</title>
+<meta name="description" content="Calculates Amazon, eBay, and Etsy seller fees, fulfillment costs, net profit, margin, breakeven price, and pricing recommendations for marketplace..." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/marketplace-fee-calculator/" />
+<meta property="og:title" content="Calculate marketplace fees and seller profit" />
+<meta property="og:description" content="Calculates Amazon, eBay, and Etsy seller fees, fulfillment costs, net profit, margin, breakeven price, and pricing recommendations for marketplace..." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/marketplace-fee-calculator/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Marketplace Fee & Profit Calculator","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Calculates Amazon, eBay, and Etsy seller fees, fulfillment costs, net profit, margin, breakeven price, and pricing recommendations for marketplace products.","url":"https://trovevault.github.io/hub/actors/marketplace-fee-calculator/","sameAs":"https://apify.com/trovevault/marketplace-fee-calculator","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Marketplace Fee & Profit Calculator","item":"https://trovevault.github.io/hub/actors/marketplace-fee-calculator/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / E-Commerce Ops, Catalog &amp; Margin</div>
-  <div class="card">
-    <div>
-      <span class="badge">ecommerce-ops</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Marketplace Fee &amp; Profit Calculator</h1>
-    <p>Calculates Amazon, eBay, and Etsy seller fees, fulfillment costs, net profit, margin, breakeven price, and pricing recommendations for marketplace products.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/marketplace-fee-calculator</code></p>
-    <a class="cta" href="https://apify.com/trovevault/marketplace-fee-calculator?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=marketplace-fee-calculator" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-marketplace-fee-calculator": {
-      "url": "https://mcp.apify.com/?actors=trovevault/marketplace-fee-calculator"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~marketplace-fee-calculator/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / E-Commerce Ops, Catalog &amp; Margin</nav>
+<main>
+<section class="card">
+<h1>Calculate marketplace fees and seller profit</h1>
+<p>Calculates Amazon, eBay, and Etsy seller fees, fulfillment costs, net profit, margin, breakeven price, and pricing recommendations for marketplace products.</p>
+<p>Marketplace Fee &amp; Profit Calculator runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/marketplace-fee-calculator?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=marketplace-fee-calculator" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Choose where to open your shop</h3>
+<p>You make mugs at home. Each marketplace has its own fee page. Start where the numbers work.</p>
+<h3>Decide what to make more of</h3>
+<p>You sell handmade things on Etsy. Bestsellers aren’t always best earners. Make more of the top earners.</p>
+<h3>Decide who packs your orders</h3>
+<p>You pack orders every evening. Boxes take over your living room. Pay for help when it’s worth it.</p>
+<h3>Pick discounts you can afford</h3>
+<p>You’re planning a holiday sale. A round discount can eat your profit. Set a floor for every product.</p>
+<h3>Spot products that need a new price</h3>
+<p>You do the books for a small shop. Costs go up, and prices stay the same. Fix the lowest margin first.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>What are the fees on a $24.99 mug on each marketplace?</li>
+<li>Which of my products makes the most profit on Etsy?</li>
+<li>Should I ship this mug, or let Amazon do it?</li>
+<li>What’s the lowest price I can charge for each product?</li>
+<li>Which of my products has the thinnest margin?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Marketplace</td><td><code>marketplace</code></td></tr>
+<tr><td>Price</td><td><code>salePrice</code></td></tr>
+<tr><td>Selling fee</td><td><code>referralOrFinalValueFee</code></td></tr>
+<tr><td>Total fees</td><td><code>totalEstimatedFees</code></td></tr>
+<tr><td>Profit per sale</td><td><code>estimatedProfit</code></td></tr>
+<tr><td>Product</td><td><code>productName</code></td></tr>
+<tr><td>Product cost</td><td><code>productCost</code></td></tr>
+<tr><td>Shipping cost</td><td><code>shippingCostToSeller</code></td></tr>
+<tr><td>Fulfillment fee</td><td><code>fulfillmentFees</code></td></tr>
+<tr><td>Margin</td><td><code>marginPercent</code></td></tr>
+<tr><td>Lowest price to charge</td><td><code>recommendedMinPrice</code></td></tr>
+<tr><td>Break-even price</td><td><code>breakEvenPrice</code></td></tr>
+<tr><td>Fees as a share</td><td><code>feeBurdenPercent</code></td></tr>
+<tr><td>SKU</td><td><code>sku</code></td></tr>
+<tr><td>Fulfillment</td><td><code>fulfillmentMethod</code></td></tr>
+<tr><td>Category</td><td><code>category</code></td></tr>
+<tr><td>Shipping Charged</td><td><code>shippingCharged</code></td></tr>
+<tr><td>Buyer Total</td><td><code>buyerPaidTotal</code></td></tr>
+<tr><td>Seller Revenue</td><td><code>sellerGrossRevenue</code></td></tr>
+<tr><td>Fee Basis</td><td><code>feeBasisAmount</code></td></tr>
+<tr><td>Shipping In Fee Basis</td><td><code>feeBasisIncludesShipping</code></td></tr>
+<tr><td>Marketplace Fees</td><td><code>marketplaceFees</code></td></tr>
+<tr><td>Shipping P/L</td><td><code>shippingProfitOrLoss</code></td></tr>
+<tr><td>Status</td><td><code>marginStatus</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Track what each marketplace takes <span class="muted">(every month)</span></li>
+<li>List products that earn over $15 a sale <span class="muted">(every week)</span></li>
+<li>Find products Amazon can ship for you <span class="muted">(every month)</span></li>
+<li>Set a floor price before every sale <span class="muted">(every week)</span></li>
+<li>Get told when a margin gets thin <span class="muted">(every week)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Result: $1.00 per 1,000</li>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~marketplace-fee-calculator/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -77,48 +138,39 @@
     }
   ]
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>country</code> <span class="badge">required</span></td>
-        <td>string</td>
-        <td>Country fee schedule to use. The current version supports US marketplace rules only.</td>
-      </tr>
-<tr>
-        <td><code>marketplaces</code> <span class="badge">required</span></td>
-        <td>array</td>
-        <td>Marketplaces to compare. Select one for a focused estimate or several to compare fee burden and margin side by side.</td>
-      </tr>
-<tr>
-        <td><code>fulfillmentScenario</code> <span class="badge">required</span></td>
-        <td>string</td>
-        <td>Choose seller fulfilled, marketplace fulfilled where supported, or compare both. Amazon supports FBA and seller fulfilled. eBay and Etsy are calculated as seller fulfilled in this version.</td>
-      </tr>
-<tr>
-        <td><code>desiredMarginPercent</code></td>
-        <td>number</td>
-        <td>Target profit margin used to calculate the recommended minimum sale price. Example: use 30 to target 30% margin after marketplace fees, fulfillment, shipping cost, and product cost.</td>
-      </tr>
-<tr>
-        <td><code>products</code> <span class="badge">required</span></td>
-        <td>array</td>
-        <td>Products to estimate. Include price, category, product cost, shipping charged to the buyer, shipping cost paid by the seller, and physical size when comparing Amazon FBA.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>Optional existing Apify dataset ID to append the same fee calculation rows to, in addition to the default run dataset.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Optional identifier copied to output rows for downstream tracing in repricing, sourcing, or catalog workflows.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>country</code> <span class="badge">required</span></td><td>string</td><td>Country fee schedule to use. The current version supports US marketplace rules only.</td></tr>
+<tr><td><code>marketplaces</code> <span class="badge">required</span></td><td>array</td><td>Marketplaces to compare. Select one for a focused estimate or several to compare fee burden and margin side by side.</td></tr>
+<tr><td><code>fulfillmentScenario</code> <span class="badge">required</span></td><td>string</td><td>Choose seller fulfilled, marketplace fulfilled where supported, or compare both. Amazon supports FBA and seller fulfilled. eBay and Etsy are calculated as seller fulfilled in this version.</td></tr>
+<tr><td><code>products</code> <span class="badge">required</span></td><td>array</td><td>Products to estimate. Include price, category, product cost, shipping charged to the buyer, shipping cost paid by the seller, and physical size when comparing Amazon FBA.</td></tr>
+<tr><td><code>desiredMarginPercent</code></td><td>number</td><td>Target profit margin used to calculate the recommended minimum sale price. Example: use 30 to target 30% margin after marketplace fees, fulfillment, shipping cost, and product cost.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/marketplace-fee-calculator</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/ecommerce-ops/marketplace-fee-calculator" rel="noopener">Calculate marketplace fees and seller profit with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/ecommerce-ops/marketplace-fee-calculator" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/marketplace-fee-calculator" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../us-ca-salary-calculator/">Calculate take-home pay in the US and Canada</a></li>
+<li><a href="../influencer-pricing-calculator/">Calculate influencer rates by platform</a></li>
+<li><a href="../olx-marketplace-listings-scraper/">Scrape OLX marketplace listings and prices</a></li>
+<li><a href="../uk-salary-calculator/">Calculate UK take-home pay by region</a></li>
+<li><a href="../eu-salary-calculator/">Calculate net salary in all 27 EU countries</a></li>
+<li><a href="../freelancer-rate-calculator/">Calculate freelance hourly, daily, and retainer rates</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

@@ -1,56 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Luma Attendee Profile Exporter — TroveVault Apify Actor</title>
-  <meta name="description" content="Exports enriched Luma event attendee rows with registration answers, social profile links, company, job title, and follow-up segments." />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/luma-attendee-profile-exporter/" />
-  <meta property="og:title" content="Luma Attendee Profile Exporter" />
-  <meta property="og:description" content="Exports enriched Luma event attendee rows with registration answers, social profile links, company, job title, and follow-up segments." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/luma-attendee-profile-exporter/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Luma Attendee Profile Exporter","applicationCategory":"Sales Ops & Revenue Intelligence","operatingSystem":"Cloud / Apify","description":"Exports enriched Luma event attendee rows with registration answers, social profile links, company, job title, and follow-up segments.","url":"https://apify.com/trovevault/luma-attendee-profile-exporter?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=luma-attendee-profile-exporter","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Export Luma event attendees | TroveVault</title>
+<meta name="description" content="Exports enriched Luma event attendee rows with registration answers, social profile links, company, job title, and follow-up segments." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/luma-attendee-profile-exporter/" />
+<meta property="og:title" content="Export Luma event attendees" />
+<meta property="og:description" content="Exports enriched Luma event attendee rows with registration answers, social profile links, company, job title, and follow-up segments." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/luma-attendee-profile-exporter/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Luma Attendee Profile Exporter","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Exports enriched Luma event attendee rows with registration answers, social profile links, company, job title, and follow-up segments.","url":"https://trovevault.github.io/hub/actors/luma-attendee-profile-exporter/","sameAs":"https://apify.com/trovevault/luma-attendee-profile-exporter","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Luma Attendee Profile Exporter","item":"https://trovevault.github.io/hub/actors/luma-attendee-profile-exporter/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Sales Ops &amp; Revenue Intelligence</div>
-  <div class="card">
-    <div>
-      <span class="badge">sales-revops</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Luma Attendee Profile Exporter</h1>
-    <p>Exports enriched Luma event attendee rows with registration answers, social profile links, company, job title, and follow-up segments.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/luma-attendee-profile-exporter</code></p>
-    <a class="cta" href="https://apify.com/trovevault/luma-attendee-profile-exporter?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=luma-attendee-profile-exporter" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-luma-attendee-profile-exporter": {
-      "url": "https://mcp.apify.com/?actors=trovevault/luma-attendee-profile-exporter"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~luma-attendee-profile-exporter/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Sales Ops &amp; Revenue Intelligence</nav>
+<main>
+<section class="card">
+<h1>Export Luma event attendees</h1>
+<p>Exports enriched Luma event attendee rows with registration answers, social profile links, company, job title, and follow-up segments.</p>
+<p>Luma Attendee Profile Exporter runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/luma-attendee-profile-exporter?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=luma-attendee-profile-exporter" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Event ID</td><td><code>eventId</code></td></tr>
+<tr><td>Row Type</td><td><code>rowType</code></td></tr>
+<tr><td>Setup Message</td><td><code>setupMessage</code></td></tr>
+<tr><td>Guest ID</td><td><code>guestId</code></td></tr>
+<tr><td>User ID</td><td><code>userId</code></td></tr>
+<tr><td>Name</td><td><code>guestName</code></td></tr>
+<tr><td>First Name</td><td><code>firstName</code></td></tr>
+<tr><td>Last Name</td><td><code>lastName</code></td></tr>
+<tr><td>Email</td><td><code>email</code></td></tr>
+<tr><td>Status</td><td><code>approvalStatus</code></td></tr>
+<tr><td>Registered</td><td><code>registeredAt</code></td></tr>
+<tr><td>Invited</td><td><code>invitedAt</code></td></tr>
+<tr><td>Checked In</td><td><code>checkedInAt</code></td></tr>
+<tr><td>Phone</td><td><code>phoneNumber</code></td></tr>
+<tr><td>ETH Address</td><td><code>ethAddress</code></td></tr>
+<tr><td>Company</td><td><code>company</code></td></tr>
+<tr><td>Job Title</td><td><code>jobTitle</code></td></tr>
+<tr><td>LinkedIn</td><td><code>linkedinUrl</code></td></tr>
+<tr><td>X/Twitter</td><td><code>twitterUrl</code></td></tr>
+<tr><td>Instagram</td><td><code>instagramUrl</code></td></tr>
+<tr><td>GitHub</td><td><code>githubUrl</code></td></tr>
+<tr><td>Telegram</td><td><code>telegramUrl</code></td></tr>
+<tr><td>YouTube</td><td><code>youtubeUrl</code></td></tr>
+<tr><td>Bio / Description</td><td><code>bioOrDescription</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+<li>Lead: $5.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~luma-attendee-profile-exporter/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -59,43 +85,38 @@
   ],
   &quot;maxGuests&quot;: 500
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>lumaApiKey</code></td>
-        <td>string</td>
-        <td>Your Luma API key for a calendar or organization that can manage the target event. Luma API access may require a paid Luma plan. If this is empty, the actor returns a setup-required row explaining what to add.</td>
-      </tr>
-<tr>
-        <td><code>eventId</code></td>
-        <td>string</td>
-        <td>The Luma event ID to export. It usually starts with evt-. If this is empty, the actor returns a setup-required row explaining what to add.</td>
-      </tr>
-<tr>
-        <td><code>guestStatuses</code></td>
-        <td>array</td>
-        <td>Select one or more guest statuses to export. Use Approved for the usual attendee follow-up list, or add Pending approval, Waitlist, Invited, or Session when you want a wider event pipeline.</td>
-      </tr>
-<tr>
-        <td><code>maxGuests</code></td>
-        <td>integer</td>
-        <td>Maximum guests to export. Lower this for quick tests; raise it for full event exports.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>ID of an existing Apify dataset to append results into in addition to the default dataset.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Pipeline run identifier to copy into each output row when chaining this actor with other workflows.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>lumaApiKey</code></td><td>string</td><td>Your Luma API key for a calendar or organization that can manage the target event. Luma API access may require a paid Luma plan. If this is empty, the actor returns a setup-required row explaining what to add.</td></tr>
+<tr><td><code>eventId</code></td><td>string</td><td>The Luma event ID to export. It usually starts with evt-. If this is empty, the actor returns a setup-required row explaining what to add.</td></tr>
+<tr><td><code>guestStatuses</code></td><td>array</td><td>Select one or more guest statuses to export. Use Approved for the usual attendee follow-up list, or add Pending approval, Waitlist, Invited, or Session when you want a wider event pipeline.</td></tr>
+<tr><td><code>maxGuests</code></td><td>integer</td><td>Maximum guests to export. Lower this for quick tests; raise it for full event exports.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/luma-attendee-profile-exporter</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/sales-revops/luma-attendee-profile-exporter" rel="noopener">Export Luma event attendees with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/sales-revops/luma-attendee-profile-exporter" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/luma-attendee-profile-exporter" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../rumble-creator-video-signal-monitor/">Track Rumble creators and videos</a></li>
+<li><a href="../sanctions-pep-kyb-screener/">Screen companies and people for sanctions and PEPs</a></li>
+<li><a href="../unified-ats-job-board-aggregator/">Collect jobs from Greenhouse, Lever, Ashby, and Workable</a></li>
+<li><a href="../waterfall-b2b-lead-enricher/">Enrich B2B leads from several data sources</a></li>
+<li><a href="../ai-serp-intent-extractor---search-intent-classifier/">Classify search intent from Google results</a></li>
+<li><a href="../airline-reliability-complaint-benchmark/">Compare US airlines by delays, cancellations, and complaints</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

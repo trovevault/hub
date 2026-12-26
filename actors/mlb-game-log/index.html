@@ -1,56 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MLB Game Log: Player &amp; Team Match History — TroveVault Apify Actor</title>
-  <meta name="description" content="Get MLB game logs for any baseball player or team: date, opponent, home or away, result, score and per-game stats for hitters and pitchers. Built for AI agents," />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/mlb-game-log/" />
-  <meta property="og:title" content="MLB Game Log: Player &amp; Team Match History" />
-  <meta property="og:description" content="Get MLB game logs for any baseball player or team: date, opponent, home or away, result, score and per-game stats for hitters and pitchers. Built for AI agents," />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/mlb-game-log/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MLB Game Log: Player & Team Match History","applicationCategory":"Agent-to-Agent & MCP Infrastructure","operatingSystem":"Cloud / Apify","description":"Get MLB game logs for any baseball player or team: date, opponent, home or away, result, score and per-game stats for hitters and pitchers. Built for AI agents, bettors and analysts.","url":"https://apify.com/trovevault/mlb-game-log?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=mlb-game-log","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Get MLB game logs by player or team | TroveVault</title>
+<meta name="description" content="Get MLB game logs for any baseball player or team: date, opponent, home or away, result, score and per-game stats for hitters and pitchers." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/mlb-game-log/" />
+<meta property="og:title" content="Get MLB game logs by player or team" />
+<meta property="og:description" content="Get MLB game logs for any baseball player or team: date, opponent, home or away, result, score and per-game stats for hitters and pitchers." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/mlb-game-log/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MLB Game Log: Player & Team Match History","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Get MLB game logs for any baseball player or team: date, opponent, home or away, result, score and per-game stats for hitters and pitchers. Built for AI agents, bettors and analysts.","url":"https://trovevault.github.io/hub/actors/mlb-game-log/","sameAs":"https://apify.com/trovevault/mlb-game-log","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"MLB Game Log: Player & Team Match History","item":"https://trovevault.github.io/hub/actors/mlb-game-log/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Agent-to-Agent &amp; MCP Infrastructure</div>
-  <div class="card">
-    <div>
-      <span class="badge">agent-infra</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>MLB Game Log: Player &amp; Team Match History</h1>
-    <p>Get MLB game logs for any baseball player or team: date, opponent, home or away, result, score and per-game stats for hitters and pitchers. Built for AI agents, bettors and analysts.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/mlb-game-log</code></p>
-    <a class="cta" href="https://apify.com/trovevault/mlb-game-log?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=mlb-game-log" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-mlb-game-log": {
-      "url": "https://mcp.apify.com/?actors=trovevault/mlb-game-log"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~mlb-game-log/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Agent-to-Agent &amp; MCP Infrastructure</nav>
+<main>
+<section class="card">
+<h1>Get MLB game logs by player or team</h1>
+<p>Get MLB game logs for any baseball player or team: date, opponent, home or away, result, score and per-game stats for hitters and pitchers. Built for AI agents, bettors and analysts.</p>
+<p>MLB Game Log: Player &amp; Team Match History runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/mlb-game-log?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=mlb-game-log" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Find a steady hitter</h3>
+<p>You play fantasy baseball. Home runs get all the attention. Draft for hits, not for headlines.</p>
+<h3>Plan an episode on power hitters</h3>
+<p>You run a baseball podcast. Season totals hide who finished strong. Open with the last 20 games.</p>
+<h3>Teach kids to wait for a good pitch</h3>
+<p>You coach Little League. Kids only want to talk about home runs. Show them a star who waits.</p>
+<h3>Tell the story behind each item</h3>
+<p>You sell signed baseballs. Every listing needs a good detail. Add the game to the listing.</p>
+<h3>Know what kind of game to expect</h3>
+<p>You run a food stand by a ballpark. You only hear about the big wins. Stock up with a clue, not a guess.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Which of these six hitters has the most hits in 20 games?</li>
+<li>How many home runs did each of these stars hit in 20 games?</li>
+<li>Which of these MLB stars draws the most walks?</li>
+<li>What’s the best recent game by each of these hitters?</li>
+<li>How many runs do these six MLB teams score per game?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Player</td><td><code>entityName</code></td></tr>
+<tr><td>Hits</td><td><code>stats.hits</code></td></tr>
+<tr><td>At-bats</td><td><code>stats.atBats</code></td></tr>
+<tr><td>Home runs</td><td><code>stats.homeRuns</code></td></tr>
+<tr><td>Runs batted in</td><td><code>stats.RBIs</code></td></tr>
+<tr><td>Walks</td><td><code>stats.walks</code></td></tr>
+<tr><td>Opponent</td><td><code>opponent</code></td></tr>
+<tr><td>Score</td><td><code>score</code></td></tr>
+<tr><td>Home or away</td><td><code>homeAway</code></td></tr>
+<tr><td>On-base rate</td><td><code>stats.onBasePct</code></td></tr>
+<tr><td>Result</td><td><code>result</code></td></tr>
+<tr><td>Runs</td><td><code>stats.runs</code></td></tr>
+<tr><td>Doubles</td><td><code>stats.doubles</code></td></tr>
+<tr><td>Runs scored</td><td><code>teamScore</code></td></tr>
+<tr><td>Runs allowed</td><td><code>opponentScore</code></td></tr>
+<tr><td>Part of season</td><td><code>seasonType</code></td></tr>
+<tr><td>Query</td><td><code>query</code></td></tr>
+<tr><td>Sport</td><td><code>sport</code></td></tr>
+<tr><td>Entity type</td><td><code>entityType</code></td></tr>
+<tr><td>ESPN player or team ID</td><td><code>entityId</code></td></tr>
+<tr><td>Team</td><td><code>team</code></td></tr>
+<tr><td>Date</td><td><code>date</code></td></tr>
+<tr><td>Competition</td><td><code>competition</code></td></tr>
+<tr><td>Season</td><td><code>season</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>List the games with three hits or more <span class="muted">(every week)</span></li>
+<li>Get every home run game by your players <span class="muted">(every day)</span></li>
+<li>List the games with two walks or more <span class="muted">(every week)</span></li>
+<li>Get the games with three runs batted in or more <span class="muted">(every week)</span></li>
+<li>Get the games where a team scores eight or more <span class="muted">(every day)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Game: $1.00 per 1,000</li>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~mlb-game-log/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -59,43 +120,38 @@
   ],
   &quot;maxItems&quot;: 10
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>players</code></td>
-        <td>array</td>
-        <td>MLB players by name, ESPN player URL or ESPN id. Format: one name per line. Examples: Shohei Ohtani, Aaron Judge, Paul Skenes, Juan Soto.</td>
-      </tr>
-<tr>
-        <td><code>teams</code></td>
-        <td>array</td>
-        <td>MLB teams by name, ESPN team URL or ESPN id, for team results without player stats. Format: one team per line. Examples: New York Yankees, Los Angeles Dodgers, Atlanta Braves, Houston Astros.</td>
-      </tr>
-<tr>
-        <td><code>maxItems</code></td>
-        <td>integer</td>
-        <td>How many of the most recent games to return for each name, newest first. Example: 10 for recent form, 162 for a full regular season. Each game is one dataset row.</td>
-      </tr>
-<tr>
-        <td><code>season</code></td>
-        <td>string</td>
-        <td>Season to read, as its year. Example: 2025. Leave empty to get the most recent games, going back across seasons until maxItems is reached.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>Existing Apify dataset to append the same rows to, in addition to this run&#39;s default dataset. Useful when several runs feed one dataset.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Your own workflow identifier, copied into every output row as runId. Example: weekly-report-2026-10-12.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>players</code></td><td>array</td><td>MLB players by name, ESPN player URL or ESPN id. Format: one name per line. Examples: Shohei Ohtani, Aaron Judge, Paul Skenes, Juan Soto.</td></tr>
+<tr><td><code>teams</code></td><td>array</td><td>MLB teams by name, ESPN team URL or ESPN id, for team results without player stats. Format: one team per line. Examples: New York Yankees, Los Angeles Dodgers, Atlanta Braves, Houston Astros.</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>How many of the most recent games to return for each name, newest first. Example: 10 for recent form, 162 for a full regular season. Each game is one dataset row.</td></tr>
+<tr><td><code>season</code></td><td>string</td><td>Season to read, as its year. Example: 2025. Leave empty to get the most recent games, going back across seasons until maxItems is reached.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/mlb-game-log</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/agent-infra/mlb-game-log" rel="noopener">Get MLB game logs by player or team with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/agent-infra/mlb-game-log" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/mlb-game-log" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../nba-game-log/">Get NBA game logs by player or team</a></li>
+<li><a href="../nfl-game-log/">Get NFL game logs by player or team</a></li>
+<li><a href="../nhl-game-log/">Get NHL game logs by player or team</a></li>
+<li><a href="../steam-game-price-tracker/">Track Steam game prices and discounts</a></li>
+<li><a href="../motogp-race-history/">Get MotoGP race and sprint results by rider</a></li>
+<li><a href="../multi-llm-geo-citation-monitor/">Track brand mentions in ChatGPT and other AI answers</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

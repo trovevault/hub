@@ -1,56 +1,106 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>US &amp; Canada Salary Calculator - State &amp; Provincial Net Pay — TroveVault Apify Actor</title>
-  <meta name="description" content="Calculate your net take-home pay in the United States or Canada. Includes federal income tax, state/provincial tax for all 50 US states and all Canadian provinc" />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/us-ca-salary-calculator/" />
-  <meta property="og:title" content="US &amp; Canada Salary Calculator - State &amp; Provincial Net Pay" />
-  <meta property="og:description" content="Calculate your net take-home pay in the United States or Canada. Includes federal income tax, state/provincial tax for all 50 US states and all Canadian provinc" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/us-ca-salary-calculator/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"US & Canada Salary Calculator - State & Provincial Net Pay","applicationCategory":"E-Commerce Ops, Catalog & Margin","operatingSystem":"Cloud / Apify","description":"Calculate your net take-home pay in the United States or Canada. Includes federal income tax, state/provincial tax for all 50 US states and all Canadian provinces, FICA (Social Security & Medicare), CPP/QPP, EI/QPIP, and self-employment tax. Based on 2026 IRS and CRA rates.","url":"https://apify.com/trovevault/us-ca-salary-calculator?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=us-ca-salary-calculator","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Calculate take-home pay in the US and Canada | TroveVault</title>
+<meta name="description" content="Calculate your net take-home pay in the United States or Canada. Includes federal income tax, state/provincial tax for all 50 US states and all Canadian..." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/us-ca-salary-calculator/" />
+<meta property="og:title" content="Calculate take-home pay in the US and Canada" />
+<meta property="og:description" content="Calculate your net take-home pay in the United States or Canada. Includes federal income tax, state/provincial tax for all 50 US states and all Canadian..." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/us-ca-salary-calculator/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"US & Canada Salary Calculator - State & Provincial Net Pay","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Calculate your net take-home pay in the United States or Canada. Includes federal income tax, state/provincial tax for all 50 US states and all Canadian provinces, FICA (Social Security & Medicare), CPP/QPP, EI/QPIP, and self-employment tax. Based on 2026 IRS and CRA rates.","url":"https://trovevault.github.io/hub/actors/us-ca-salary-calculator/","sameAs":"https://apify.com/trovevault/us-ca-salary-calculator","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"US & Canada Salary Calculator - State & Provincial Net Pay","item":"https://trovevault.github.io/hub/actors/us-ca-salary-calculator/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / E-Commerce Ops, Catalog &amp; Margin</div>
-  <div class="card">
-    <div>
-      <span class="badge">ecommerce-ops</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>US &amp; Canada Salary Calculator - State &amp; Provincial Net Pay</h1>
-    <p>Calculate your net take-home pay in the United States or Canada. Includes federal income tax, state/provincial tax for all 50 US states and all Canadian provinces, FICA (Social Security &amp; Medicare), CPP/QPP, EI/QPIP, and self-employment tax. Based on 2026 IRS and CRA rates.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/us-ca-salary-calculator</code></p>
-    <a class="cta" href="https://apify.com/trovevault/us-ca-salary-calculator?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=us-ca-salary-calculator" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-us-ca-salary-calculator": {
-      "url": "https://mcp.apify.com/?actors=trovevault/us-ca-salary-calculator"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~us-ca-salary-calculator/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / E-Commerce Ops, Catalog &amp; Margin</nav>
+<main>
+<section class="card">
+<h1>Calculate take-home pay in the US and Canada</h1>
+<p>Calculate your net take-home pay in the United States or Canada. Includes federal income tax, state/provincial tax for all 50 US states and all Canadian provinces, FICA (Social Security &amp; Medicare), CPP/QPP, EI/QPIP, and self-employment tax. Based on 2026 IRS and CRA rates.</p>
+<p>US &amp; Canada Salary Calculator - State &amp; Provincial Net Pay runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/us-ca-salary-calculator?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=us-ca-salary-calculator" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Turn each salary into monthly pay</h3>
+<p>You’re comparing jobs in Texas. Job ads show pay before taxes. Compare offers by monthly pay.</p>
+<h3>Understand your first paycheck</h3>
+<p>You just moved to the US. Four lines you’ve never seen before. Know what every line is for.</p>
+<h3>See what filing jointly changes</h3>
+<p>You’re planning a wedding. Tax tables are long and dry. Bring the numbers to your tax pro.</p>
+<h3>Know the tax before you quit</h3>
+<p>You want to go freelance. Nobody takes it out of your pay. Set the right amount aside.</p>
+<h3>Explain a raise in real terms</h3>
+<p>You plan pay for a growing team. People mix up brackets and real rates. Talk about the rate they’ll pay.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>What do these salaries pay per month in Texas?</li>
+<li>Break down a $70,000 salary in Texas.</li>
+<li>How does filing status change federal tax on $100,000?</li>
+<li>Would I pay more tax if I were self-employed?</li>
+<li>What share of each salary goes to taxes in Texas?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>State</td><td><code>state</code></td></tr>
+<tr><td>Gross per year</td><td><code>grossAnnual</code></td></tr>
+<tr><td>Net per month</td><td><code>netMonthly</code></td></tr>
+<tr><td>Total tax</td><td><code>totalTax</code></td></tr>
+<tr><td>Effective rate</td><td><code>effectiveRate</code></td></tr>
+<tr><td>Net per year</td><td><code>netAnnual</code></td></tr>
+<tr><td>Federal income tax</td><td><code>federalIncomeTax</code></td></tr>
+<tr><td>Social Security</td><td><code>socialSecurity</code></td></tr>
+<tr><td>Medicare</td><td><code>medicare</code></td></tr>
+<tr><td>Standard deduction</td><td><code>standardDeduction</code></td></tr>
+<tr><td>Filing status</td><td><code>filingStatus</code></td></tr>
+<tr><td>Self-employment tax</td><td><code>selfEmploymentTax</code></td></tr>
+<tr><td>Top federal bracket</td><td><code>marginalFederalRate</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Filter job ads by monthly take-home pay <span class="muted">(every month)</span></li>
+<li>Send a pay breakdown with every offer <span class="muted">(every month)</span></li>
+<li>Compare filing options before tax season <span class="muted">(every month)</span></li>
+<li>Set aside tax for self-employed income <span class="muted">(every month)</span></li>
+<li>See which salaries keep a rate under 20% <span class="muted">(every month)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Wage: $2.00 per 1,000</li>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~us-ca-salary-calculator/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -58,58 +108,41 @@
   &quot;grossIncome&quot;: 70000,
   &quot;state&quot;: &quot;TX&quot;
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>country</code> <span class="badge">required</span></td>
-        <td>string</td>
-        <td>United States (USD) or Canada (CAD).</td>
-      </tr>
-<tr>
-        <td><code>grossIncome</code> <span class="badge">required</span></td>
-        <td>integer</td>
-        <td>Annual gross salary in USD (US) or CAD (Canada).</td>
-      </tr>
-<tr>
-        <td><code>state</code></td>
-        <td>string</td>
-        <td>Two-letter US state code (US only). Examples: CA, NY, TX, FL, WA.</td>
-      </tr>
-<tr>
-        <td><code>province</code></td>
-        <td>string</td>
-        <td>Two-letter Canadian province code (Canada only). Examples: ON, BC, AB, QC.</td>
-      </tr>
-<tr>
-        <td><code>filingStatus</code></td>
-        <td>string</td>
-        <td>Tax filing status. Affects US federal brackets and standard deduction.</td>
-      </tr>
-<tr>
-        <td><code>employmentType</code></td>
-        <td>string</td>
-        <td>Employed (W-2/T4) or self-employed. Self-employed pay both sides of payroll tax.</td>
-      </tr>
-<tr>
-        <td><code>compareAll</code></td>
-        <td>boolean</td>
-        <td>If true, calculate for all 50 US states (or all Canadian provinces) and return a sorted comparison. Ignores the state/province field.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>ID of an existing Apify dataset to push results into in addition to the default dataset. Useful for combining results from multiple runs or integrating with downstream actors.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>ID of a previous actor run to associate this run with. Used for chaining actors in multi-step pipelines.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>country</code> <span class="badge">required</span></td><td>string</td><td>United States (USD) or Canada (CAD).</td></tr>
+<tr><td><code>grossIncome</code> <span class="badge">required</span></td><td>integer</td><td>Annual gross salary in USD (US) or CAD (Canada).</td></tr>
+<tr><td><code>state</code></td><td>string</td><td>Two-letter US state code (US only). Examples: CA, NY, TX, FL, WA.</td></tr>
+<tr><td><code>province</code></td><td>string</td><td>Two-letter Canadian province code (Canada only). Examples: ON, BC, AB, QC.</td></tr>
+<tr><td><code>filingStatus</code></td><td>string</td><td>Tax filing status. Affects US federal brackets and standard deduction.</td></tr>
+<tr><td><code>employmentType</code></td><td>string</td><td>Employed (W-2/T4) or self-employed. Self-employed pay both sides of payroll tax.</td></tr>
+<tr><td><code>compareAll</code></td><td>boolean</td><td>If true, calculate for all 50 US states (or all Canadian provinces) and return a sorted comparison. Ignores the state/province field.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/us-ca-salary-calculator</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/ecommerce-ops/us-ca-salary-calculator" rel="noopener">Calculate take-home pay in the US and Canada with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/ecommerce-ops/us-ca-salary-calculator" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/us-ca-salary-calculator" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../eu-salary-calculator/">Calculate net salary in all 27 EU countries</a></li>
+<li><a href="../uk-salary-calculator/">Calculate UK take-home pay by region</a></li>
+<li><a href="../influencer-pricing-calculator/">Calculate influencer rates by platform</a></li>
+<li><a href="../marketplace-fee-calculator/">Calculate marketplace fees and seller profit</a></li>
+<li><a href="../freelancer-rate-calculator/">Calculate freelance hourly, daily, and retainer rates</a></li>
+<li><a href="../us-ev-charger-area-monitor/">Find EV charging stations in any US area</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

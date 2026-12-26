@@ -1,56 +1,106 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Portugal Supermarket Prices Scraper — TroveVault Apify Actor</title>
-  <meta name="description" content="Scrape current product and promotional prices from Continente, Auchan, and Pingo Doce in one normalized dataset." />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/portugal-supermarket-prices/" />
-  <meta property="og:title" content="Portugal Supermarket Prices Scraper" />
-  <meta property="og:description" content="Scrape current product and promotional prices from Continente, Auchan, and Pingo Doce in one normalized dataset." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/portugal-supermarket-prices/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Portugal Supermarket Prices Scraper","applicationCategory":"E-Commerce Ops, Catalog & Margin","operatingSystem":"Cloud / Apify","description":"Scrape current product and promotional prices from Continente, Auchan, and Pingo Doce in one normalized dataset.","url":"https://apify.com/trovevault/portugal-supermarket-prices?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=portugal-supermarket-prices","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Compare supermarket prices in Portugal | TroveVault</title>
+<meta name="description" content="Scrape current product and promotional prices from Continente, Auchan, and Pingo Doce in one normalized dataset." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/portugal-supermarket-prices/" />
+<meta property="og:title" content="Compare supermarket prices in Portugal" />
+<meta property="og:description" content="Scrape current product and promotional prices from Continente, Auchan, and Pingo Doce in one normalized dataset." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/portugal-supermarket-prices/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Portugal Supermarket Prices Scraper","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Scrape current product and promotional prices from Continente, Auchan, and Pingo Doce in one normalized dataset.","url":"https://trovevault.github.io/hub/actors/portugal-supermarket-prices/","sameAs":"https://apify.com/trovevault/portugal-supermarket-prices","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Portugal Supermarket Prices Scraper","item":"https://trovevault.github.io/hub/actors/portugal-supermarket-prices/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / E-Commerce Ops, Catalog &amp; Margin</div>
-  <div class="card">
-    <div>
-      <span class="badge">ecommerce-ops</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Portugal Supermarket Prices Scraper</h1>
-    <p>Scrape current product and promotional prices from Continente, Auchan, and Pingo Doce in one normalized dataset.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/portugal-supermarket-prices</code></p>
-    <a class="cta" href="https://apify.com/trovevault/portugal-supermarket-prices?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=portugal-supermarket-prices" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-portugal-supermarket-prices": {
-      "url": "https://mcp.apify.com/?actors=trovevault/portugal-supermarket-prices"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~portugal-supermarket-prices/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / E-Commerce Ops, Catalog &amp; Margin</nav>
+<main>
+<section class="card">
+<h1>Compare supermarket prices in Portugal</h1>
+<p>Scrape current product and promotional prices from Continente, Auchan, and Pingo Doce in one normalized dataset.</p>
+<p>Portugal Supermarket Prices Scraper runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/portugal-supermarket-prices?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=portugal-supermarket-prices" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Know the price at home first</h3>
+<p>You export Portuguese food. Every store has its own website. Set your export price.</p>
+<h3>Buy olive oil on promotion</h3>
+<p>You run a small restaurant. You can’t check three sites every day. Know where to shop this week.</p>
+<h3>Fill the cart for less</h3>
+<p>You shop for a family of five. The best price is never where you are. Write the list by store.</p>
+<h3>Report on promotions with data</h3>
+<p>You write a newsletter on food prices. You used to photograph shelves. Publish this week’s count.</p>
+<h3>Plan your grocery budget</h3>
+<p>You’re moving to Portugal. Cost of living sites use averages. Build a budget from real prices.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>What does a 75 cl bottle of olive oil cost in Portugal?</li>
+<li>Which supermarket has the most olive oil on promotion?</li>
+<li>Where’s the cheapest 75 cl bottle of olive oil?</li>
+<li>Which basics are on promotion in Portuguese supermarkets?</li>
+<li>What do milk, coffee, rice and olive oil cost in Portugal?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Store</td><td><code>supermarket</code></td></tr>
+<tr><td>Product</td><td><code>productName</code></td></tr>
+<tr><td>Price</td><td><code>price</code></td></tr>
+<tr><td>Size</td><td><code>packageSize</code></td></tr>
+<tr><td>Price per unit</td><td><code>unitPrice</code></td></tr>
+<tr><td>Brand</td><td><code>brand</code></td></tr>
+<tr><td>Promo price</td><td><code>discountPrice</code></td></tr>
+<tr><td>Category</td><td><code>category</code></td></tr>
+<tr><td>Currency</td><td><code>currency</code></td></tr>
+<tr><td>Product ID</td><td><code>productId</code></td></tr>
+<tr><td>Product</td><td><code>url</code></td></tr>
+<tr><td>Image</td><td><code>imageUrl</code></td></tr>
+<tr><td>Run ID</td><td><code>runId</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Get olive oil prices from three stores <span class="muted">(every week)</span></li>
+<li>Get promotions from three stores, daily <span class="muted">(every day)</span></li>
+<li>Follow the 75 cl bottles in three stores <span class="muted">(every week)</span></li>
+<li>Get one supermarket’s prices every week <span class="muted">(every week)</span></li>
+<li>List groceries under two euros <span class="muted">(every week)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+<li>Product: $1.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~portugal-supermarket-prices/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -60,48 +110,39 @@
   &quot;keyword&quot;: &quot;leite&quot;,
   &quot;maxProductsPerSupermarket&quot;: 20
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>supermarkets</code> <span class="badge">required</span></td>
-        <td>array</td>
-        <td>Choose one or more Portuguese supermarket catalogs to scrape in the same run. Options: Continente, Auchan, and Pingo Doce. Default: all three; the Console prefill uses Continente for a faster first test.</td>
-      </tr>
-<tr>
-        <td><code>keyword</code></td>
-        <td>string</td>
-        <td>Search product names and catalog text. Examples: leite, café, arroz, and detergente. If omitted, Brand can still filter results; if both fields are empty, the Actor scrapes the complete selected catalogs.</td>
-      </tr>
-<tr>
-        <td><code>brand</code></td>
-        <td>string</td>
-        <td>Filter the displayed brand using case- and accent-insensitive free text. Examples: Mimosa, Delta, Compal, and Fairy. If omitted, products from every brand matching Keyword are returned.</td>
-      </tr>
-<tr>
-        <td><code>maxProductsPerSupermarket</code></td>
-        <td>integer</td>
-        <td>Maximum products returned from each selected supermarket. The small default keeps tests fast; raise it up to 20000 for deeper catalog runs.</td>
-      </tr>
-<tr>
-        <td><code>proxyConfiguration</code></td>
-        <td>object</td>
-        <td>Configure Apify Proxy only when a retailer repeatedly blocks direct cloud requests. If omitted, the Actor connects directly, which is the recommended and lowest-cost default.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>Enter an existing Apify dataset ID, not a dataset URL, to append a second copy of every product row. If omitted, results are written only to the run&#39;s default dataset.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Add a non-secret workflow, snapshot, campaign, or external job identifier to every output row. Example: weekly-milk-prices. If omitted, runId is not added to product rows.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>supermarkets</code> <span class="badge">required</span></td><td>array</td><td>Choose one or more Portuguese supermarket catalogs to scrape in the same run. Options: Continente, Auchan, and Pingo Doce. Default: all three; the Console prefill uses Continente for a faster first test.</td></tr>
+<tr><td><code>keyword</code></td><td>string</td><td>Search product names and catalog text. Examples: leite, café, arroz, and detergente. If omitted, Brand can still filter results; if both fields are empty, the Actor scrapes the complete selected catalogs.</td></tr>
+<tr><td><code>brand</code></td><td>string</td><td>Filter the displayed brand using case- and accent-insensitive free text. Examples: Mimosa, Delta, Compal, and Fairy. If omitted, products from every brand matching Keyword are returned.</td></tr>
+<tr><td><code>maxProductsPerSupermarket</code></td><td>integer</td><td>Maximum products returned from each selected supermarket. The small default keeps tests fast; raise it up to 20000 for deeper catalog runs.</td></tr>
+<tr><td><code>proxyConfiguration</code></td><td>object</td><td>Configure Apify Proxy only when a retailer repeatedly blocks direct cloud requests. If omitted, the Actor connects directly, which is the recommended and lowest-cost default.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/portugal-supermarket-prices</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/ecommerce-ops/portugal-supermarket-prices" rel="noopener">Compare supermarket prices in Portugal with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/ecommerce-ops/portugal-supermarket-prices" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/portugal-supermarket-prices" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../auchan-portugal-prices/">Scrape Auchan Portugal grocery prices</a></li>
+<li><a href="../continente-portugal-prices/">Scrape Continente Portugal grocery prices</a></li>
+<li><a href="../pingo-doce-portugal-prices/">Scrape Pingo Doce grocery prices in Portugal</a></li>
+<li><a href="../remax-portugal-property-scraper/">Scrape RE/MAX Portugal property listings</a></li>
+<li><a href="../century21-portugal-property-scraper/">Scrape Century 21 Portugal property listings</a></li>
+<li><a href="../era-portugal-property-scraper/">Scrape ERA Portugal property listings</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

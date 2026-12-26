@@ -1,56 +1,108 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Unified ATS Job Board Aggregator — TroveVault Apify Actor</title>
-  <meta name="description" content="Query public JSON job boards across Greenhouse, Lever, Ashby, SmartRecruiters, and Workable and return normalized job listings." />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/unified-ats-job-board-aggregator/" />
-  <meta property="og:title" content="Unified ATS Job Board Aggregator" />
-  <meta property="og:description" content="Query public JSON job boards across Greenhouse, Lever, Ashby, SmartRecruiters, and Workable and return normalized job listings." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/unified-ats-job-board-aggregator/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Unified ATS Job Board Aggregator","applicationCategory":"Sales Ops & Revenue Intelligence","operatingSystem":"Cloud / Apify","description":"Query public JSON job boards across Greenhouse, Lever, Ashby, SmartRecruiters, and Workable and return normalized job listings.","url":"https://apify.com/trovevault/unified-ats-job-board-aggregator?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=unified-ats-job-board-aggregator","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Collect jobs from Greenhouse, Lever, Ashby, and Workable | TroveVault</title>
+<meta name="description" content="Query public JSON job boards across Greenhouse, Lever, Ashby, SmartRecruiters, and Workable and return normalized job listings." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/unified-ats-job-board-aggregator/" />
+<meta property="og:title" content="Collect jobs from Greenhouse, Lever, Ashby, and Workable" />
+<meta property="og:description" content="Query public JSON job boards across Greenhouse, Lever, Ashby, SmartRecruiters, and Workable and return normalized job listings." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/unified-ats-job-board-aggregator/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Unified ATS Job Board Aggregator","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Query public JSON job boards across Greenhouse, Lever, Ashby, SmartRecruiters, and Workable and return normalized job listings.","url":"https://trovevault.github.io/hub/actors/unified-ats-job-board-aggregator/","sameAs":"https://apify.com/trovevault/unified-ats-job-board-aggregator","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Unified ATS Job Board Aggregator","item":"https://trovevault.github.io/hub/actors/unified-ats-job-board-aggregator/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Sales Ops &amp; Revenue Intelligence</div>
-  <div class="card">
-    <div>
-      <span class="badge">sales-revops</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Unified ATS Job Board Aggregator</h1>
-    <p>Query public JSON job boards across Greenhouse, Lever, Ashby, SmartRecruiters, and Workable and return normalized job listings.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/unified-ats-job-board-aggregator</code></p>
-    <a class="cta" href="https://apify.com/trovevault/unified-ats-job-board-aggregator?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=unified-ats-job-board-aggregator" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-unified-ats-job-board-aggregator": {
-      "url": "https://mcp.apify.com/?actors=trovevault/unified-ats-job-board-aggregator"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~unified-ats-job-board-aggregator/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Sales Ops &amp; Revenue Intelligence</nav>
+<main>
+<section class="card">
+<h1>Collect jobs from Greenhouse, Lever, Ashby, and Workable</h1>
+<p>Query public JSON job boards across Greenhouse, Lever, Ashby, SmartRecruiters, and Workable and return normalized job listings.</p>
+<p>Unified ATS Job Board Aggregator runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/unified-ats-job-board-aggregator?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=unified-ats-job-board-aggregator" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>See every opening in one place</h3>
+<p>You’re an engineer looking for a job. Six career pages, six designs. Apply where there are more chances.</p>
+<h3>Work remotely for a tech company</h3>
+<p>You live far from a big city. The details are at the bottom. Apply to remote jobs only.</p>
+<h3>Pick a city with more openings</h3>
+<p>You’re moving abroad for work. Each company writes places its own way. Start with the top places.</p>
+<h3>Ask for the right salary</h3>
+<p>You have a job interview soon. You don’t want to say a number first. Prepare your number with real ads.</p>
+<h3>List jobs from many companies</h3>
+<p>You run a small job site. Every hiring system has its own format. Fill the site from one feed.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Which of these companies has the most engineering jobs open?</li>
+<li>How many of these engineer jobs are remote?</li>
+<li>Which cities have the most engineer jobs at these companies?</li>
+<li>Which of these engineer jobs list the pay, and how much is it?</li>
+<li>Which hiring systems do these companies use?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Job</td><td><code>title</code></td></tr>
+<tr><td>Company</td><td><code>companySlug</code></td></tr>
+<tr><td>Location</td><td><code>location</code></td></tr>
+<tr><td>Posted</td><td><code>publishedAt</code></td></tr>
+<tr><td>Job system</td><td><code>atsPlatform</code></td></tr>
+<tr><td>Job ID</td><td><code>jobId</code></td></tr>
+<tr><td>Work mode</td><td><code>workMode</code></td></tr>
+<tr><td>Pay from</td><td><code>salaryMin</code></td></tr>
+<tr><td>Pay up to</td><td><code>salaryMax</code></td></tr>
+<tr><td>Currency</td><td><code>salaryCurrency</code></td></tr>
+<tr><td>Department</td><td><code>department</code></td></tr>
+<tr><td>Employment Type</td><td><code>employmentType</code></td></tr>
+<tr><td>Apply URL</td><td><code>applyUrl</code></td></tr>
+<tr><td>Retrieved At</td><td><code>retrievedAt</code></td></tr>
+<tr><td>Run ID</td><td><code>runId</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Hear about AI engineer jobs <span class="muted">(every day)</span></li>
+<li>Get new remote jobs every morning <span class="muted">(every day)</span></li>
+<li>Get jobs in London <span class="muted">(every day)</span></li>
+<li>Watch jobs with a high salary range <span class="muted">(every day)</span></li>
+<li>Spot openings for engineering managers <span class="muted">(every day)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Normalized Job Listing: $1.00 per 1,000</li>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~unified-ats-job-board-aggregator/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -62,58 +114,41 @@
     &quot;auto&quot;
   ]
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>companySlugs</code></td>
-        <td>array</td>
-        <td>List of company board slugs to query (for example: stripe, openai, figma).</td>
-      </tr>
-<tr>
-        <td><code>atsPlatforms</code></td>
-        <td>array</td>
-        <td>ATS platforms to query. Use &#39;auto&#39; to probe Greenhouse, Lever, and Ashby in parallel first, then SmartRecruiters and Workable if none match.</td>
-      </tr>
-<tr>
-        <td><code>keywordFilter</code></td>
-        <td>string</td>
-        <td>Optional case-insensitive keyword to match against job title, department, location, or employment type.</td>
-      </tr>
-<tr>
-        <td><code>remoteOnly</code></td>
-        <td>boolean</td>
-        <td>When enabled, only jobs with workMode equal to &#39;remote&#39; are returned.</td>
-      </tr>
-<tr>
-        <td><code>maxJobsPerCompany</code></td>
-        <td>integer</td>
-        <td>Maximum number of filtered jobs to return per company slug (1 to 500).</td>
-      </tr>
-<tr>
-        <td><code>items</code></td>
-        <td>array</td>
-        <td>Optional array of per-company query objects, e.g. [{&quot;companySlug&quot;: &quot;stripe&quot;, &quot;atsPlatforms&quot;: [&quot;greenhouse&quot;], &quot;keywordFilter&quot;: &quot;engineer&quot;, &quot;remoteOnly&quot;: false, &quot;maxJobsPerCompany&quot;: 25}]. When provided, overrides companySlugs.</td>
-      </tr>
-<tr>
-        <td><code>maxItems</code></td>
-        <td>integer</td>
-        <td>Safety cap on total normalized jobs pushed to the dataset in a single batch run (1 to 5000).</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>Optional Apify dataset ID to also push normalized job records into.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Optional correlation run ID attached to every output record as runId.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>companySlugs</code></td><td>array</td><td>List of company board slugs to query (for example: stripe, openai, figma).</td></tr>
+<tr><td><code>atsPlatforms</code></td><td>array</td><td>ATS platforms to query. Use &#39;auto&#39; to probe Greenhouse, Lever, and Ashby in parallel first, then SmartRecruiters and Workable if none match.</td></tr>
+<tr><td><code>keywordFilter</code></td><td>string</td><td>Optional case-insensitive keyword to match against job title, department, location, or employment type.</td></tr>
+<tr><td><code>remoteOnly</code></td><td>boolean</td><td>When enabled, only jobs with workMode equal to &#39;remote&#39; are returned.</td></tr>
+<tr><td><code>maxJobsPerCompany</code></td><td>integer</td><td>Maximum number of filtered jobs to return per company slug (1 to 500).</td></tr>
+<tr><td><code>items</code></td><td>array</td><td>Optional array of per-company query objects, e.g. [{&quot;companySlug&quot;: &quot;stripe&quot;, &quot;atsPlatforms&quot;: [&quot;greenhouse&quot;], &quot;keywordFilter&quot;: &quot;engineer&quot;, &quot;remoteOnly&quot;: false, &quot;maxJobsPerCompany&quot;: 25}]. When provided, overrides companySlugs.</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>Safety cap on total normalized jobs pushed to the dataset in a single batch run (1 to 5000).</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/unified-ats-job-board-aggregator</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/sales-revops/unified-ats-job-board-aggregator" rel="noopener">Collect jobs from Greenhouse, Lever, Ashby, and Workable with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/sales-revops/unified-ats-job-board-aggregator" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/unified-ats-job-board-aggregator" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../chess-ratings-aggregator/">Compare chess player ratings across platforms</a></li>
+<li><a href="../job-posting-age-anomaly-detector/">Find old and reposted job ads</a></li>
+<li><a href="../waterfall-b2b-lead-enricher/">Enrich B2B leads from several data sources</a></li>
+<li><a href="../ai-serp-intent-extractor---search-intent-classifier/">Classify search intent from Google results</a></li>
+<li><a href="../airline-reliability-complaint-benchmark/">Compare US airlines by delays, cancellations, and complaints</a></li>
+<li><a href="../competitor-battle-card-generator/">Create sales battle cards for competitors</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

@@ -1,56 +1,103 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>OLX Marketplace Listings Scraper — TroveVault Apify Actor</title>
-  <meta name="description" content="Search public OLX listings by keyword across 11 country marketplaces. Extract titles, prices, locations, sellers, clean descriptions, attributes, images, and li" />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/olx-marketplace-listings-scraper/" />
-  <meta property="og:title" content="OLX Marketplace Listings Scraper" />
-  <meta property="og:description" content="Search public OLX listings by keyword across 11 country marketplaces. Extract titles, prices, locations, sellers, clean descriptions, attributes, images, and li" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/olx-marketplace-listings-scraper/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OLX Marketplace Listings Scraper","applicationCategory":"Specialized Scrapers & Market Intelligence","operatingSystem":"Cloud / Apify","description":"Search public OLX listings by keyword across 11 country marketplaces. Extract titles, prices, locations, sellers, clean descriptions, attributes, images, and listing URLs.","url":"https://apify.com/trovevault/olx-marketplace-listings-scraper?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=olx-marketplace-listings-scraper","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Scrape OLX marketplace listings and prices | TroveVault</title>
+<meta name="description" content="Search public OLX listings by keyword across 11 country marketplaces. Extract titles, prices, locations, sellers, clean descriptions, attributes, images,..." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/olx-marketplace-listings-scraper/" />
+<meta property="og:title" content="Scrape OLX marketplace listings and prices" />
+<meta property="og:description" content="Search public OLX listings by keyword across 11 country marketplaces. Extract titles, prices, locations, sellers, clean descriptions, attributes, images,..." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/olx-marketplace-listings-scraper/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OLX Marketplace Listings Scraper","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Search public OLX listings by keyword across 11 country marketplaces. Extract titles, prices, locations, sellers, clean descriptions, attributes, images, and listing URLs.","url":"https://trovevault.github.io/hub/actors/olx-marketplace-listings-scraper/","sameAs":"https://apify.com/trovevault/olx-marketplace-listings-scraper","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"OLX Marketplace Listings Scraper","item":"https://trovevault.github.io/hub/actors/olx-marketplace-listings-scraper/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Specialized Scrapers &amp; Market Intelligence</div>
-  <div class="card">
-    <div>
-      <span class="badge">scrapers-intelligence</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>OLX Marketplace Listings Scraper</h1>
-    <p>Search public OLX listings by keyword across 11 country marketplaces. Extract titles, prices, locations, sellers, clean descriptions, attributes, images, and listing URLs.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/olx-marketplace-listings-scraper</code></p>
-    <a class="cta" href="https://apify.com/trovevault/olx-marketplace-listings-scraper?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=olx-marketplace-listings-scraper" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-olx-marketplace-listings-scraper": {
-      "url": "https://mcp.apify.com/?actors=trovevault/olx-marketplace-listings-scraper"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~olx-marketplace-listings-scraper/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Specialized Scrapers &amp; Market Intelligence</nav>
+<main>
+<section class="card">
+<h1>Scrape OLX marketplace listings and prices</h1>
+<p>Search public OLX listings by keyword across 11 country marketplaces. Extract titles, prices, locations, sellers, clean descriptions, attributes, images, and listing URLs.</p>
+<p>OLX Marketplace Listings Scraper runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/olx-marketplace-listings-scraper?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=olx-marketplace-listings-scraper" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Choose a first instrument</h3>
+<p>Your kid wants to play music. You don’t know what any of them cost. Pick one you can afford to try.</p>
+<h3>Get instruments for ten kids</h3>
+<p>You run an after-school club. The budget is tiny. Build a wish list that adds up.</p>
+<h3>Buy one where you land</h3>
+<p>You travel with a carry-on and a guitar. The site is in Portuguese. Message two or three before you fly.</p>
+<h3>Help students practice at home</h3>
+<p>You teach piano. Parents ask which one to buy. Send them a short list.</p>
+<h3>Replace a broken amp by Friday</h3>
+<p>You run a rehearsal space. No time to browse for hours. Call the first three.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>What do used instruments cost on OLX in Portugal?</li>
+<li>What’s the lowest price for each instrument on OLX Portugal?</li>
+<li>Which electric guitars are for sale on OLX in Portugal?</li>
+<li>How much is a used Yamaha keyboard in Portugal?</li>
+<li>Find me a used guitar amp on OLX in Portugal.</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Listing</td><td><code>title</code></td></tr>
+<tr><td>Asking price</td><td><code>price</code></td></tr>
+<tr><td>Price as shown</td><td><code>priceText</code></td></tr>
+<tr><td>Country</td><td><code>country</code></td></tr>
+<tr><td>Category</td><td><code>category</code></td></tr>
+<tr><td>Currency</td><td><code>currency</code></td></tr>
+<tr><td>Posted</td><td><code>postedAt</code></td></tr>
+<tr><td>Location</td><td><code>location</code></td></tr>
+<tr><td>Image</td><td><code>imageUrl</code></td></tr>
+<tr><td>Listing</td><td><code>url</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Get instruments under 50 euros <span class="muted">(every day)</span></li>
+<li>Get listings that say “como novo” <span class="muted">(every day)</span></li>
+<li>Follow one guitar brand on OLX <span class="muted">(every day)</span></li>
+<li>Get keyboards that come with a stand <span class="muted">(every day)</span></li>
+<li>Watch for one brand of guitar amp <span class="muted">(every hour)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Listing: $2.00 per 1,000</li>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~olx-marketplace-listings-scraper/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -59,68 +106,43 @@
     &quot;pt&quot;
   ]
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>query</code> <span class="badge">required</span></td>
-        <td>string</td>
-        <td>Keyword or phrase to search for in listing titles and descriptions, for example iPhone 15, mountain bike, or apartment Lisbon.</td>
-      </tr>
-<tr>
-        <td><code>countries</code> <span class="badge">required</span></td>
-        <td>array</td>
-        <td>OLX country marketplaces to search with the same keyword. Results from every selected country are normalized into one dataset.</td>
-      </tr>
-<tr>
-        <td><code>category</code></td>
-        <td>string</td>
-        <td>Optional normalized category filter. The Actor maps this selection to the closest category available in every chosen OLX marketplace.</td>
-      </tr>
-<tr>
-        <td><code>location</code></td>
-        <td>string</td>
-        <td>Optional city, region, state, or district name. Listings are filtered when the marketplace exposes a matching public location.</td>
-      </tr>
-<tr>
-        <td><code>minPrice</code></td>
-        <td>number</td>
-        <td>Optional minimum listing price, applied independently in each marketplace&#39;s local currency.</td>
-      </tr>
-<tr>
-        <td><code>maxPrice</code></td>
-        <td>number</td>
-        <td>Optional maximum listing price, applied independently in each marketplace&#39;s local currency.</td>
-      </tr>
-<tr>
-        <td><code>sort</code></td>
-        <td>string</td>
-        <td>Choose the preferred result order. Availability depends on the selected marketplace; the Actor preserves marketplace order when a native sort is unavailable.</td>
-      </tr>
-<tr>
-        <td><code>maxResults</code></td>
-        <td>integer</td>
-        <td>Maximum number of listings to save from each selected country. The total can reach this value multiplied by the number of countries, so higher values take longer and cost more.</td>
-      </tr>
-<tr>
-        <td><code>proxyConfiguration</code></td>
-        <td>object</td>
-        <td>Proxy settings used for Brazil, India, and Pakistan. The default residential proxy improves access but adds proxy usage charges; it is ignored for other marketplaces.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>Optional existing Apify dataset ID. Each result is appended to that dataset as well as this run&#39;s default dataset.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Optional parent workflow identifier copied into every output row and the run summary.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>query</code> <span class="badge">required</span></td><td>string</td><td>Keyword or phrase to search for in listing titles and descriptions, for example iPhone 15, mountain bike, or apartment Lisbon.</td></tr>
+<tr><td><code>countries</code> <span class="badge">required</span></td><td>array</td><td>OLX country marketplaces to search with the same keyword. Results from every selected country are normalized into one dataset.</td></tr>
+<tr><td><code>category</code></td><td>string</td><td>Optional normalized category filter. The Actor maps this selection to the closest category available in every chosen OLX marketplace.</td></tr>
+<tr><td><code>location</code></td><td>string</td><td>Optional city, region, state, or district name. Listings are filtered when the marketplace exposes a matching public location.</td></tr>
+<tr><td><code>minPrice</code></td><td>number</td><td>Optional minimum listing price, applied independently in each marketplace&#39;s local currency.</td></tr>
+<tr><td><code>maxPrice</code></td><td>number</td><td>Optional maximum listing price, applied independently in each marketplace&#39;s local currency.</td></tr>
+<tr><td><code>sort</code></td><td>string</td><td>Choose the preferred result order. Availability depends on the selected marketplace; the Actor preserves marketplace order when a native sort is unavailable.</td></tr>
+<tr><td><code>maxResults</code></td><td>integer</td><td>Maximum number of listings to save from each selected country. The total can reach this value multiplied by the number of countries, so higher values take longer and cost more.</td></tr>
+<tr><td><code>proxyConfiguration</code></td><td>object</td><td>Proxy settings used for Brazil, India, and Pakistan. The default residential proxy improves access but adds proxy usage charges; it is ignored for other marketplaces.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/olx-marketplace-listings-scraper</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/scrapers-intelligence/olx-marketplace-listings-scraper" rel="noopener">Scrape OLX marketplace listings and prices with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/scrapers-intelligence/olx-marketplace-listings-scraper" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/olx-marketplace-listings-scraper" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../olx-portugal-property-scraper/">Scrape OLX Portugal property listings</a></li>
+<li><a href="../marketplace-fee-calculator/">Calculate marketplace fees and seller profit</a></li>
+<li><a href="../redfin-property-discovery-scraper/">Scrape Redfin property listings</a></li>
+<li><a href="../remax-portugal-property-scraper/">Scrape RE/MAX Portugal property listings</a></li>
+<li><a href="../rightmove-property-discovery-scraper/">Scrape Rightmove property listings</a></li>
+<li><a href="../royal-lepage-property-discovery-scraper/">Scrape Royal LePage property listings in Canada</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

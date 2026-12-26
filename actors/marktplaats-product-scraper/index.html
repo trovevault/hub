@@ -1,56 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Marktplaats Product Scraper — TroveVault Apify Actor</title>
-  <meta name="description" content="Extract Marktplaats.nl product listings, EUR prices, descriptions, cities, seller verification, attributes, and images by keyword or direct URL. Export data to " />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/marktplaats-product-scraper/" />
-  <meta property="og:title" content="Marktplaats Product Scraper" />
-  <meta property="og:description" content="Extract Marktplaats.nl product listings, EUR prices, descriptions, cities, seller verification, attributes, and images by keyword or direct URL. Export data to " />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/marktplaats-product-scraper/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Marktplaats Product Scraper","applicationCategory":"Specialized Scrapers & Market Intelligence","operatingSystem":"Cloud / Apify","description":"Extract Marktplaats.nl product listings, EUR prices, descriptions, cities, seller verification, attributes, and images by keyword or direct URL. Export data to JSON, CSV, or Excel, or run via API.","url":"https://apify.com/trovevault/marktplaats-product-scraper?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=marktplaats-product-scraper","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Scrape Marktplaats listings and prices | TroveVault</title>
+<meta name="description" content="Extract Marktplaats.nl product listings, EUR prices, descriptions, cities, seller verification, attributes, and images by keyword or direct URL." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/marktplaats-product-scraper/" />
+<meta property="og:title" content="Scrape Marktplaats listings and prices" />
+<meta property="og:description" content="Extract Marktplaats.nl product listings, EUR prices, descriptions, cities, seller verification, attributes, and images by keyword or direct URL." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/marktplaats-product-scraper/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Marktplaats Product Scraper","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Extract Marktplaats.nl product listings, EUR prices, descriptions, cities, seller verification, attributes, and images by keyword or direct URL. Export data to JSON, CSV, or Excel, or run via API.","url":"https://trovevault.github.io/hub/actors/marktplaats-product-scraper/","sameAs":"https://apify.com/trovevault/marktplaats-product-scraper","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Marktplaats Product Scraper","item":"https://trovevault.github.io/hub/actors/marktplaats-product-scraper/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Specialized Scrapers &amp; Market Intelligence</div>
-  <div class="card">
-    <div>
-      <span class="badge">scrapers-intelligence</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Marktplaats Product Scraper</h1>
-    <p>Extract Marktplaats.nl product listings, EUR prices, descriptions, cities, seller verification, attributes, and images by keyword or direct URL. Export data to JSON, CSV, or Excel, or run via API.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/marktplaats-product-scraper</code></p>
-    <a class="cta" href="https://apify.com/trovevault/marktplaats-product-scraper?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=marktplaats-product-scraper" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-marktplaats-product-scraper": {
-      "url": "https://mcp.apify.com/?actors=trovevault/marktplaats-product-scraper"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~marktplaats-product-scraper/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Specialized Scrapers &amp; Market Intelligence</nav>
+<main>
+<section class="card">
+<h1>Scrape Marktplaats listings and prices</h1>
+<p>Extract Marktplaats.nl product listings, EUR prices, descriptions, cities, seller verification, attributes, and images by keyword or direct URL. Export data to JSON, CSV, or Excel, or run via API.</p>
+<p>Marktplaats Product Scraper runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/marktplaats-product-scraper?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=marktplaats-product-scraper" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Furnish it for less</h3>
+<p>You just got the keys to a new home. New and used are mixed together. Decide what to buy used.</p>
+<h3>See what the market offers</h3>
+<p>You make furniture. Materials sit in the details. Find the gap in the market.</p>
+<h3>Find a table that fits the room</h3>
+<p>You style small apartments. You can only judge from photos. Send clients a real shortlist.</p>
+<h3>Know where to place a bid</h3>
+<p>You flip furniture on weekends. The price alone does not tell you. Bid first, drive later.</p>
+<h3>Get a table to your door</h3>
+<p>You don’t own a car. Delivery is easy to miss. Filter before you fall in love.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Compare new and used dining tables on Marktplaats.</li>
+<li>What materials are dining tables on Marktplaats made of?</li>
+<li>Which dining table shapes can I find on Marktplaats?</li>
+<li>How many dining tables on Marktplaats take bids?</li>
+<li>Which dining tables on Marktplaats can be delivered?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Listing</td><td><code>title</code></td></tr>
+<tr><td>Condition</td><td><code>attributes.condition</code></td></tr>
+<tr><td>Asking price</td><td><code>price</code></td></tr>
+<tr><td>City</td><td><code>city</code></td></tr>
+<tr><td>Seats</td><td><code>attributes.numberOfPersons</code></td></tr>
+<tr><td>Photos</td><td><code>images.length</code></td></tr>
+<tr><td>Material</td><td><code>attributes.material</code></td></tr>
+<tr><td>Shape</td><td><code>attributes.shape</code></td></tr>
+<tr><td>Width</td><td><code>attributes.width</code></td></tr>
+<tr><td>Price type</td><td><code>priceType</code></td></tr>
+<tr><td>Reserved</td><td><code>reserved</code></td></tr>
+<tr><td>Delivery</td><td><code>attributes.delivery</code></td></tr>
+<tr><td>Currency</td><td><code>currency</code></td></tr>
+<tr><td>URL</td><td><code>url</code></td></tr>
+<tr><td>Image</td><td><code>featuredImage</code></td></tr>
+<tr><td>Description</td><td><code>description</code></td></tr>
+<tr><td>Country</td><td><code>country</code></td></tr>
+<tr><td>Location</td><td><code>location</code></td></tr>
+<tr><td>Country Name</td><td><code>countryName</code></td></tr>
+<tr><td>Category ID</td><td><code>categoryId</code></td></tr>
+<tr><td>Seller ID</td><td><code>sellerId</code></td></tr>
+<tr><td>Seller Name</td><td><code>sellerName</code></td></tr>
+<tr><td>Verified</td><td><code>sellerVerified</code></td></tr>
+<tr><td>Published At</td><td><code>publishedAt</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Get tables that are as good as new <span class="muted">(every day)</span></li>
+<li>Get oak tables only <span class="muted">(every day)</span></li>
+<li>Get round tables for small rooms <span class="muted">(every day)</span></li>
+<li>Get listings where you can place a bid <span class="muted">(every day)</span></li>
+<li>Get tables that can be delivered <span class="muted">(every day)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Product: $1.00 per 1,000</li>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~marktplaats-product-scraper/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -59,58 +120,42 @@
   ],
   &quot;maxResultsPerSearch&quot;: 20
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>searchTerms</code></td>
-        <td>array</td>
-        <td>Keywords to search on Marktplaats.nl, one per line. What it does: runs a separate search for each keyword using the selected price range and sort order. Format: plain Dutch or international product keywords. Examples: iphone 15, gazelle fiets, playstation 5, or ikea kast. Default: [&quot;iphone 15&quot;] when both searchTerms and searchUrls are empty.</td>
-      </tr>
-<tr>
-        <td><code>searchUrls</code></td>
-        <td>array</td>
-        <td>Direct Marktplaats.nl search (/q/...), category (/l/...), or individual listing (/v/...) URLs to scrape alongside or instead of keyword searches. What it does: extracts listings directly from pasted Marktplaats URLs while preserving URL query and category filters. Format: full https://www.marktplaats.nl/... URLs. Examples: https://www.marktplaats.nl/q/gazelle+fiets/, https://www.marktplaats.nl/l/fietsen-en-brommers/, or https://www.marktplaats.nl/v/telecommunicatie/mobiele-telefoons-apple-iphone/m1234567890-iphone-15. Default: empty.</td>
-      </tr>
-<tr>
-        <td><code>minPrice</code></td>
-        <td>number</td>
-        <td>Lower bound for listing price in EUR. What it does: excludes listings priced below this amount on keyword searches. Format: non-negative number in EUR. Examples: 50, 150, 300, or leave empty for no minimum. Default: unset.</td>
-      </tr>
-<tr>
-        <td><code>maxPrice</code></td>
-        <td>number</td>
-        <td>Upper bound for listing price in EUR. What it does: excludes listings priced above this amount on keyword searches. Format: non-negative number in EUR greater than or equal to minPrice. Examples: 150, 500, 1200, or leave empty for no maximum. Default: unset.</td>
-      </tr>
-<tr>
-        <td><code>sortBy</code></td>
-        <td>string</td>
-        <td>Sort order applied to Marktplaats.nl search results. What it does: controls how Marktplaats ranks returned listings. Format: enum value. Examples: relevance, newest, oldest, price_low_to_high, or price_high_to_low. Default: relevance.</td>
-      </tr>
-<tr>
-        <td><code>maxResultsPerSearch</code></td>
-        <td>integer</td>
-        <td>Maximum number of unique listings to collect per keyword or per direct search URL. What it does: caps pagination to control runtime and cost. Format: positive integer between 1 and 2000. Examples: 20, 60, 150, or 500. Default: 60.</td>
-      </tr>
-<tr>
-        <td><code>proxyConfiguration</code></td>
-        <td>object</td>
-        <td>Optional Apify Proxy settings used if direct requests are blocked or rate-limited. What it does: routes requests through Apify Proxy when enabled. Format: standard Apify proxyConfiguration JSON object. Examples: disabled by default, or Datacenter/Residential proxies if needed. Default: {&quot;useApifyProxy&quot;: false}.</td>
-      </tr>
-<tr>
-        <td><code>maxConcurrency</code></td>
-        <td>integer</td>
-        <td>Maximum number of concurrent HTTP requests. What it does: controls parallel request throughput against Marktplaats.nl. Format: positive integer between 1 and 20. Examples: 3, 5, or 10. Default: 5.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Optional parent run or workflow identifier copied into every output row as runId. What it does: links output records back to an upstream pipeline. Format: alphanumeric string or 17-character Apify run ID. Examples: aBcD1234efGh5678i, daily-nl-01, or leave blank to skip. Default: empty.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>searchTerms</code></td><td>array</td><td>Keywords to search on Marktplaats.nl, one per line. What it does: runs a separate search for each keyword using the selected price range and sort order. Format: plain Dutch or international product keywords.</td></tr>
+<tr><td><code>searchUrls</code></td><td>array</td><td>Direct Marktplaats.nl search (/q/...), category (/l/...), or individual listing (/v/...) URLs to scrape alongside or instead of keyword searches.</td></tr>
+<tr><td><code>minPrice</code></td><td>number</td><td>Lower bound for listing price in EUR. What it does: excludes listings priced below this amount on keyword searches. Format: non-negative number in EUR. Examples: 50, 150, 300, or leave empty for no minimum. Default: unset.</td></tr>
+<tr><td><code>maxPrice</code></td><td>number</td><td>Upper bound for listing price in EUR. What it does: excludes listings priced above this amount on keyword searches. Format: non-negative number in EUR greater than or equal to minPrice. Examples: 150, 500, 1200, or leave empty for no maximum. Default: unset.</td></tr>
+<tr><td><code>sortBy</code></td><td>string</td><td>Sort order applied to Marktplaats.nl search results. What it does: controls how Marktplaats ranks returned listings. Format: enum value. Examples: relevance, newest, oldest, price_low_to_high, or price_high_to_low. Default: relevance.</td></tr>
+<tr><td><code>maxResultsPerSearch</code></td><td>integer</td><td>Maximum number of unique listings to collect per keyword or per direct search URL. What it does: caps pagination to control runtime and cost. Format: positive integer between 1 and 2000. Examples: 20, 60, 150, or 500. Default: 60.</td></tr>
+<tr><td><code>proxyConfiguration</code></td><td>object</td><td>Optional Apify Proxy settings used if direct requests are blocked or rate-limited. What it does: routes requests through Apify Proxy when enabled. Format: standard Apify proxyConfiguration JSON object.</td></tr>
+<tr><td><code>maxConcurrency</code></td><td>integer</td><td>Maximum number of concurrent HTTP requests. What it does: controls parallel request throughput against Marktplaats.nl. Format: positive integer between 1 and 20. Examples: 3, 5, or 10. Default: 5.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/marktplaats-product-scraper</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/scrapers-intelligence/marktplaats-product-scraper" rel="noopener">Scrape Marktplaats listings and prices with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/scrapers-intelligence/marktplaats-product-scraper" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/marktplaats-product-scraper" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../subito-product-scraper/">Scrape Subito.it listings and prices</a></li>
+<li><a href="../takealot-product-scraper/">Scrape Takealot product data and prices</a></li>
+<li><a href="../wallapop-product-scraper/">Scrape Wallapop listings and prices</a></li>
+<li><a href="../bestbuy-product-scraper/">Scrape Best Buy product data and prices</a></li>
+<li><a href="../gumtree-product-scraper/">Scrape Gumtree listings and prices</a></li>
+<li><a href="../idealo-product-scraper/">Scrape idealo product prices</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

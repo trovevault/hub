@@ -1,119 +1,142 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Olympic Medal &amp; Event Results Tables — TroveVault Apify Actor</title>
-  <meta name="description" content="Returns Olympic medal tables, event podiums, sport medal tables, and country event medal breakdowns." />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/olympic-medal-event-results-tables/" />
-  <meta property="og:title" content="Olympic Medal &amp; Event Results Tables" />
-  <meta property="og:description" content="Returns Olympic medal tables, event podiums, sport medal tables, and country event medal breakdowns." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/olympic-medal-event-results-tables/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Olympic Medal & Event Results Tables","applicationCategory":"Data Validation & Stateless ETL","operatingSystem":"Cloud / Apify","description":"Returns Olympic medal tables, event podiums, sport medal tables, and country event medal breakdowns.","url":"https://apify.com/trovevault/olympic-medal-event-results-tables?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=olympic-medal-event-results-tables","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Get Olympic medal tables and event results | TroveVault</title>
+<meta name="description" content="Returns Olympic medal tables, event podiums, sport medal tables, and country event medal breakdowns." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/olympic-medal-event-results-tables/" />
+<meta property="og:title" content="Get Olympic medal tables and event results" />
+<meta property="og:description" content="Returns Olympic medal tables, event podiums, sport medal tables, and country event medal breakdowns." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/olympic-medal-event-results-tables/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Olympic Medal & Event Results Tables","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Returns Olympic medal tables, event podiums, sport medal tables, and country event medal breakdowns.","url":"https://trovevault.github.io/hub/actors/olympic-medal-event-results-tables/","sameAs":"https://apify.com/trovevault/olympic-medal-event-results-tables","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Olympic Medal & Event Results Tables","item":"https://trovevault.github.io/hub/actors/olympic-medal-event-results-tables/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Data Validation &amp; Stateless ETL</div>
-  <div class="card">
-    <div>
-      <span class="badge">data-etl</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Olympic Medal &amp; Event Results Tables</h1>
-    <p>Returns Olympic medal tables, event podiums, sport medal tables, and country event medal breakdowns.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/olympic-medal-event-results-tables</code></p>
-    <a class="cta" href="https://apify.com/trovevault/olympic-medal-event-results-tables?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=olympic-medal-event-results-tables" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-olympic-medal-event-results-tables": {
-      "url": "https://mcp.apify.com/?actors=trovevault/olympic-medal-event-results-tables"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~olympic-medal-event-results-tables/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Data Validation &amp; Stateless ETL</nav>
+<main>
+<section class="card">
+<h1>Get Olympic medal tables and event results</h1>
+<p>Returns Olympic medal tables, event podiums, sport medal tables, and country event medal breakdowns.</p>
+<p>Olympic Medal &amp; Event Results Tables runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/olympic-medal-event-results-tables?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=olympic-medal-event-results-tables" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Make a map lesson kids will like</h3>
+<p>You teach geography. Textbook maps don’t excite anyone. Color the map by gold medals.</p>
+<h3>Make a wall display for the kids</h3>
+<p>You run a swim club. You need the right names and events. Put up the winners of every event.</p>
+<h3>Decide which sport to feature</h3>
+<p>You run a winter sports camp. Parents ask about what was on TV. Feature the sport with the most medals.</p>
+<h3>Pick athletes with a great story</h3>
+<p>You write books for kids. There are hundreds of champions. Start with the multi-gold winners.</p>
+<h3>Split camera crews between sports</h3>
+<p>You plan sports TV coverage. You can’t send a crew everywhere. Send more crews where golds are won.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Which country won the most gold medals at the 2026 Winter Olympics?</li>
+<li>Which country won the most swimming golds in Paris?</li>
+<li>Which sports gave the US the most medals at the 2026 Winter Olympics?</li>
+<li>Which athlete won the most individual golds in Paris?</li>
+<li>Which winter sport had the most gold medals in 2026?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Country</td><td><code>countryName</code></td></tr>
+<tr><td>Medal</td><td><code>medal</code></td></tr>
+<tr><td>Winner</td><td><code>medalistName</code></td></tr>
+<tr><td>Event</td><td><code>eventName</code></td></tr>
+<tr><td>Sport</td><td><code>sport</code></td></tr>
+<tr><td>Games</td><td><code>games</code></td></tr>
+<tr><td>Category</td><td><code>eventGender</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>List every gold medal of the Games <span class="muted">(every month)</span></li>
+<li>List the swimming medals from Paris <span class="muted">(every month)</span></li>
+<li>List every US medal of the Winter Games <span class="muted">(every month)</span></li>
+<li>List the individual medals from Paris <span class="muted">(every month)</span></li>
+<li>List the women’s events and medals <span class="muted">(every month)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+<li>Medal: $1.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~olympic-medal-event-results-tables/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
   &quot;games&quot;: &quot;Paris 2024&quot;,
   &quot;sport&quot;: &quot;&quot;
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>games</code> <span class="badge">required</span></td>
-        <td>string</td>
-        <td>Choose one Olympic Games edition to collect. Examples: Paris 2024, Tokyo 2020, Beijing 2022, and London 2012. Default: Paris 2024.</td>
-      </tr>
-<tr>
-        <td><code>country</code></td>
-        <td>string</td>
-        <td>Optional country filter as a country name or NOC code. Examples: USA, Portugal, Brazil, France, and Japan. Leave empty to include all countries.</td>
-      </tr>
-<tr>
-        <td><code>sport</code></td>
-        <td>string</td>
-        <td>Choose a sport or discipline from the selected Games. Examples: Athletics, Swimming, Judo, and Cycling Track. Leave empty to include all sports.</td>
-      </tr>
-<tr>
-        <td><code>medals</code></td>
-        <td>array</td>
-        <td>Choose which podium medal types to return. Allowed values: gold, silver, and bronze. Default: all three medal types.</td>
-      </tr>
-<tr>
-        <td><code>maxEvents</code></td>
-        <td>integer</td>
-        <td>Set the maximum number of matching medal events to process after country, sport, and medal filters. Range: 1 to 500 events. Default: 400.</td>
-      </tr>
-<tr>
-        <td><code>includeTeamMembers</code></td>
-        <td>boolean</td>
-        <td>Set to true to open event detail pages and extract athlete rows for medal-winning team events. Default: false, which keeps the run focused on medal tables and event podium rows.</td>
-      </tr>
-<tr>
-        <td><code>includeFullEventStandings</code></td>
-        <td>boolean</td>
-        <td>Set to true to open event detail pages and return full event standings, not only medal rows. Default: false. Use with a sport or country filter for faster, smaller runs.</td>
-      </tr>
-<tr>
-        <td><code>maxEventDetails</code></td>
-        <td>integer</td>
-        <td>Limit how many event detail pages are opened when team members or full standings are enabled. Range: 1 to 100 pages. Default: 25.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>Optional existing Apify dataset ID where default event-medal rows are also appended with an entityType field. Leave empty to write only to the Actor&#39;s normal datasets.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Optional workflow identifier copied into output rows for joins, audits, and parent runs. Examples: weekly-olympic-report or portugal-olympic-medals-2024. If omitted, the Apify run ID is used.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>games</code> <span class="badge">required</span></td><td>string</td><td>Choose one Olympic Games edition to collect. Examples: Paris 2024, Tokyo 2020, Beijing 2022, and London 2012. Default: Paris 2024.</td></tr>
+<tr><td><code>country</code></td><td>string</td><td>Optional country filter as a country name or NOC code. Examples: USA, Portugal, Brazil, France, and Japan. Leave empty to include all countries.</td></tr>
+<tr><td><code>sport</code></td><td>string</td><td>Choose a sport or discipline from the selected Games. Examples: Athletics, Swimming, Judo, and Cycling Track. Leave empty to include all sports.</td></tr>
+<tr><td><code>medals</code></td><td>array</td><td>Choose which podium medal types to return. Allowed values: gold, silver, and bronze. Default: all three medal types.</td></tr>
+<tr><td><code>maxEvents</code></td><td>integer</td><td>Set the maximum number of matching medal events to process after country, sport, and medal filters. Range: 1 to 500 events. Default: 400.</td></tr>
+<tr><td><code>includeTeamMembers</code></td><td>boolean</td><td>Set to true to open event detail pages and extract athlete rows for medal-winning team events. Default: false, which keeps the run focused on medal tables and event podium rows.</td></tr>
+<tr><td><code>includeFullEventStandings</code></td><td>boolean</td><td>Set to true to open event detail pages and return full event standings, not only medal rows. Default: false. Use with a sport or country filter for faster, smaller runs.</td></tr>
+<tr><td><code>maxEventDetails</code></td><td>integer</td><td>Limit how many event detail pages are opened when team members or full standings are enabled. Range: 1 to 100 pages. Default: 25.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/olympic-medal-event-results-tables</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/data-etl/olympic-medal-event-results-tables" rel="noopener">Get Olympic medal tables and event results with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/data-etl/olympic-medal-event-results-tables" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/olympic-medal-event-results-tables" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../spain-football-results-tables/">Get Spanish football results and La Liga tables</a></li>
+<li><a href="../turkey-football-results-tables/">Get Turkish football results and Super Lig tables</a></li>
+<li><a href="../uk-football-results-tables/">Get UK football results and Premier League tables</a></li>
+<li><a href="../world-cup-results-tables/">Get World Cup results and tables</a></li>
+<li><a href="../champions-league-results-tables/">Get Champions League results and tables</a></li>
+<li><a href="../city-event-feed-scraper/">Find local events in any city</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

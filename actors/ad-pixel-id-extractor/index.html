@@ -1,56 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Ad Pixel Id Extractor — TroveVault Apify Actor</title>
-  <meta name="description" content="Extract advertising pixel IDs from any website. Get the actual pixel ID values for Facebook Pixel, TikTok Pixel, Google Ads, Google Analytics, GTM, LinkedIn, Pi" />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/ad-pixel-id-extractor/" />
-  <meta property="og:title" content="Ad Pixel Id Extractor" />
-  <meta property="og:description" content="Extract advertising pixel IDs from any website. Get the actual pixel ID values for Facebook Pixel, TikTok Pixel, Google Ads, Google Analytics, GTM, LinkedIn, Pi" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/ad-pixel-id-extractor/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Ad Pixel Id Extractor","applicationCategory":"Specialized Scrapers & Market Intelligence","operatingSystem":"Cloud / Apify","description":"Extract advertising pixel IDs from any website. Get the actual pixel ID values for Facebook Pixel, TikTok Pixel, Google Ads, Google Analytics, GTM, LinkedIn, Pinterest, Snapchat, Twitter/X, Bing Ads, HotJar, Criteo, Klaviyo, Segment, Heap, and Mixpanel from a plain list of URLs.","url":"https://apify.com/trovevault/ad-pixel-id-extractor?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=ad-pixel-id-extractor","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Find Facebook, TikTok, and Google ad pixel IDs on any website | TroveVault</title>
+<meta name="description" content="Extract advertising pixel IDs from any website. Get the actual pixel ID values for Facebook Pixel, TikTok Pixel, Google Ads, Google Analytics, GTM,..." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/ad-pixel-id-extractor/" />
+<meta property="og:title" content="Find Facebook, TikTok, and Google ad pixel IDs on any website" />
+<meta property="og:description" content="Extract advertising pixel IDs from any website. Get the actual pixel ID values for Facebook Pixel, TikTok Pixel, Google Ads, Google Analytics, GTM,..." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/ad-pixel-id-extractor/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Ad Pixel Id Extractor","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Extract advertising pixel IDs from any website. Get the actual pixel ID values for Facebook Pixel, TikTok Pixel, Google Ads, Google Analytics, GTM, LinkedIn, Pinterest, Snapchat, Twitter/X, Bing Ads, HotJar, Criteo, Klaviyo, Segment, Heap, and Mixpanel from a plain list of URLs.","url":"https://trovevault.github.io/hub/actors/ad-pixel-id-extractor/","sameAs":"https://apify.com/trovevault/ad-pixel-id-extractor","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Ad Pixel Id Extractor","item":"https://trovevault.github.io/hub/actors/ad-pixel-id-extractor/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Specialized Scrapers &amp; Market Intelligence</div>
-  <div class="card">
-    <div>
-      <span class="badge">scrapers-intelligence</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Ad Pixel Id Extractor</h1>
-    <p>Extract advertising pixel IDs from any website. Get the actual pixel ID values for Facebook Pixel, TikTok Pixel, Google Ads, Google Analytics, GTM, LinkedIn, Pinterest, Snapchat, Twitter/X, Bing Ads, HotJar, Criteo, Klaviyo, Segment, Heap, and Mixpanel from a plain list of URLs.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/ad-pixel-id-extractor</code></p>
-    <a class="cta" href="https://apify.com/trovevault/ad-pixel-id-extractor?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=ad-pixel-id-extractor" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-ad-pixel-id-extractor": {
-      "url": "https://mcp.apify.com/?actors=trovevault/ad-pixel-id-extractor"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~ad-pixel-id-extractor/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Specialized Scrapers &amp; Market Intelligence</nav>
+<main>
+<section class="card">
+<h1>Find Facebook, TikTok, and Google ad pixel IDs on any website</h1>
+<p>Extract advertising pixel IDs from any website. Get the actual pixel ID values for Facebook Pixel, TikTok Pixel, Google Ads, Google Analytics, GTM, LinkedIn, Pinterest, Snapchat, Twitter/X, Bing Ads, HotJar, Criteo, Klaviyo, Segment, Heap, and Mixpanel from a plain list of URLs.</p>
+<p>Ad Pixel Id Extractor runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/ad-pixel-id-extractor?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=ad-pixel-id-extractor" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>List every pixel on a client’s site</h3>
+<p>You run paid social for clients. Digging through page source, site by site. Clean up the list with the client.</p>
+<h3>Find stores already set up for TikTok</h3>
+<p>You sell TikTok ad services. No public list of who uses the tag. Pitch the stores that are ready.</p>
+<h3>Reach stores that use Klaviyo</h3>
+<p>You sell an email add-on. Guessing which email tool a store has. Write to the stores that match.</p>
+<h3>Know a site’s setup before the call</h3>
+<p>You’re an analytics consultant. You see the container only after you get access. Prepare the right questions.</p>
+<h3>See if a rival tracks Google Ads</h3>
+<p>You manage search ads. No way to tell from the ads alone. Plan your next search campaign.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Which of these stores has the most Meta Pixel IDs?</li>
+<li>Which of these stores have a TikTok Pixel?</li>
+<li>Which of these stores use Klaviyo?</li>
+<li>Which of these stores use Google Tag Manager?</li>
+<li>Which of these stores have a Google Ads tag?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Store</td><td><code>domain</code></td></tr>
+<tr><td>Meta Pixel</td><td><code>scriptDetected.facebookPixel</code></td></tr>
+<tr><td>TikTok Pixel</td><td><code>scriptDetected.tiktokPixel</code></td></tr>
+<tr><td>Tag Manager</td><td><code>scriptDetected.googleTagManager</code></td></tr>
+<tr><td>Microsoft Ads</td><td><code>scriptDetected.bingAds</code></td></tr>
+<tr><td>Klaviyo</td><td><code>scriptDetected.klaviyo</code></td></tr>
+<tr><td>Hotjar</td><td><code>scriptDetected.hotjar</code></td></tr>
+<tr><td>URL</td><td><code>url</code></td></tr>
+<tr><td>Facebook Pixel IDs</td><td><code>facebookPixelIds</code></td></tr>
+<tr><td>GTM IDs</td><td><code>googleTagManagerIds</code></td></tr>
+<tr><td>Google Analytics IDs</td><td><code>googleAnalyticsIds</code></td></tr>
+<tr><td>Google Ads IDs</td><td><code>googleAdsIds</code></td></tr>
+<tr><td>TikTok Pixel IDs</td><td><code>tiktokPixelIds</code></td></tr>
+<tr><td>LinkedIn Partner IDs</td><td><code>linkedinPartnerIds</code></td></tr>
+<tr><td>Pinterest Tag IDs</td><td><code>pinterestTagIds</code></td></tr>
+<tr><td>Snapchat Pixel IDs</td><td><code>snapchatPixelIds</code></td></tr>
+<tr><td>Twitter/X Pixel IDs</td><td><code>twitterPixelIds</code></td></tr>
+<tr><td>Bing Ads IDs</td><td><code>bingAdsIds</code></td></tr>
+<tr><td>HotJar IDs</td><td><code>hotjarIds</code></td></tr>
+<tr><td>Criteo IDs</td><td><code>criteoIds</code></td></tr>
+<tr><td>Klaviyo IDs</td><td><code>klaviyoIds</code></td></tr>
+<tr><td>Segment Write Keys</td><td><code>segmentWriteKeys</code></td></tr>
+<tr><td>Heap IDs</td><td><code>heapIds</code></td></tr>
+<tr><td>Mixpanel Tokens</td><td><code>mixpanelTokens</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Check which client sites have a Meta Pixel ID <span class="muted">(every week)</span></li>
+<li>List stores with a TikTok Pixel for outreach <span class="muted">(every week)</span></li>
+<li>Spot stores where Klaviyo doesn’t show up <span class="muted">(every week)</span></li>
+<li>Log the Tag Manager container of each site <span class="muted">(every week)</span></li>
+<li>See which rivals show a Google Ads ID <span class="muted">(every month)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Website: $2.00 per 1,000</li>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~ad-pixel-id-extractor/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -58,33 +119,36 @@
     &quot;https://www.allbirds.com&quot;
   ]
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>urls</code> <span class="badge">required</span></td>
-        <td>array</td>
-        <td>List of website URLs to scan for advertising pixel IDs. Enter full URLs (https://example.com) or bare domains (example.com) — https:// is added automatically. The actor scans the page HTML and GTM container files for pixel IDs. Sites behind Cloudflare bot protection may return fewer results.</td>
-      </tr>
-<tr>
-        <td><code>maxConcurrency</code></td>
-        <td>integer</td>
-        <td>Number of URLs to process in parallel. Default: 5. Increase for faster runs on large batches (max 20).</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>ID of an existing Apify dataset to push results into in addition to the default dataset. Useful for combining results from multiple runs or integrating with downstream actors.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>ID of a previous actor run to associate this run with. Used for chaining actors in multi-step pipelines.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>urls</code> <span class="badge">required</span></td><td>array</td><td>List of website URLs to scan for advertising pixel IDs. Enter full URLs (https://example.com) or bare domains (example.com) — https:// is added automatically. The actor scans the page HTML and GTM container files for pixel IDs.</td></tr>
+<tr><td><code>maxConcurrency</code></td><td>integer</td><td>Number of URLs to process in parallel. Default: 5. Increase for faster runs on large batches (max 20).</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/ad-pixel-id-extractor</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/scrapers-intelligence/ad-pixel-id-extractor" rel="noopener">Find Facebook, TikTok, and Google ad pixel IDs on any website with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/scrapers-intelligence/ad-pixel-id-extractor" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/ad-pixel-id-extractor" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../ai-serp-intent-extractor---search-intent-classifier/">Classify search intent from Google results</a></li>
+<li><a href="../ecommerce-checkout-pixel-monitor/">Check that checkout and conversion pixels work</a></li>
+<li><a href="../apple-music-itunes-charts-by-country/">Get Apple Music and iTunes top charts by country</a></li>
+<li><a href="../autoscout24-scraper/">Scrape AutoScout24 car listings and prices</a></li>
+<li><a href="../bestbuy-product-scraper/">Scrape Best Buy product data and prices</a></li>
+<li><a href="../bing-ads-library-scraper/">Scrape competitor ads from the Microsoft Bing Ads Library</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

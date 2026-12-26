@@ -1,7 +1,7 @@
 # TroveVault — Beyond Web Scraping Actors
 > 148 public Apify Actors designed for automation pipelines (n8n/Make/API) and autonomous AI agents (MCP).
 > Store: https://apify.com/trovevault
-> Generated: 2026-12-26T10:47:58.294Z
+> Generated: 2026-12-26T15:52:14.952Z
 
 ## Specialized Scrapers & Market Intelligence
 - [Academic Conference CFP & Registration Monitor](https://apify.com/trovevault/academic-conference-cfp-monitor): Monitors conference names, CFP deadlines, registration dates, fees, and attendance mode from academic conference pages. Export data, run via API, schedule and monitor runs, or integrate with other tools. | MCP: https://mcp.apify.com/?actors=trovevault/academic-conference-cfp-monitor

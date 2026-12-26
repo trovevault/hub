@@ -1,56 +1,115 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CRM Hygiene &amp; Deduplication Engine — TroveVault Apify Actor</title>
-  <meta name="description" content="Normalize legal company names, domains, E.164 phones, job seniority/department, and deduplicate CRM records into golden records." />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/crm-hygiene-deduplication-engine/" />
-  <meta property="og:title" content="CRM Hygiene &amp; Deduplication Engine" />
-  <meta property="og:description" content="Normalize legal company names, domains, E.164 phones, job seniority/department, and deduplicate CRM records into golden records." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/crm-hygiene-deduplication-engine/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CRM Hygiene & Deduplication Engine","applicationCategory":"Sales Ops & Revenue Intelligence","operatingSystem":"Cloud / Apify","description":"Normalize legal company names, domains, E.164 phones, job seniority/department, and deduplicate CRM records into golden records.","url":"https://apify.com/trovevault/crm-hygiene-deduplication-engine?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=crm-hygiene-deduplication-engine","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Find and merge duplicate CRM contacts | TroveVault</title>
+<meta name="description" content="Normalize legal company names, domains, E.164 phones, job seniority/department, and deduplicate CRM records into golden records." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/crm-hygiene-deduplication-engine/" />
+<meta property="og:title" content="Find and merge duplicate CRM contacts" />
+<meta property="og:description" content="Normalize legal company names, domains, E.164 phones, job seniority/department, and deduplicate CRM records into golden records." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/crm-hygiene-deduplication-engine/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CRM Hygiene & Deduplication Engine","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Normalize legal company names, domains, E.164 phones, job seniority/department, and deduplicate CRM records into golden records.","url":"https://trovevault.github.io/hub/actors/crm-hygiene-deduplication-engine/","sameAs":"https://apify.com/trovevault/crm-hygiene-deduplication-engine","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"CRM Hygiene & Deduplication Engine","item":"https://trovevault.github.io/hub/actors/crm-hygiene-deduplication-engine/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Sales Ops &amp; Revenue Intelligence</div>
-  <div class="card">
-    <div>
-      <span class="badge">sales-revops</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>CRM Hygiene &amp; Deduplication Engine</h1>
-    <p>Normalize legal company names, domains, E.164 phones, job seniority/department, and deduplicate CRM records into golden records.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/crm-hygiene-deduplication-engine</code></p>
-    <a class="cta" href="https://apify.com/trovevault/crm-hygiene-deduplication-engine?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=crm-hygiene-deduplication-engine" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-crm-hygiene-deduplication-engine": {
-      "url": "https://mcp.apify.com/?actors=trovevault/crm-hygiene-deduplication-engine"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~crm-hygiene-deduplication-engine/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Sales Ops &amp; Revenue Intelligence</nav>
+<main>
+<section class="card">
+<h1>Find and merge duplicate CRM contacts</h1>
+<p>Normalize legal company names, domains, E.164 phones, job seniority/department, and deduplicate CRM records into golden records.</p>
+<p>CRM Hygiene &amp; Deduplication Engine runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/crm-hygiene-deduplication-engine?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=crm-hygiene-deduplication-engine" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Have one record per person</h3>
+<p>You run the customer database. Two people call the same client. Merge the copies before the campaign.</p>
+<h3>Count each company once</h3>
+<p>You make the monthly sales report. One client shows up under two names. Report by clean company name.</p>
+<h3>Fix the worst records first</h3>
+<p>You’re planning an email campaign. Half the fields are empty. Start with the lowest score.</p>
+<h3>Invite people at the same level</h3>
+<p>You invite guests to a dinner. Job titles are all different. Filter by level, then invite.</p>
+<h3>Write to people, not to inboxes</h3>
+<p>You send a personal newsletter. “Hi Info” isn’t a good start. Send shared inboxes another text.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Find people who are in this contact list more than once.</li>
+<li>Group these contacts by company, even if names differ.</li>
+<li>Which of these contacts have missing details?</li>
+<li>Sort these contacts by job level.</li>
+<li>Which contacts in this list use a shared inbox?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Contact</td><td><code>fullName</code></td></tr>
+<tr><td>Company</td><td><code>canonicalCompany</code></td></tr>
+<tr><td>Job title</td><td><code>title</code></td></tr>
+<tr><td>Level</td><td><code>seniority</code></td></tr>
+<tr><td>Team</td><td><code>department</code></td></tr>
+<tr><td>Copies removed</td><td><code>duplicateCount</code></td></tr>
+<tr><td>Quality score</td><td><code>dataQualityScore</code></td></tr>
+<tr><td>Phone OK</td><td><code>phoneValid</code></td></tr>
+<tr><td>As typed</td><td><code>company</code></td></tr>
+<tr><td>Clean website</td><td><code>canonicalDomain</code></td></tr>
+<tr><td>Email OK</td><td><code>emailValid</code></td></tr>
+<tr><td>Shared inbox</td><td><code>isRoleEmail</code></td></tr>
+<tr><td>Free email</td><td><code>isFreeEmail</code></td></tr>
+<tr><td>Golden ID</td><td><code>id</code></td></tr>
+<tr><td>First Name</td><td><code>firstName</code></td></tr>
+<tr><td>Last Name</td><td><code>lastName</code></td></tr>
+<tr><td>Email</td><td><code>email</code></td></tr>
+<tr><td>Phone (E.164)</td><td><code>phoneE164</code></td></tr>
+<tr><td>Website</td><td><code>website</code></td></tr>
+<tr><td>Country</td><td><code>country</code></td></tr>
+<tr><td>Merged Record IDs</td><td><code>mergedRecordIds</code></td></tr>
+<tr><td>Run ID</td><td><code>runId</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Know when new duplicates show up <span class="muted">(every week)</span></li>
+<li>Tidy up company names every week <span class="muted">(every week)</span></li>
+<li>Get a list of contacts to complete <span class="muted">(every week)</span></li>
+<li>Follow new contacts at the top <span class="muted">(every week)</span></li>
+<li>Set shared inboxes aside <span class="muted">(every week)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor start: $0.001 per run for each GB of memory</li>
+<li>CRM Record Processed: $1.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~crm-hygiene-deduplication-engine/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -94,48 +153,39 @@
   &quot;fuzzyThreshold&quot;: 0.85,
   &quot;maxRecords&quot;: 1000
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>csvUrl</code></td>
-        <td>string</td>
-        <td>Optional public HTTP(S) URL to an RFC-4180 CSV file containing CRM contact records.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>Optional Apify Dataset ID to read raw CRM records from instead of passing records inline.</td>
-      </tr>
-<tr>
-        <td><code>records</code></td>
-        <td>array</td>
-        <td>Array of raw CRM contact objects to clean and deduplicate.</td>
-      </tr>
-<tr>
-        <td><code>defaultCountryCode</code></td>
-        <td>string</td>
-        <td>Default ISO 3166-1 alpha-2 country code used when formatting local phone numbers to E.164.</td>
-      </tr>
-<tr>
-        <td><code>fuzzyThreshold</code></td>
-        <td>number</td>
-        <td>Minimum Dice bigram similarity (0.0 to 1.0) required to merge contacts sharing the same canonical domain.</td>
-      </tr>
-<tr>
-        <td><code>maxRecords</code></td>
-        <td>integer</td>
-        <td>Safety cap on the number of input records processed in a single batch run (1 to 100000).</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Optional pipeline correlation or Apify run ID attached to every output Golden Record.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>csvUrl</code></td><td>string</td><td>Optional public HTTP(S) URL to an RFC-4180 CSV file containing CRM contact records.</td></tr>
+<tr><td><code>records</code></td><td>array</td><td>Array of raw CRM contact objects to clean and deduplicate.</td></tr>
+<tr><td><code>defaultCountryCode</code></td><td>string</td><td>Default ISO 3166-1 alpha-2 country code used when formatting local phone numbers to E.164.</td></tr>
+<tr><td><code>fuzzyThreshold</code></td><td>number</td><td>Minimum Dice bigram similarity (0.0 to 1.0) required to merge contacts sharing the same canonical domain.</td></tr>
+<tr><td><code>maxRecords</code></td><td>integer</td><td>Safety cap on the number of input records processed in a single batch run (1 to 100000).</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/crm-hygiene-deduplication-engine</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/sales-revops/crm-hygiene-deduplication-engine" rel="noopener">Find and merge duplicate CRM contacts with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/sales-revops/crm-hygiene-deduplication-engine" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/crm-hygiene-deduplication-engine" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../email-list-hygiene/">Clean and verify an email list</a></li>
+<li><a href="../crm-account-research-agent/">Research CRM accounts before sales calls</a></li>
+<li><a href="../cross-border-landed-cost-engine/">Calculate landed cost and margin for cross-border sales</a></li>
+<li><a href="../github-emerging-repositories-radar/">Find fast-growing GitHub repositories</a></li>
+<li><a href="../global-corporate-ownership-resolver/">Look up company ownership and beneficial owners</a></li>
+<li><a href="../job-posting-age-anomaly-detector/">Find old and reposted job ads</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

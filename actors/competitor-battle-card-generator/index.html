@@ -1,56 +1,104 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Competitor Battle Card Generator — TroveVault Apify Actor</title>
-  <meta name="description" content="Generate structured, evidence-backed sales battle cards comparing any two companies. Extract public pricing, positioning, security, and ecosystem signals into J" />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/competitor-battle-card-generator/" />
-  <meta property="og:title" content="Competitor Battle Card Generator" />
-  <meta property="og:description" content="Generate structured, evidence-backed sales battle cards comparing any two companies. Extract public pricing, positioning, security, and ecosystem signals into J" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/competitor-battle-card-generator/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Competitor Battle Card Generator","applicationCategory":"Sales Ops & Revenue Intelligence","operatingSystem":"Cloud / Apify","description":"Generate structured, evidence-backed sales battle cards comparing any two companies. Extract public pricing, positioning, security, and ecosystem signals into JSON, Markdown, and neutral HTML. Export data, run via API, schedule and monitor runs, or integrate with other tools.","url":"https://apify.com/trovevault/competitor-battle-card-generator?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=competitor-battle-card-generator","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Create sales battle cards for competitors | TroveVault</title>
+<meta name="description" content="Generate structured, evidence-backed sales battle cards comparing any two companies." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/competitor-battle-card-generator/" />
+<meta property="og:title" content="Create sales battle cards for competitors" />
+<meta property="og:description" content="Generate structured, evidence-backed sales battle cards comparing any two companies." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/competitor-battle-card-generator/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Competitor Battle Card Generator","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Generate structured, evidence-backed sales battle cards comparing any two companies. Extract public pricing, positioning, security, and ecosystem signals into JSON, Markdown, and neutral HTML. Export data, run via API, schedule and monitor runs, or integrate with other tools.","url":"https://trovevault.github.io/hub/actors/competitor-battle-card-generator/","sameAs":"https://apify.com/trovevault/competitor-battle-card-generator","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Competitor Battle Card Generator","item":"https://trovevault.github.io/hub/actors/competitor-battle-card-generator/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Sales Ops &amp; Revenue Intelligence</div>
-  <div class="card">
-    <div>
-      <span class="badge">sales-revops</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Competitor Battle Card Generator</h1>
-    <p>Generate structured, evidence-backed sales battle cards comparing any two companies. Extract public pricing, positioning, security, and ecosystem signals into JSON, Markdown, and neutral HTML. Export data, run via API, schedule and monitor runs, or integrate with other tools.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/competitor-battle-card-generator</code></p>
-    <a class="cta" href="https://apify.com/trovevault/competitor-battle-card-generator?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=competitor-battle-card-generator" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-competitor-battle-card-generator": {
-      "url": "https://mcp.apify.com/?actors=trovevault/competitor-battle-card-generator"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~competitor-battle-card-generator/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Sales Ops &amp; Revenue Intelligence</nav>
+<main>
+<section class="card">
+<h1>Create sales battle cards for competitors</h1>
+<p>Generate structured, evidence-backed sales battle cards comparing any two companies. Extract public pricing, positioning, security, and ecosystem signals into JSON, Markdown, and neutral HTML. Export data, run via API, schedule and monitor runs, or integrate with other tools.</p>
+<p>Competitor Battle Card Generator runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/competitor-battle-card-generator?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=competitor-battle-card-generator" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Say something your rival can’t</h3>
+<p>You write the text for a product site. Your homepage could belong to anyone. Rewrite the parts that sound alike.</p>
+<h3>Give them facts they can check</h3>
+<p>You train new salespeople. “Who told you that?” asks the customer. Keep the link next to each fact.</p>
+<h3>Compare two tools fairly</h3>
+<p>You’re choosing software for your team. Both websites promise the same things. Ask about the topics that aren’t even.</p>
+<h3>Prepare people for honest questions</h3>
+<p>You lead a sales team. Cards that say you win at everything. Practice the even topics.</p>
+<h3>Get a card done before the meeting</h3>
+<p>You’re the only marketer at a startup. Two websites to read, and one free hour. Spend the hour on your own notes.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>On which topics do rival products come out even?</li>
+<li>Where do the facts in these battle cards come from?</li>
+<li>Which of these rivals are the most alike?</li>
+<li>How often does one rival clearly come out ahead?</li>
+<li>Make a battle card for each of these rivals.</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Your company</td><td><code>myCompanyName</code></td></tr>
+<tr><td>Competitor</td><td><code>competitorName</code></td></tr>
+<tr><td>Even topics</td><td><code>scoreboard.even</code></td></tr>
+<tr><td>Sources read</td><td><code>evidenceCount</code></td></tr>
+<tr><td>To double-check</td><td><code>scoreboard.verify</code></td></tr>
+<tr><td>Pages compared</td><td><code>scoreboard.sourcesAnalyzed</code></td></tr>
+<tr><td>Persona</td><td><code>targetPersona</code></td></tr>
+<tr><td>Use Case</td><td><code>useCase</code></td></tr>
+<tr><td>Mode</td><td><code>synthesisMode</code></td></tr>
+<tr><td>Summary</td><td><code>summary</code></td></tr>
+<tr><td>Generated At</td><td><code>generatedAt</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Know when you sound too much like a rival <span class="muted">(every month)</span></li>
+<li>See cards with facts to double-check <span class="muted">(every week)</span></li>
+<li>Get a fresh card when it’s based on enough <span class="muted">(every month)</span></li>
+<li>Spot topics where a rival looks stronger <span class="muted">(every week)</span></li>
+<li>Spot cards that need more sources <span class="muted">(every week)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor start: $0.001 per run for each GB of memory</li>
+<li>Battle Card Generated: $5.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~competitor-battle-card-generator/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -61,73 +109,49 @@
   &quot;targetPersona&quot;: &quot;Head of E-Commerce&quot;,
   &quot;useCase&quot;: &quot;Direct-to-consumer store launch&quot;
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>myCompanyName</code></td>
-        <td>string</td>
-        <td>Sets your company or product name on the battle card. Format: plain text string. Examples: &#39;Shopify&#39;, &#39;HubSpot&#39;, &#39;Stripe&#39;, &#39;Acme Cloud&#39;. When empty, falls back to myCompany.name if provided.</td>
-      </tr>
-<tr>
-        <td><code>myCompanyWebsite</code></td>
-        <td>string</td>
-        <td>Public website URL of your company used to extract positioning, pricing, and security signals. Format: full https URL or domain. Examples: &#39;https://www.shopify.com&#39;, &#39;https://hubspot.com&#39;, &#39;https://stripe.com&#39;. When empty, only user-supplied strengths and notes are used.</td>
-      </tr>
-<tr>
-        <td><code>competitorName</code></td>
-        <td>string</td>
-        <td>Sets the competitor company or product name to evaluate. Format: plain text string. Examples: &#39;WooCommerce&#39;, &#39;Salesforce&#39;, &#39;Adyen&#39;, &#39;LegacyFlow&#39;. When empty, falls back to competitor.name if provided.</td>
-      </tr>
-<tr>
-        <td><code>competitorWebsite</code></td>
-        <td>string</td>
-        <td>Public website URL of the competitor used to read public homepage, pricing, features, and security pages. Format: full https URL or domain. Examples: &#39;https://woocommerce.com&#39;, &#39;https://salesforce.com&#39;, &#39;https://adyen.com&#39;. When empty, relies on notesOrReviewSnippets.</td>
-      </tr>
-<tr>
-        <td><code>targetPersona</code></td>
-        <td>string</td>
-        <td>Tailors discovery questions and executive framing to the buyer role. Format: job title string. Examples: &#39;Head of E-Commerce&#39;, &#39;VP of Revenue Operations&#39;, &#39;IT Security Director&#39;, &#39;CFO&#39;. When empty, generates general executive discovery questions.</td>
-      </tr>
-<tr>
-        <td><code>useCase</code></td>
-        <td>string</td>
-        <td>Focuses the quick pitch and discovery questions on one buying scenario. Format: short phrase. Examples: &#39;Direct-to-consumer store launch&#39;, &#39;CRM deduplication&#39;, &#39;Global checkout expansion&#39;. When empty, covers general product comparison.</td>
-      </tr>
-<tr>
-        <td><code>claimToCheck</code></td>
-        <td>string</td>
-        <td>Evaluates a prospect-reported competitor claim against collected evidence. Format: plain text sentence. Examples: &#39;WooCommerce is completely free with no monthly fees&#39;, &#39;Competitor includes SOC 2 Type II compliance&#39;, &#39;Setup takes under 10 minutes&#39;. When empty, claim verification is skipped.</td>
-      </tr>
-<tr>
-        <td><code>myKeyStrengths</code></td>
-        <td>array</td>
-        <td>Highlights your team&#39;s strongest differentiators in Where We Win and the Quick Pitch. Format: list of short bullet strings, one per line. Examples: &#39;Managed hosting and PCI compliance&#39;, &#39;15-minute self-serve onboarding&#39;, &#39;Transparent monthly pricing&#39;. When empty, strengths are inferred from your public pages.</td>
-      </tr>
-<tr>
-        <td><code>notesOrReviewSnippets</code></td>
-        <td>string</td>
-        <td>Adds first-hand call notes, buyer quotes, or public review excerpts as numbered evidence. Format: plain text paragraph. Examples: &#39;Prospect noted 6-week onboarding&#39;, &#39;Review mentions high extension fees&#39;, &#39;Buyer needs EU GDPR residency&#39;. When empty, only public web pages and profile fields are used.</td>
-      </tr>
-<tr>
-        <td><code>fetchPublicPages</code></td>
-        <td>boolean</td>
-        <td>Controls whether the Actor fetches public homepage, pricing, features, and security pages. Format: boolean. Examples: true (live web extraction), false (offline mode using only supplied text). Defaults to true.</td>
-      </tr>
-<tr>
-        <td><code>llmApiKey</code></td>
-        <td>string</td>
-        <td>Optional secret API key for an OpenAI-compatible LLM provider. Format: secret bearer key string. Examples: &#39;sk-proj-...&#39;, &#39;sk-or-v1-...&#39;. When empty, runs in fast deterministic signal-extraction mode.</td>
-      </tr>
-<tr>
-        <td><code>llmBaseUrl</code></td>
-        <td>string</td>
-        <td>Base URL for OpenAI-compatible chat completions when llmApiKey is set. Format: https URL without trailing slash. Examples: &#39;https://api.openai.com/v1&#39;, &#39;https://openrouter.ai/api/v1&#39;. Defaults to https://api.openai.com/v1.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>myCompanyName</code></td><td>string</td><td>Sets your company or product name on the battle card. Format: plain text string. Examples: &#39;Shopify&#39;, &#39;HubSpot&#39;, &#39;Stripe&#39;, &#39;Acme Cloud&#39;. When empty, falls back to myCompany.name if provided.</td></tr>
+<tr><td><code>myCompanyWebsite</code></td><td>string</td><td>Public website URL of your company used to extract positioning, pricing, and security signals. Format: full https URL or domain. Examples: &#39;https://www.shopify.com&#39;, &#39;https://hubspot.com&#39;, &#39;https://stripe.com&#39;.</td></tr>
+<tr><td><code>competitorName</code></td><td>string</td><td>Sets the competitor company or product name to evaluate. Format: plain text string. Examples: &#39;WooCommerce&#39;, &#39;Salesforce&#39;, &#39;Adyen&#39;, &#39;LegacyFlow&#39;. When empty, falls back to competitor.name if provided.</td></tr>
+<tr><td><code>competitorWebsite</code></td><td>string</td><td>Public website URL of the competitor used to read public homepage, pricing, features, and security pages. Format: full https URL or domain. Examples: &#39;https://woocommerce.com&#39;, &#39;https://salesforce.com&#39;, &#39;https://adyen.com&#39;.</td></tr>
+<tr><td><code>targetPersona</code></td><td>string</td><td>Tailors discovery questions and executive framing to the buyer role. Format: job title string. Examples: &#39;Head of E-Commerce&#39;, &#39;VP of Revenue Operations&#39;, &#39;IT Security Director&#39;, &#39;CFO&#39;. When empty, generates general executive discovery questions.</td></tr>
+<tr><td><code>useCase</code></td><td>string</td><td>Focuses the quick pitch and discovery questions on one buying scenario. Format: short phrase. Examples: &#39;Direct-to-consumer store launch&#39;, &#39;CRM deduplication&#39;, &#39;Global checkout expansion&#39;. When empty, covers general product comparison.</td></tr>
+<tr><td><code>claimToCheck</code></td><td>string</td><td>Evaluates a prospect-reported competitor claim against collected evidence. Format: plain text sentence. Examples: &#39;WooCommerce is completely free with no monthly fees&#39;, &#39;Competitor includes SOC 2 Type II compliance&#39;, &#39;Setup takes under 10 minutes&#39;.</td></tr>
+<tr><td><code>myKeyStrengths</code></td><td>array</td><td>Highlights your team&#39;s strongest differentiators in Where We Win and the Quick Pitch. Format: list of short bullet strings, one per line. Examples: &#39;Managed hosting and PCI compliance&#39;, &#39;15-minute self-serve onboarding&#39;, &#39;Transparent monthly pricing&#39;.</td></tr>
+<tr><td><code>notesOrReviewSnippets</code></td><td>string</td><td>Adds first-hand call notes, buyer quotes, or public review excerpts as numbered evidence. Format: plain text paragraph. Examples: &#39;Prospect noted 6-week onboarding&#39;, &#39;Review mentions high extension fees&#39;, &#39;Buyer needs EU GDPR residency&#39;.</td></tr>
+<tr><td><code>fetchPublicPages</code></td><td>boolean</td><td>Controls whether the Actor fetches public homepage, pricing, features, and security pages. Format: boolean. Examples: true (live web extraction), false (offline mode using only supplied text). Defaults to true.</td></tr>
+<tr><td><code>llmApiKey</code></td><td>string</td><td>Optional secret API key for an OpenAI-compatible LLM provider. Format: secret bearer key string. Examples: &#39;sk-proj-...&#39;, &#39;sk-or-v1-...&#39;. When empty, runs in fast deterministic signal-extraction mode.</td></tr>
+<tr><td><code>llmBaseUrl</code></td><td>string</td><td>Base URL for OpenAI-compatible chat completions when llmApiKey is set. Format: https URL without trailing slash. Examples: &#39;https://api.openai.com/v1&#39;, &#39;https://openrouter.ai/api/v1&#39;. Defaults to https://api.openai.com/v1.</td></tr>
+<tr><td><code>llmModel</code></td><td>string</td><td>Model identifier used when llmApiKey is provided. Format: provider model ID string. Examples: &#39;gpt-4o-mini&#39;, &#39;gpt-4o&#39;, &#39;anthropic/claude-3.5-sonnet&#39;. Defaults to gpt-4o-mini.</td></tr>
+<tr><td><code>includeHtml</code></td><td>boolean</td><td>Saves a standalone monochrome HTML battle card to BATTLE_CARD.html in Key-Value Store. Format: boolean. Examples: true, false. Defaults to true.</td></tr>
+<tr><td><code>includeMarkdown</code></td><td>boolean</td><td>Saves a copy-paste Markdown battle card to BATTLE_CARD.md in Key-Value Store. Format: boolean. Examples: true, false. Defaults to true.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/competitor-battle-card-generator</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/sales-revops/competitor-battle-card-generator" rel="noopener">Create sales battle cards for competitors with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/sales-revops/competitor-battle-card-generator" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/competitor-battle-card-generator" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../competitor-intelligence-scraper---funnel-pricing-conversion/">Analyze competitor websites, pricing, and funnels</a></li>
+<li><a href="../executive-pdf-report-generator/">Turn data into a branded PDF report</a></li>
+<li><a href="../pokemon-card-price-analyzer/">Check Pokémon card prices</a></li>
+<li><a href="../competitor-ads-scraper/">Find competitor ads on Google, Meta, TikTok, and LinkedIn</a></li>
+<li><a href="../conference-events-scout/">Find industry conferences and events</a></li>
+<li><a href="../crm-account-research-agent/">Research CRM accounts before sales calls</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

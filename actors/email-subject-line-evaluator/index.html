@@ -1,56 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Email Subject Line A/B Test Evaluator — TroveVault Apify Actor</title>
-  <meta name="description" content="Compare and rank email subject lines by clarity, specificity, attention, mobile fit, trust, and context, then generate a controlled A/B test pair." />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/email-subject-line-evaluator/" />
-  <meta property="og:title" content="Email Subject Line A/B Test Evaluator" />
-  <meta property="og:description" content="Compare and rank email subject lines by clarity, specificity, attention, mobile fit, trust, and context, then generate a controlled A/B test pair." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/email-subject-line-evaluator/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Email Subject Line A/B Test Evaluator","applicationCategory":"Agent-to-Agent & MCP Infrastructure","operatingSystem":"Cloud / Apify","description":"Compare and rank email subject lines by clarity, specificity, attention, mobile fit, trust, and context, then generate a controlled A/B test pair.","url":"https://apify.com/trovevault/email-subject-line-evaluator?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=email-subject-line-evaluator","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Compare and score email subject lines | TroveVault</title>
+<meta name="description" content="Compare and rank email subject lines by clarity, specificity, attention, mobile fit, trust, and context, then generate a controlled A/B test pair." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/email-subject-line-evaluator/" />
+<meta property="og:title" content="Compare and score email subject lines" />
+<meta property="og:description" content="Compare and rank email subject lines by clarity, specificity, attention, mobile fit, trust, and context, then generate a controlled A/B test pair." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/email-subject-line-evaluator/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Email Subject Line A/B Test Evaluator","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Compare and rank email subject lines by clarity, specificity, attention, mobile fit, trust, and context, then generate a controlled A/B test pair.","url":"https://trovevault.github.io/hub/actors/email-subject-line-evaluator/","sameAs":"https://apify.com/trovevault/email-subject-line-evaluator","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Email Subject Line A/B Test Evaluator","item":"https://trovevault.github.io/hub/actors/email-subject-line-evaluator/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / Agent-to-Agent &amp; MCP Infrastructure</div>
-  <div class="card">
-    <div>
-      <span class="badge">agent-infra</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>Email Subject Line A/B Test Evaluator</h1>
-    <p>Compare and rank email subject lines by clarity, specificity, attention, mobile fit, trust, and context, then generate a controlled A/B test pair.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/email-subject-line-evaluator</code></p>
-    <a class="cta" href="https://apify.com/trovevault/email-subject-line-evaluator?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=email-subject-line-evaluator" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-email-subject-line-evaluator": {
-      "url": "https://mcp.apify.com/?actors=trovevault/email-subject-line-evaluator"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~email-subject-line-evaluator/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / Agent-to-Agent &amp; MCP Infrastructure</nav>
+<main>
+<section class="card">
+<h1>Compare and score email subject lines</h1>
+<p>Compare and rank email subject lines by clarity, specificity, attention, mobile fit, trust, and context, then generate a controlled A/B test pair.</p>
+<p>Email Subject Line A/B Test Evaluator runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/email-subject-line-evaluator?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=email-subject-line-evaluator" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Pick two lines worth testing</h3>
+<p>You write emails for a shop. The team argues about every line. Test the top two.</p>
+<h3>Keep the whole line visible</h3>
+<p>You write for people on phones. Your screen is wider than theirs. Move the offer to the front.</p>
+<h3>Mix up your subject lines</h3>
+<p>You plan a month of emails. You repeat the same trick. Write the patterns you’re missing.</p>
+<h3>Make the offer clear in a second</h3>
+<p>You email busy customers. Clever lines confuse people. Choose clear over clever.</p>
+<h3>Sound like a person, not like spam</h3>
+<p>You send offers to past customers. It’s hard to judge your own words. Rewrite the pushy ones.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Rank my 12 subject lines for a summer sale.</li>
+<li>Which of my subject lines are too long for a phone?</li>
+<li>What patterns do my subject lines use?</li>
+<li>Which of my subject lines are the clearest?</li>
+<li>Do any of my subject lines sound pushy?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Subject line</td><td><code>subjectLine</code></td></tr>
+<tr><td>Score</td><td><code>comparativeScore</code></td></tr>
+<tr><td>Rank</td><td><code>rank</code></td></tr>
+<tr><td>Clarity</td><td><code>clarityScore</code></td></tr>
+<tr><td>Attention</td><td><code>attentionScore</code></td></tr>
+<tr><td>Trust</td><td><code>trustScore</code></td></tr>
+<tr><td>Characters</td><td><code>characterCount</code></td></tr>
+<tr><td>Words</td><td><code>wordCount</code></td></tr>
+<tr><td>Fits on mobile</td><td><code>mobileFitScore</code></td></tr>
+<tr><td>Specific</td><td><code>specificityScore</code></td></tr>
+<tr><td>Risk of spam filter</td><td><code>deliverabilityRisk</code></td></tr>
+<tr><td>Recommendation</td><td><code>recommendation</code></td></tr>
+<tr><td>Patterns</td><td><code>patternFamilies</code></td></tr>
+<tr><td>Emojis</td><td><code>emojiCount</code></td></tr>
+<tr><td>Personalization</td><td><code>personalizationType</code></td></tr>
+<tr><td>Context fit</td><td><code>contextFitScore</code></td></tr>
+<tr><td>Strengths</td><td><code>strengths</code></td></tr>
+<tr><td>Risks</td><td><code>risks</code></td></tr>
+<tr><td>Evidence signals</td><td><code>evidenceSignals</code></td></tr>
+<tr><td>Test hypothesis</td><td><code>testHypothesis</code></td></tr>
+<tr><td>Recommended variant</td><td><code>recommendedVariant</code></td></tr>
+<tr><td>Campaign type</td><td><code>campaignType</code></td></tr>
+<tr><td>Industry</td><td><code>industry</code></td></tr>
+<tr><td>Audience</td><td><code>audienceContext</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Get the best lines from every new batch <span class="muted">(every day)</span></li>
+<li>Catch long subject lines before they go out <span class="muted">(every day)</span></li>
+<li>Collect lines that lead with an offer <span class="muted">(every week)</span></li>
+<li>Keep only the clear subject lines <span class="muted">(every day)</span></li>
+<li>Get pushy lines back for a rewrite <span class="muted">(every day)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+<li>Subject: $1.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~email-subject-line-evaluator/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -64,48 +125,39 @@
   &quot;audienceContext&quot;: &quot;existing_customers&quot;,
   &quot;campaignTopic&quot;: &quot;20% off the summer collection until Sunday&quot;
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>subjectLines</code> <span class="badge">required</span></td>
-        <td>array</td>
-        <td>Enter 2–50 subject line variants, one per line. Use the exact personalization tokens that your email platform will receive, such as {{first_name}} or *|FNAME|*.</td>
-      </tr>
-<tr>
-        <td><code>campaignType</code> <span class="badge">required</span></td>
-        <td>string</td>
-        <td>Choose the email workflow these subject lines belong to. This changes context scoring and test recommendations.</td>
-      </tr>
-<tr>
-        <td><code>industry</code> <span class="badge">required</span></td>
-        <td>string</td>
-        <td>Select the closest industry. Industry is used only where the evidence supports a contextual difference; it is not treated as a universal benchmark.</td>
-      </tr>
-<tr>
-        <td><code>audienceContext</code> <span class="badge">required</span></td>
-        <td>string</td>
-        <td>Describe the recipient relationship. Change this when the same campaign could be sent to prospects, active subscribers, customers, or inactive contacts.</td>
-      </tr>
-<tr>
-        <td><code>campaignTopic</code></td>
-        <td>string</td>
-        <td>Briefly state what the email contains, for example “20% off the summer collection until Sunday”. This helps the Actor judge clarity and produce a safer rewrite without inventing an offer.</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>Push the same evaluation rows into an existing Apify dataset in addition to this run&#39;s default dataset.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Attach your own workflow or upstream run identifier to every output row.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>subjectLines</code> <span class="badge">required</span></td><td>array</td><td>Enter 2–50 subject line variants, one per line. Use the exact personalization tokens that your email platform will receive, such as {{first_name}} or *|FNAME|*.</td></tr>
+<tr><td><code>campaignType</code> <span class="badge">required</span></td><td>string</td><td>Choose the email workflow these subject lines belong to. This changes context scoring and test recommendations.</td></tr>
+<tr><td><code>industry</code> <span class="badge">required</span></td><td>string</td><td>Select the closest industry. Industry is used only where the evidence supports a contextual difference; it is not treated as a universal benchmark.</td></tr>
+<tr><td><code>audienceContext</code> <span class="badge">required</span></td><td>string</td><td>Describe the recipient relationship. Change this when the same campaign could be sent to prospects, active subscribers, customers, or inactive contacts.</td></tr>
+<tr><td><code>campaignTopic</code></td><td>string</td><td>Briefly state what the email contains, for example “20% off the summer collection until Sunday”. This helps the Actor judge clarity and produce a safer rewrite without inventing an offer.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/email-subject-line-evaluator</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/agent-infra/email-subject-line-evaluator" rel="noopener">Compare and score email subject lines with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/agent-infra/email-subject-line-evaluator" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/email-subject-line-evaluator" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../email-domain-blacklist-checker/">Check if an email domain is blacklisted</a></li>
+<li><a href="../email-list-hygiene/">Clean and verify an email list</a></li>
+<li><a href="../f1-race-history/">Get Formula 1 race results by driver or team</a></li>
+<li><a href="../golf-tournament-history/">Get golf results from PGA, LPGA, DP World, and LIV</a></li>
+<li><a href="../mcp-server-risk-auditor/">Audit MCP servers for security risks</a></li>
+<li><a href="../mcp-tool-description-optimizer/">Improve MCP tool descriptions for AI agents</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

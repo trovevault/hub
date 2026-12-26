@@ -1,56 +1,75 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>E-Commerce Checkout &amp; Conversion Pixel Synthetic Monitor — TroveVault Apify Actor</title>
-  <meta name="description" content="Synthetically test e-commerce product-to-checkout flows in Chromium, catching JS errors, broken buttons, and missing Meta/GA4/GTM/TikTok/Klaviyo pixels without " />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/ecommerce-checkout-pixel-monitor/" />
-  <meta property="og:title" content="E-Commerce Checkout &amp; Conversion Pixel Synthetic Monitor" />
-  <meta property="og:description" content="Synthetically test e-commerce product-to-checkout flows in Chromium, catching JS errors, broken buttons, and missing Meta/GA4/GTM/TikTok/Klaviyo pixels without " />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/ecommerce-checkout-pixel-monitor/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"E-Commerce Checkout & Conversion Pixel Synthetic Monitor","applicationCategory":"E-Commerce Ops, Catalog & Margin","operatingSystem":"Cloud / Apify","description":"Synthetically test e-commerce product-to-checkout flows in Chromium, catching JS errors, broken buttons, and missing Meta/GA4/GTM/TikTok/Klaviyo pixels without placing orders.","url":"https://apify.com/trovevault/ecommerce-checkout-pixel-monitor?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=ecommerce-checkout-pixel-monitor","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Check that checkout and conversion pixels work | TroveVault</title>
+<meta name="description" content="Synthetically test e-commerce product-to-checkout flows in Chromium, catching JS errors, broken buttons, and missing Meta/GA4/GTM/TikTok/Klaviyo pixels..." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/ecommerce-checkout-pixel-monitor/" />
+<meta property="og:title" content="Check that checkout and conversion pixels work" />
+<meta property="og:description" content="Synthetically test e-commerce product-to-checkout flows in Chromium, catching JS errors, broken buttons, and missing Meta/GA4/GTM/TikTok/Klaviyo pixels..." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/ecommerce-checkout-pixel-monitor/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"E-Commerce Checkout & Conversion Pixel Synthetic Monitor","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Synthetically test e-commerce product-to-checkout flows in Chromium, catching JS errors, broken buttons, and missing Meta/GA4/GTM/TikTok/Klaviyo pixels without placing orders.","url":"https://trovevault.github.io/hub/actors/ecommerce-checkout-pixel-monitor/","sameAs":"https://apify.com/trovevault/ecommerce-checkout-pixel-monitor","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"E-Commerce Checkout & Conversion Pixel Synthetic Monitor","item":"https://trovevault.github.io/hub/actors/ecommerce-checkout-pixel-monitor/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / E-Commerce Ops, Catalog &amp; Margin</div>
-  <div class="card">
-    <div>
-      <span class="badge">ecommerce-ops</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>E-Commerce Checkout &amp; Conversion Pixel Synthetic Monitor</h1>
-    <p>Synthetically test e-commerce product-to-checkout flows in Chromium, catching JS errors, broken buttons, and missing Meta/GA4/GTM/TikTok/Klaviyo pixels without placing orders.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/ecommerce-checkout-pixel-monitor</code></p>
-    <a class="cta" href="https://apify.com/trovevault/ecommerce-checkout-pixel-monitor?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=ecommerce-checkout-pixel-monitor" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-ecommerce-checkout-pixel-monitor": {
-      "url": "https://mcp.apify.com/?actors=trovevault/ecommerce-checkout-pixel-monitor"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~ecommerce-checkout-pixel-monitor/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / E-Commerce Ops, Catalog &amp; Margin</nav>
+<main>
+<section class="card">
+<h1>Check that checkout and conversion pixels work</h1>
+<p>Synthetically test e-commerce product-to-checkout flows in Chromium, catching JS errors, broken buttons, and missing Meta/GA4/GTM/TikTok/Klaviyo pixels without placing orders.</p>
+<p>E-Commerce Checkout &amp; Conversion Pixel Synthetic Monitor runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/ecommerce-checkout-pixel-monitor?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=ecommerce-checkout-pixel-monitor" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Product URL</td><td><code>productUrl</code></td></tr>
+<tr><td>Platform</td><td><code>detectedPlatform</code></td></tr>
+<tr><td>Status</td><td><code>status</code></td></tr>
+<tr><td>Health Score</td><td><code>healthScore</code></td></tr>
+<tr><td>Flow Steps</td><td><code>steps</code></td></tr>
+<tr><td>Timings (ms)</td><td><code>timingsMs</code></td></tr>
+<tr><td>Expected Pixels</td><td><code>expectedPixels</code></td></tr>
+<tr><td>Detected Pixels</td><td><code>detectedPixels</code></td></tr>
+<tr><td>Missing Pixels</td><td><code>missingPixels</code></td></tr>
+<tr><td>Pixel Events</td><td><code>pixelEvents</code></td></tr>
+<tr><td>Console Errors</td><td><code>consoleErrors</code></td></tr>
+<tr><td>Page Errors</td><td><code>pageErrors</code></td></tr>
+<tr><td>Failed Requests</td><td><code>failedRequests</code></td></tr>
+<tr><td>Screenshots</td><td><code>screenshots</code></td></tr>
+<tr><td>Warnings</td><td><code>warnings</code></td></tr>
+<tr><td>Checked At</td><td><code>checkedAt</code></td></tr>
+<tr><td>Run ID</td><td><code>runId</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor start: $0.001 per run for each GB of memory</li>
+<li>Checkout &amp; Pixel Flow Checked: $3.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~ecommerce-checkout-pixel-monitor/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -64,58 +83,41 @@
     &quot;gtm&quot;
   ]
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>productUrls</code></td>
-        <td>array</td>
-        <td>List of product page URLs to monitor. Used when Custom storefronts (JSON) is empty.</td>
-      </tr>
-<tr>
-        <td><code>platform</code></td>
-        <td>string</td>
-        <td>E-commerce platform used for selector matching and fallback cart/checkout paths.</td>
-      </tr>
-<tr>
-        <td><code>expectedPixels</code></td>
-        <td>array</td>
-        <td>Conversion pixel providers expected to fire during the checkout flow. Missing pixels lower the health score and mark the storefront as degraded.</td>
-      </tr>
-<tr>
-        <td><code>captureScreenshots</code></td>
-        <td>boolean</td>
-        <td>Save PNG screenshots for each step (product load, add to cart, checkout load) to the Key-Value Store.</td>
-      </tr>
-<tr>
-        <td><code>storefronts</code></td>
-        <td>array</td>
-        <td>Optional list of storefront objects for custom flows. Each entry requires productUrl and optionally platform, addToCartSelector, cartUrl, checkoutSelector, expectedPixels, captureScreenshots, and timeoutMs.</td>
-      </tr>
-<tr>
-        <td><code>maxStorefronts</code></td>
-        <td>integer</td>
-        <td>Safety cap on the number of storefronts checked in a single batch run (1 to 1000).</td>
-      </tr>
-<tr>
-        <td><code>timeoutMs</code></td>
-        <td>integer</td>
-        <td>Default navigation and selector timeout in milliseconds per step (5000 to 120000).</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>Optional Apify Dataset ID to also push storefront health records to (in addition to the default dataset).</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Optional pipeline correlation run ID attached to every output record.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>productUrls</code></td><td>array</td><td>List of product page URLs to monitor. Used when Custom storefronts (JSON) is empty.</td></tr>
+<tr><td><code>platform</code></td><td>string</td><td>E-commerce platform used for selector matching and fallback cart/checkout paths.</td></tr>
+<tr><td><code>expectedPixels</code></td><td>array</td><td>Conversion pixel providers expected to fire during the checkout flow. Missing pixels lower the health score and mark the storefront as degraded.</td></tr>
+<tr><td><code>captureScreenshots</code></td><td>boolean</td><td>Save PNG screenshots for each step (product load, add to cart, checkout load) to the Key-Value Store.</td></tr>
+<tr><td><code>storefronts</code></td><td>array</td><td>Optional list of storefront objects for custom flows. Each entry requires productUrl and optionally platform, addToCartSelector, cartUrl, checkoutSelector, expectedPixels, captureScreenshots, and timeoutMs.</td></tr>
+<tr><td><code>maxStorefronts</code></td><td>integer</td><td>Safety cap on the number of storefronts checked in a single batch run (1 to 1000).</td></tr>
+<tr><td><code>timeoutMs</code></td><td>integer</td><td>Default navigation and selector timeout in milliseconds per step (5000 to 120000).</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/ecommerce-checkout-pixel-monitor</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/ecommerce-ops/ecommerce-checkout-pixel-monitor" rel="noopener">Check that checkout and conversion pixels work with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/ecommerce-ops/ecommerce-checkout-pixel-monitor" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/ecommerce-checkout-pixel-monitor" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../ecommerce-migration-risk-auditor/">Audit an online store before a platform migration</a></li>
+<li><a href="../ecommerce-theme-detector/">Detect the theme of Shopify and other online stores</a></li>
+<li><a href="../ad-pixel-id-extractor/">Find Facebook, TikTok, and Google ad pixel IDs on any website</a></li>
+<li><a href="../quarterly-earnings-monitor/">Track quarterly earnings reports</a></li>
+<li><a href="../us-ev-charger-area-monitor/">Find EV charging stations in any US area</a></li>
+<li><a href="../multi-llm-geo-citation-monitor/">Track brand mentions in ChatGPT and other AI answers</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

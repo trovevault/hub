@@ -1,56 +1,115 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>GEO &amp; AI-Readiness Auditor — TroveVault Apify Actor</title>
-  <meta name="description" content="Audit any domain for Generative Engine Optimization (GEO): llms.txt, AI crawler robots.txt rules, Schema.org JSON-LD, and JS-off readability." />
-  <link rel="canonical" href="https://trovevault.github.io/hub/actors/geo-ai-readiness-auditor/" />
-  <meta property="og:title" content="GEO &amp; AI-Readiness Auditor" />
-  <meta property="og:description" content="Audit any domain for Generative Engine Optimization (GEO): llms.txt, AI crawler robots.txt rules, Schema.org JSON-LD, and JS-off readability." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trovevault.github.io/hub/actors/geo-ai-readiness-auditor/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"GEO & AI-Readiness Auditor","applicationCategory":"RegTech, Legal & EU Compliance","operatingSystem":"Cloud / Apify","description":"Audit any domain for Generative Engine Optimization (GEO): llms.txt, AI crawler robots.txt rules, Schema.org JSON-LD, and JS-off readability.","url":"https://apify.com/trovevault/geo-ai-readiness-auditor?utm_source=hub&utm_medium=organic&utm_campaign=trovevault-growth-engine&utm_content=geo-ai-readiness-auditor","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TroveVault"}}</script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #111827; line-height: 1.6; background: #fafafa; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .crumb { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; margin-right: 6px; }
-    .cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 12px; }
-    .cta:hover { background: #1f2937; text-decoration: none; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Audit a website for AI search visibility | TroveVault</title>
+<meta name="description" content="Audit any domain for Generative Engine Optimization (GEO): llms.txt, AI crawler robots.txt rules, Schema.org JSON-LD, and JS-off readability." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/geo-ai-readiness-auditor/" />
+<meta property="og:title" content="Audit a website for AI search visibility" />
+<meta property="og:description" content="Audit any domain for Generative Engine Optimization (GEO): llms.txt, AI crawler robots.txt rules, Schema.org JSON-LD, and JS-off readability." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/geo-ai-readiness-auditor/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"GEO & AI-Readiness Auditor","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Audit any domain for Generative Engine Optimization (GEO): llms.txt, AI crawler robots.txt rules, Schema.org JSON-LD, and JS-off readability.","url":"https://trovevault.github.io/hub/actors/geo-ai-readiness-auditor/","sameAs":"https://apify.com/trovevault/geo-ai-readiness-auditor","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"GEO & AI-Readiness Auditor","item":"https://trovevault.github.io/hub/actors/geo-ai-readiness-auditor/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
 </head>
 <body>
-  <div class="crumb"><a href="../../index.html">← TroveVault Catalog</a> / RegTech, Legal &amp; EU Compliance</div>
-  <div class="card">
-    <div>
-      <span class="badge">regtech-compliance</span>
-      
-      
-      <span class="badge">MCP Ready</span>
-    </div>
-    <h1>GEO &amp; AI-Readiness Auditor</h1>
-    <p>Audit any domain for Generative Engine Optimization (GEO): llms.txt, AI crawler robots.txt rules, Schema.org JSON-LD, and JS-off readability.</p>
-    <p><strong>Actor ID:</strong> <code>trovevault/geo-ai-readiness-auditor</code></p>
-    <a class="cta" href="https://apify.com/trovevault/geo-ai-readiness-auditor?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=geo-ai-readiness-auditor" target="_blank" rel="noopener">Run on Apify Store →</a>
-  </div>
-
-  <div class="card">
-    <h2>Connect via MCP (AI Agents)</h2>
-    <pre><code>{
-  "mcpServers": {
-    "apify-geo-ai-readiness-auditor": {
-      "url": "https://mcp.apify.com/?actors=trovevault/geo-ai-readiness-auditor"
-    }
-  }
-}</code></pre>
-    <h2>Run via REST API (Sync)</h2>
-    <pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~geo-ai-readiness-auditor/run-sync-get-dataset-items" \
+<nav class="crumb"><a href="../../">All Actors</a> / RegTech, Legal &amp; EU Compliance</nav>
+<main>
+<section class="card">
+<h1>Audit a website for AI search visibility</h1>
+<p>Audit any domain for Generative Engine Optimization (GEO): llms.txt, AI crawler robots.txt rules, Schema.org JSON-LD, and JS-off readability.</p>
+<p>GEO &amp; AI-Readiness Auditor runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/geo-ai-readiness-auditor?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=geo-ai-readiness-auditor" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Help AI tools find the right page</h3>
+<p>You write docs for a software product. Nobody told you how big the file should be. Decide which pages to list.</p>
+<h3>Make sure bots can read the page</h3>
+<p>You build websites. It looks fine in your own browser. Test the page without scripts.</p>
+<h3>Describe your company to machines</h3>
+<p>You do marketing for a software company. The label list has hundreds of options. Start with the common ones.</p>
+<h3>Get ready for AI search</h3>
+<p>You own a website. Lots of advice, and no clear first step. Work on the lowest score first.</p>
+<h3>Quote a new kind of project</h3>
+<p>You’re a freelance writer. You’ve never priced a file for AI before. Charge for the right length.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>How many links do software companies put in llms.txt?</li>
+<li>How much text is on these homepages without JavaScript?</li>
+<li>Which schema.org types do software homepages use?</li>
+<li>Is apify.com ready for AI search?</li>
+<li>How long are the llms.txt files of these companies?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Site</td><td><code>domain</code></td></tr>
+<tr><td>Links in llms.txt</td><td><code>llmsTxt.linksCount</code></td></tr>
+<tr><td>Words in llms.txt</td><td><code>llmsTxt.wordCount</code></td></tr>
+<tr><td>Headings in llms.txt</td><td><code>llmsTxt.headingsCount</code></td></tr>
+<tr><td>Homepage title</td><td><code>jsOffReadability.title</code></td></tr>
+<tr><td>Words without JavaScript</td><td><code>jsOffReadability.wordCount</code></td></tr>
+<tr><td>robots.txt found</td><td><code>aiCrawlerAccess.robotsTxtPresent</code></td></tr>
+<tr><td>Sitemap listed</td><td><code>aiCrawlerAccess.sitemapInRobots</code></td></tr>
+<tr><td>Score out of 100</td><td><code>geoScore</code></td></tr>
+<tr><td>Grade</td><td><code>grade</code></td></tr>
+<tr><td>Score Breakdown</td><td><code>scoreBreakdown</code></td></tr>
+<tr><td>llms.txt</td><td><code>llmsTxt</code></td></tr>
+<tr><td>AI Crawlers</td><td><code>aiCrawlerAccess</code></td></tr>
+<tr><td>Schema.org</td><td><code>schemaOrg</code></td></tr>
+<tr><td>JS-Off Readability</td><td><code>jsOffReadability</code></td></tr>
+<tr><td>Issues</td><td><code>issues</code></td></tr>
+<tr><td>Recommended Fixes</td><td><code>recommendedFixes</code></td></tr>
+<tr><td>Origin</td><td><code>origin</code></td></tr>
+<tr><td>Homepage URL</td><td><code>homepageUrl</code></td></tr>
+<tr><td>ID</td><td><code>id</code></td></tr>
+<tr><td>Audited At</td><td><code>auditedAt</code></td></tr>
+<tr><td>Run ID</td><td><code>runId</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Check that your llms.txt is still online <span class="muted">(every day)</span></li>
+<li>Check your homepage text after updates <span class="muted">(every hour)</span></li>
+<li>Check that your sitemap is still listed <span class="muted">(every week)</span></li>
+<li>Track your own AI readiness score <span class="muted">(every week)</span></li>
+<li>See which sites also publish a full version <span class="muted">(every month)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor start: $0.001 per run for each GB of memory</li>
+<li>Domain Audited: $1.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~geo-ai-readiness-auditor/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -59,48 +118,39 @@
     &quot;stripe.com&quot;
   ]
 }'</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>Input Parameters</h2>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody><tr>
-        <td><code>domains</code></td>
-        <td>array</td>
-        <td>List of domain names or full URLs to audit (for example: apify.com, https://stripe.com).</td>
-      </tr>
-<tr>
-        <td><code>items</code></td>
-        <td>array</td>
-        <td>Optional structured JSON array of items (strings or objects with id, domain, or url). When non-empty, this overrides the Domains list above.</td>
-      </tr>
-<tr>
-        <td><code>includeMetadata</code></td>
-        <td>boolean</td>
-        <td>When enabled, includes an ISO 8601 auditedAt timestamp on every result.</td>
-      </tr>
-<tr>
-        <td><code>maxItems</code></td>
-        <td>integer</td>
-        <td>Safety cap on how many domains to audit in a single batch run (1 to 10000).</td>
-      </tr>
-<tr>
-        <td><code>timeoutMs</code></td>
-        <td>integer</td>
-        <td>Per-resource HTTP fetch timeout in milliseconds (3000 to 30000).</td>
-      </tr>
-<tr>
-        <td><code>datasetId</code></td>
-        <td>string</td>
-        <td>Optional Apify dataset ID to receive a copy of all output records for downstream pipeline integration.</td>
-      </tr>
-<tr>
-        <td><code>runId</code></td>
-        <td>string</td>
-        <td>Optional pipeline run identifier attached as runId on every output record.</td>
-      </tr></tbody>
-    </table>
-  </div>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>domains</code></td><td>array</td><td>List of domain names or full URLs to audit (for example: apify.com, https://stripe.com).</td></tr>
+<tr><td><code>items</code></td><td>array</td><td>Optional structured JSON array of items (strings or objects with id, domain, or url). When non-empty, this overrides the Domains list above.</td></tr>
+<tr><td><code>includeMetadata</code></td><td>boolean</td><td>When enabled, includes an ISO 8601 auditedAt timestamp on every result.</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>Safety cap on how many domains to audit in a single batch run (1 to 10000).</td></tr>
+<tr><td><code>timeoutMs</code></td><td>integer</td><td>Per-resource HTTP fetch timeout in milliseconds (3000 to 30000).</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/geo-ai-readiness-auditor</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/regtech-compliance/geo-ai-readiness-auditor" rel="noopener">Audit a website for AI search visibility with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/regtech-compliance/geo-ai-readiness-auditor" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/geo-ai-readiness-auditor" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../ai-commerce-agent-readiness-auditor/">Check if an online store is ready for AI shopping agents</a></li>
+<li><a href="../jd-bias-compliance-risk-auditor/">Check job descriptions for biased language</a></li>
+<li><a href="../eu-withdrawal-button-auditor/">Check online stores for the EU withdrawal button</a></li>
+<li><a href="../mcp-server-risk-auditor/">Audit MCP servers for security risks</a></li>
+<li><a href="../multi-llm-geo-citation-monitor/">Track brand mentions in ChatGPT and other AI answers</a></li>
+<li><a href="../shopify-seo-performance-auditor/">Audit Shopify store SEO and performance</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>
