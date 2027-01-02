@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://trovevault.github.io/hub/sitemap.xml
+Sitemap: https://trovevault.github.io/hub/feed.xml

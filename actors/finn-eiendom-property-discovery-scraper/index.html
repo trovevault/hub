@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Scrape FINN.no property listings in Norway | TroveVault</title>
+<meta name="description" content="Discover public FINN Eiendom property listings by location, sale or rent, and property type." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/finn-eiendom-property-discovery-scraper/" />
+<meta property="og:title" content="Scrape FINN.no property listings in Norway" />
+<meta property="og:description" content="Discover public FINN Eiendom property listings by location, sale or rent, and property type." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/finn-eiendom-property-discovery-scraper/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FINN Eiendom Property Discovery Scraper","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Discover public FINN Eiendom property listings by location, sale or rent, and property type. Extract prices, descriptions, areas, rooms, images, agents, and URLs.","url":"https://trovevault.github.io/hub/actors/finn-eiendom-property-discovery-scraper/","sameAs":"https://apify.com/trovevault/finn-eiendom-property-discovery-scraper","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"FINN Eiendom Property Discovery Scraper","item":"https://trovevault.github.io/hub/actors/finn-eiendom-property-discovery-scraper/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
+</head>
+<body>
+<nav class="crumb"><a href="../../">All Actors</a> / Specialized Scrapers &amp; Market Intelligence</nav>
+<main>
+<section class="card">
+<h1>Scrape FINN.no property listings in Norway</h1>
+<p>Discover public FINN Eiendom property listings by location, sale or rent, and property type. Extract prices, descriptions, areas, rooms, images, agents, and URLs.</p>
+<p>FINN Eiendom Property Discovery Scraper runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/finn-eiendom-property-discovery-scraper?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=finn-eiendom-property-discovery-scraper" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Compare the cities you could live in</h3>
+<p>You got a job offer in Norway. The ads are in Norwegian, city by city. Pick a city before you sign.</p>
+<h3>See if small means good value</h3>
+<p>You want to buy a small place in Oslo. A low price can hide a high price per m². Compare the price per square meter.</p>
+<h3>Find out what a second bedroom costs</h3>
+<p>You and a friend want to buy in Oslo. You’ve only looked at small places. Decide to buy together or alone.</p>
+<h3>See where your money buys more space</h3>
+<p>You invest in rental apartments. Total prices don’t compare well. Look for ads in the right city.</p>
+<h3>Know how much space you’ll get</h3>
+<p>You’re moving to Oslo with your furniture. Photos make every room look big. Decide what to bring and what to sell.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>Compare apartment prices in Oslo, Bergen and Trondheim</li>
+<li>Which size of apartment costs the most per m² in Oslo?</li>
+<li>How do apartment prices in Oslo change with bedrooms?</li>
+<li>In which of these cities is a square meter most expensive?</li>
+<li>How big is a typical apartment in Oslo, by bedrooms?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Price</td><td><code>price</code></td></tr>
+<tr><td>Area</td><td><code>areaM2</code></td></tr>
+<tr><td>Price per m²</td><td><code>pricePerM2</code></td></tr>
+<tr><td>Bedrooms</td><td><code>bedrooms</code></td></tr>
+<tr><td>City</td><td><code>city</code></td></tr>
+<tr><td>Title</td><td><code>title</code></td></tr>
+<tr><td>URL</td><td><code>url</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Get apartments under 3 million kroner <span class="muted">(every day)</span></li>
+<li>Get Oslo apartments under 90,000 kr per m² <span class="muted">(every day)</span></li>
+<li>Get Oslo apartments with 2 bedrooms or more <span class="muted">(every day)</span></li>
+<li>List apartments under 60,000 kr per m² <span class="muted">(every week)</span></li>
+<li>Get Oslo apartments over 60 m² <span class="muted">(every day)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+<li>Listing: $1.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~finn-eiendom-property-discovery-scraper/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+  &quot;location&quot;: &quot;Oslo&quot;,
+  &quot;operation&quot;: &quot;sale&quot;,
+  &quot;propertyType&quot;: &quot;apartment&quot;
+}'</code></pre>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>location</code> <span class="badge">required</span></td><td>string</td><td>Norwegian city to search. Use English names where common, for example Oslo, Bergen, Trondheim, Stavanger, Tromso, Drammen, Kristiansand, or Fredrikstad. City-level searches are more stable than broad country searches.</td></tr>
+<tr><td><code>operation</code> <span class="badge">required</span></td><td>string</td><td>Choose whether to discover FINN Eiendom properties offered for sale or for rent.</td></tr>
+<tr><td><code>propertyType</code> <span class="badge">required</span></td><td>string</td><td>Choose the type of property to discover. Use Any to return the broadest listing set supported by FINN Eiendom.</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>Maximum number of property listings to return. Use smaller values for quick checks and higher values for broader market discovery.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/finn-eiendom-property-discovery-scraper</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/scrapers-intelligence/finn-eiendom-property-discovery-scraper" rel="noopener">Scrape FINN.no property listings in Norway with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/scrapers-intelligence/finn-eiendom-property-discovery-scraper" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/finn-eiendom-property-discovery-scraper" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../imovirtual-property-discovery-scraper/">Scrape Imovirtual property listings in Portugal</a></li>
+<li><a href="../redfin-property-discovery-scraper/">Scrape Redfin property listings</a></li>
+<li><a href="../rightmove-property-discovery-scraper/">Scrape Rightmove property listings</a></li>
+<li><a href="../royal-lepage-property-discovery-scraper/">Scrape Royal LePage property listings in Canada</a></li>
+<li><a href="../casa-sapo-property-discovery-scraper/">Scrape CASA SAPO property listings in Portugal</a></li>
+<li><a href="../olx-portugal-property-scraper/">Scrape OLX Portugal property listings</a></li>
+</ul>
+</section>
+</main>
+</body>
+</html>

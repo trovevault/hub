@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Get hospital emergency wait times in Portugal | TroveVault</title>
+<meta name="description" content="Official average emergency waits in Portuguese public hospitals, by health region and day." />
+<link rel="canonical" href="https://trovevault.github.io/hub/actors/portugal-emergency-wait-times-tracker/" />
+<meta property="og:title" content="Get hospital emergency wait times in Portugal" />
+<meta property="og:description" content="Official average emergency waits in Portuguese public hospitals, by health region and day." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://trovevault.github.io/hub/actors/portugal-emergency-wait-times-tracker/" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Portugal SNS Emergency Wait Times Tracker","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Official average emergency waits in Portuguese public hospitals, by health region and day. Includes daily episodes and admission rate, with up to a year of history.","url":"https://trovevault.github.io/hub/actors/portugal-emergency-wait-times-tracker/","sameAs":"https://apify.com/trovevault/portugal-emergency-wait-times-tracker","publisher":{"@type":"Organization","name":"TroveVault","url":"https://trovevault.github.io/hub/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All Actors","item":"https://trovevault.github.io/hub/"},{"@type":"ListItem","position":2,"name":"Portugal SNS Emergency Wait Times Tracker","item":"https://trovevault.github.io/hub/actors/portugal-emergency-wait-times-tracker/"}]}]</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 16px; color: #111827; line-height: 1.6; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { line-height: 1.25; } h2 { margin-top: 0; font-size: 21px; } h3 { margin: 18px 0 2px; font-size: 16px; } h3 + p { margin: 0; }
+.crumb, .muted { color: #6b7280; } .crumb { font-size: 14px; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
+.cta { display: inline-block; background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; } .cta:hover { background: #1f2937; text-decoration: none; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; } td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .card { padding: 18px; } }
+</style>
+</head>
+<body>
+<nav class="crumb"><a href="../../">All Actors</a> / Specialized Scrapers &amp; Market Intelligence</nav>
+<main>
+<section class="card">
+<h1>Get hospital emergency wait times in Portugal</h1>
+<p>Official average emergency waits in Portuguese public hospitals, by health region and day. Includes daily episodes and admission rate, with up to a year of history.</p>
+<p>Portugal SNS Emergency Wait Times Tracker runs on Apify. You can start it from the website, an API call, an automation tool, or an AI assistant.</p>
+<a class="cta" href="https://apify.com/trovevault/portugal-emergency-wait-times-tracker?utm_source=hub&amp;utm_medium=organic&amp;utm_campaign=trovevault-growth-engine&amp;utm_content=portugal-emergency-wait-times-tracker" rel="noopener">Run it on Apify</a>
+</section>
+<section class="card">
+<h2>What you can use it for</h2>
+<h3>Compare the regions with official numbers</h3>
+<p>You report on health in Portugal. The figures sit in a large open data file. Write with a number you can source.</p>
+<h3>See how busy each region is</h3>
+<p>You plan hospital supplies. Yearly totals hide the daily load. Plan each delivery by region.</p>
+<h3>Compare admissions across regions</h3>
+<p>You study how hospitals are used. Copying figures by hand takes hours. Pick the regions to look at closer.</p>
+<h3>Find the days when people wait longest</h3>
+<p>You run a private clinic in Portugal. You only hear about it on the news. Open extra hours on days like that.</p>
+<h3>Know what to expect from public hospitals</h3>
+<p>You’re moving to Portugal. Forums only tell you the bad stories. Compare regions before you move.</p>
+</section>
+<section class="card">
+<h2>Questions your AI assistant can answer with it</h2>
+<p>Connect the Actor to your assistant, then ask in your own words. For example:</p>
+<ul>
+<li>What’s the average ER wait in each region of Portugal?</li>
+<li>How many ER visits did each Portuguese region have?</li>
+<li>What share of ER visits end in admission in Portugal?</li>
+<li>Which day last month had the longest ER wait in Portugal?</li>
+<li>Over a month, which region of Portugal has the longest ER wait?</li>
+</ul>
+</section>
+<section class="card">
+<h2>What you get back</h2>
+<p>Each result can include these fields. You can export them as JSON, CSV, or Excel.</p>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Field name</th></tr></thead>
+<tbody>
+<tr><td>Region</td><td><code>region</code></td></tr>
+<tr><td>Day</td><td><code>date</code></td></tr>
+<tr><td>Average wait</td><td><code>waitMinutes</code></td></tr>
+<tr><td>Emergency visits</td><td><code>dailyEpisodes</code></td></tr>
+<tr><td>Admitted</td><td><code>admissionRatePercent</code></td></tr>
+<tr><td>Districts</td><td><code>districts</code></td></tr>
+<tr><td>Load Level</td><td><code>overloadLevel</code></td></tr>
+<tr><td>Low Priority per 100k</td><td><code>lowPriorityPer100k</code></td></tr>
+<tr><td>Scraped At</td><td><code>scrapedAt</code></td></tr>
+<tr><td>Run ID</td><td><code>runId</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>What to automate</h2>
+<ul>
+<li>Get a message when a region waits over an hour <span class="muted">(every day)</span></li>
+<li>Log every busy day in the regions <span class="muted">(every day)</span></li>
+<li>Flag regions with a high admission share <span class="muted">(every day)</span></li>
+<li>List the days with waits over 75 minutes <span class="muted">(every week)</span></li>
+<li>Collect the calm days in every region <span class="muted">(every week)</span></li>
+</ul>
+<p>Schedule the Actor on Apify, or start it from a workflow and send the results to a chat, a sheet, or an email.</p>
+</section>
+<section class="card">
+<h2>Price</h2>
+<ul>
+<li>Actor Start: $0.001 per run for each GB of memory</li>
+<li>Hospital Emergency Service: $1.00 per 1,000</li>
+</ul>
+<p class="muted">Prices for the Apify free plan. Paid plans can pay less. Check the current price on Apify before a large run.</p>
+</section>
+<section class="card">
+<h2>Try it with the API</h2>
+<p>This example is ready to run. Set <code>APIFY_TOKEN</code> to your Apify API token first.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/trovevault~portugal-emergency-wait-times-tracker/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+  &quot;districts&quot;: [
+    &quot;Lisboa&quot;
+  ],
+  &quot;days&quot;: 1
+}'</code></pre>
+</section>
+<section class="card">
+<h2>Input</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>districts</code></td><td>array</td><td>Portuguese districts to cover. The SNS publishes waits by health region, so each district returns the row of its region: Lisboa returns Lisboa e Vale do Tejo. Choose All Portugal, or leave empty, for every region plus the mainland average.</td></tr>
+<tr><td><code>days</code></td><td>integer</td><td>How many published days to return, counting back from the latest one. Use 1 for the latest day, 7 for a week, or 365 for a year. Each region and day is one row.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<h2>Connect it to your tools</h2>
+<ul>
+<li><strong>AI assistants (MCP):</strong> add <code>https://mcp.apify.com/?actors=trovevault/portugal-emergency-wait-times-tracker</code> as an MCP server.</li>
+<li><strong>n8n:</strong> <a href="https://github.com/trovevault/n8n-templates/tree/main/scrapers-intelligence/portugal-emergency-wait-times-tracker" rel="noopener">Get hospital emergency wait times in Portugal with n8n</a></li>
+<li><strong>Make and Zapier:</strong> <a href="https://github.com/trovevault/make-blueprints/tree/main/scrapers-intelligence/portugal-emergency-wait-times-tracker" rel="noopener">blueprint and setup guide</a></li>
+<li><strong>Coding agents:</strong> <a href="https://github.com/trovevault/agent-skills/tree/main/skills/portugal-emergency-wait-times-tracker" rel="noopener">agent skill</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Related Actors</h2>
+<ul>
+<li><a href="../portugal-football-results-tables/">Get Portuguese football results and Primeira Liga tables</a></li>
+<li><a href="../remax-portugal-property-scraper/">Scrape RE/MAX Portugal property listings</a></li>
+<li><a href="../century21-portugal-property-scraper/">Scrape Century 21 Portugal property listings</a></li>
+<li><a href="../era-portugal-property-scraper/">Scrape ERA Portugal property listings</a></li>
+<li><a href="../olx-portugal-property-scraper/">Scrape OLX Portugal property listings</a></li>
+<li><a href="../portugal-supermarket-prices/">Compare supermarket prices in Portugal</a></li>
+</ul>
+</section>
+</main>
+</body>
+</html>
